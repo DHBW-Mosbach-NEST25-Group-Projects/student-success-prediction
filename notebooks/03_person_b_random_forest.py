@@ -7,8 +7,13 @@
 # The enrollment scenario uses information available at enrollment. The first-semester
 # scenario adds six academic measurements.
 #
-# The pipeline one-hot encodes categorical inputs and passes numeric inputs through.
-# It fits preprocessing separately inside each of five shuffled stratified folds
+# The pipeline fills missing categorical values with the most frequent category and
+# one-hot encodes them because integer codes need not represent a meaningful order.
+# It fills missing numeric values with the median and skips standardization. Trees
+# split on feature thresholds, and standardization preserves the ordering of values
+# and thus the possible partitions.
+#
+# The pipeline fits preprocessing separately inside each of five shuffled stratified folds
 # (seed 42). The search fixes 100 trees and crosses depth (5, 10, unlimited),
 # minimum leaf size (1, 5), and the candidate features per split (square root of the
 # transformed feature count or half). Each scenario selects the highest mean
@@ -92,6 +97,24 @@ for label in depth_scores:
 ax.set(xlabel="Maximum depth", ylabel="Macro-F1", title="First semester · Minimum leaf size 1")
 ax.legend()
 plt.show()
+
+# %%
+leaf_five = search.loc[
+    search["Depth"].eq("Unlimited")
+    & search["max_features"].eq("0.5")
+    & search["min_samples_leaf"].eq(5)
+].iloc[0]
+print(
+    "With unlimited depth and half the candidate features, increasing the minimum leaf size from 1 to 5 "
+    f"changes training macro-F1 from {half.loc['Unlimited', 'mean_train_score']:.3f} "
+    f"to {leaf_five['mean_train_score']:.3f} and validation macro-F1 "
+    f"from {half.loc['Unlimited', 'mean_test_score']:.3f} to {leaf_five['mean_test_score']:.3f}."
+)
+
+# %% [markdown]
+# Requiring five observations per leaf blocks terminal partitions supported by only
+# a few training observations. That restriction substantially reduces training fit,
+# while mean validation macro-F1 changes only slightly.
 
 # %%
 feature_scores = leaf_one.pivot(index="Depth", columns="max_features", values="mean_test_score")
@@ -182,14 +205,27 @@ display(holdout.round(3))
 # transformed input dimension. Both forests achieve perfect training macro-F1
 # after refitting, while Logistic Regression scores slightly higher on the holdout.
 # Greater expressiveness can improve training fit without improving generalization.
+# The forest's advantage over an unrestricted single tree in training-only CV shows
+# how an ensemble can address a weakness of individual trees. The held-out comparison
+# shows that this advantage need not carry over to comparisons with other model families.
 # One possible explanation for the close results is that many students can already
 # be separated using additive effects of the available features. These comparisons
 # do not test that explanation or establish a general ranking of model families.
 #
-# **Where the models disagree.** Aligning predictions by held-out student shows
-# how similar macro-F1 scores can hide different mistakes.
+# **Where the models disagree.** Dropout precision is the share of predicted Dropout
+# students who actually belong to that class. Dropout recall is the share of actual
+# Dropout students the model correctly identifies. Logistic Regression scores higher
+# on both for the first-semester holdout, despite the models' similar macro-F1.
+# Aligning predictions by student also shows which errors differ.
 
 # %%
+dropout_metrics = comparison.loc[
+    comparison["scenario"].eq("first_semester") & comparison["split"].eq("test")
+].set_index("model").loc[holdout.index, ["dropout_precision", "dropout_recall"]]
+display(dropout_metrics.rename(columns={
+    "dropout_precision": "Dropout precision", "dropout_recall": "Dropout recall"
+}).round(3))
+
 predictions = pd.read_csv(results / "held_out_predictions.csv")
 first_semester = predictions.loc[predictions["scenario"].eq("first_semester")]
 paired = first_semester.pivot(index=["row_id", "actual"], columns="model", values="predicted")
