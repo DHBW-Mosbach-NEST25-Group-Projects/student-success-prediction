@@ -18,7 +18,7 @@
 # and validation use the first fold of the original seeded five-fold stratified
 # split inside the frozen training set. One fold makes the mechanisms visible
 # at low computational cost. It does not measure variation across folds.
-# The final experiment describes existing holdout predictions.
+# The student transition analysis describes existing holdout predictions.
 
 # %%
 import sys
@@ -59,7 +59,10 @@ plt.rcParams.update({
 
 def export_figure(fig, name):
     fig.savefig(figure_dir / f"{name}.png", dpi=180, facecolor="white")
-    fig.savefig(figure_dir / f"{name}.svg", facecolor="white")
+    svg = figure_dir / f"{name}.svg"
+    with plt.rc_context({"svg.hashsalt": name}):
+        fig.savefig(svg, facecolor="white", metadata={"Date": None})
+    svg.write_text("\n".join(line.rstrip() for line in svg.read_text().splitlines()) + "\n")
 
 
 train_rows, holdout_rows = load_split_indices(root / "data/processed/split_indices.npz")
@@ -208,20 +211,28 @@ for _ in range(100):
     disagreement_by_order.append((codes != full_codes).mean(axis=1))
 
 fig, axes = plt.subplots(1, 2, figsize=(11, 4), sharex=True, layout="constrained")
-for ax, values, title, color in zip(
+for ax, values, title, color, marks in zip(
     axes, [f1_by_order, disagreement_by_order],
     ["Validation macro-F1", "Disagreement with the 100-tree forest"],
-    ["#007267", "#6a45a0"],
+    ["#007267", "#6a45a0"], [(20,), (20, 50)],
 ):
+    mean = np.mean(values, axis=0)
     low, high = np.quantile(values, [0.1, 0.9], axis=0)
-    ax.fill_between(sizes, low, high, color=color, alpha=0.20, label="10th–90th percentile")
-    ax.plot(sizes, np.mean(values, axis=0), color=color, linewidth=2, label="Mean")
+    ax.fill_between(sizes, low, high, color=color, alpha=0.20,
+                    label="10th–90th percentile across tree orders")
+    ax.plot(sizes, mean, color=color, linewidth=2, label="Mean")
+    for size in marks:
+        value = mean[size - 1]
+        ax.scatter(size, value, color=color, s=28, zorder=3)
+        ax.annotate(f"{value:.3f}" if ax is axes[0] else f"{value:.1%}",
+                    (size, value), xytext=(0, -24 if ax is axes[0] else 11),
+                    textcoords="offset points", ha="center", color=color, fontweight="bold")
     ax.set(title=title, xlabel="Trees aggregated", xlim=(1, n_trees))
-    ax.set_xticks([1, 25, 50, 75, 100])
+    ax.set_xticks([1, 20, 50, 75, 100])
 axes[0].legend(loc="lower right", fontsize=10)
 axes[1].yaxis.set_major_formatter(PercentFormatter(1))
 axes[1].set_ylim(bottom=0)
-fig.suptitle("Predictions stabilize as more trees are averaged")
+fig.suptitle("Macro-F1 levels off while predictions keep stabilizing", fontsize=17)
 export_figure(fig, "ensemble_stabilization")
 plt.show()
 
@@ -316,10 +327,15 @@ for depth in (5, None):
             "Fold macro-F1": f1_score(y_val, fitted.predict(X_val), average="macro"),
         })
 
-fig, axes = plt.subplots(1, 2, figsize=(11, 4.2), sharex=True, sharey=True, layout="constrained")
+fig, axes = plt.subplots(1, 2, figsize=(11, 4.6), sharex=True, sharey=True, layout="constrained")
 last_decision = max(max_depth for _, max_depth in path_results.values())
 decisions = np.arange(last_decision + 1)
 display_limit = min(last_decision, 20)
+restricted_end = 5
+restricted_share = (path_results[5, "sqrt"][0] <= restricted_end).mean()
+terminal_share = np.isfinite(path_results[None, "sqrt"][0]).mean()
+wide_share = (path_results[5, 0.5][0] <= restricted_end).mean()
+np.testing.assert_equal(wide_share, (path_results[None, 0.5][0] <= restricted_end).mean())
 for ax, depth in zip(axes, (5, None)):
     for sampling, label, color, style in [
         ("sqrt", "Square root", "#a63d22", "--"),
@@ -329,15 +345,31 @@ for ax, depth in zip(axes, (5, None)):
         cumulative = np.array([(first <= decision).mean() for decision in decisions])
         assert np.all(np.diff(cumulative) >= 0)
         np.testing.assert_allclose(cumulative[-1], np.isfinite(first).mean())
-        ax.step(decisions, cumulative, where="post", color=color, linestyle=style,
+        shown = decisions <= (depth or display_limit)
+        ax.step(decisions[shown], cumulative[shown], where="post", color=color, linestyle=style,
                 linewidth=2, label=f"{label} ({candidate_counts[sampling]})")
-    ax.axvline(5, color="0.5", linestyle=":", linewidth=1)
+    ax.axvline(restricted_end, color="0.65", linestyle=":", linewidth=1)
     ax.set(title="Depth limited to 5" if depth else "Unlimited depth",
-           xlabel="Decisions traversed", xlim=(0, display_limit), ylim=(0, 1.03))
+           xlabel="Decisions traversed", xlim=(0, display_limit), ylim=(0, 1.07),
+           xticks=[0, 5, 10, 15, 20])
     ax.yaxis.set_major_formatter(PercentFormatter(1))
-axes[0].set_ylabel("Student–tree paths with an academic split")
+axes[0].set_ylabel("Paths that encountered an academic split")
+axes[0].annotate(f"{wide_share:.0%} by decision 5\nwith 109 candidates in both forests",
+                 (5, wide_share), xytext=(6, .99), textcoords="data",
+                 va="top", color="#007267",
+                 arrowprops={"arrowstyle": "-", "color": "#007267"})
+axes[0].scatter(5, restricted_share, color="#a63d22", zorder=3)
+axes[0].annotate(f"{restricted_share:.1%} at depth limit",
+                 (5, restricted_share), xytext=(8, 0), textcoords="offset points",
+                 va="center", color="#a63d22", fontweight="bold")
+axes[0].text(0.56, 0.36, "No decisions after depth 5", transform=axes[0].transAxes,
+             ha="center", color="0.35", fontsize=11)
+axes[1].text(0.43, 0.60, f"{terminal_share:.1%} by terminal leaf\n(includes paths beyond 20 decisions)",
+             transform=axes[1].transAxes, color="#a63d22", fontsize=11)
 axes[1].legend(title="Candidates per split", loc="lower right", fontsize=10)
-fig.suptitle("How early do trees split on first-semester academics?")
+fig.suptitle("Deeper trees compensate for limited feature sampling\n"
+             "Share of student–tree paths that use at least one first-semester academic feature",
+             fontsize=15, linespacing=1.5)
 export_figure(fig, "academic_feature_paths")
 plt.show()
 print(f"{len(feature_names)} transformed inputs, including {len(academic_indices)} first-semester variables.")
@@ -425,17 +457,88 @@ plt.show()
 # counts do not decompose the change in macro-F1.
 
 # %% [markdown]
+# ## Principal results for the presentation
+#
+# These figures read the saved holdout comparison and five-fold training-only
+# search results. The annotations use the unrounded scores.
+
+# %%
+heldout_scores = comparisons.loc[comparisons["split"].eq("test")].pivot(
+    index="model", columns="scenario", values="macro_f1"
+).loc[models, scenarios]
+information_gain = heldout_scores.diff(axis=1).iloc[:, 1]
+lr_lead = heldout_scores.loc["Logistic Regression"] - heldout_scores.loc["Random Forest"]
+display(heldout_scores.assign(information_gain=information_gain).round(4))
+print("Logistic Regression lead by scenario:", lr_lead.round(4).to_dict())
+
+fig, ax = plt.subplots(figsize=(9.5, 4.1), layout="constrained")
+positions = np.arange(len(models))
+for scenario, label, offset, color in zip(
+    scenarios, ["Enrollment", "First semester"], [-0.16, 0.16], ["#6a45a0", "#007267"]
+):
+    bars = ax.barh(positions + offset, heldout_scores[scenario], height=0.28,
+                   color=color, label=label)
+    ax.bar_label(bars, fmt="%.3f", padding=5, fontsize=11)
+for position, gain in zip(positions, information_gain):
+    ax.text(0.69, position, f"+{gain:.3f}", va="center", ha="center",
+            color="#007267", fontweight="bold")
+ax.text(0.69, -0.46, "Information gain", va="center", ha="center", fontsize=11)
+ax.set(xlabel="Held-out macro-F1", xlim=(0, 0.77), ylim=(1.48, -0.61),
+       yticks=positions, yticklabels=models, xticks=np.arange(0, 0.7, 0.1))
+ax.legend(loc="upper left", ncols=2, frameon=False, fontsize=11)
+ax.set_title("Additional information matters more than model choice", fontsize=17, pad=12)
+export_figure(fig, "held_out_model_comparison")
+plt.show()
+
+complexity = forest_search.loc[
+    forest_search["param_classifier__min_samples_leaf"].eq(1)
+    & forest_search["param_classifier__max_features"].eq("0.5")
+].set_index("param_classifier__max_depth").loc[
+    [5, 10, np.nan], ["mean_train_score", "mean_test_score"]
+]
+train_f1 = complexity["mean_train_score"].to_numpy()
+validation_f1 = complexity["mean_test_score"].to_numpy()
+extra_validation = validation_f1[-1] - validation_f1[-2]
+display(complexity.round(4))
+
+fig, ax = plt.subplots(figsize=(8.6, 4.4), layout="constrained")
+depth_positions = np.arange(len(complexity))
+ax.fill_between(depth_positions, validation_f1, train_f1, color="#eae6f2",
+                label="Generalization gap")
+ax.plot(depth_positions, train_f1, "o-", color="#6a45a0", linewidth=2, label="Training")
+ax.plot(depth_positions, validation_f1, "s--", color="#007267", linewidth=2, label="Validation")
+ax.annotate(f"{train_f1[-1]:.3f} training", (2, train_f1[-1]), xytext=(-10, -22),
+            textcoords="offset points", ha="right", va="top", color="#6a45a0")
+ax.annotate(f"+{extra_validation:.3f} validation vs. depth 10", (2, validation_f1[-1]), xytext=(-12, 12),
+            textcoords="offset points", ha="right", color="#007267")
+ax.set(ylabel="Mean macro-F1 across 5 training-set folds", xlabel="Maximum tree depth",
+       xlim=(-0.08, 2.08), ylim=(0.5, 1.04), xticks=depth_positions,
+       xticklabels=["5", "10", "Unlimited"])
+ax.legend(loc="upper left", frameon=False, fontsize=11)
+fig.suptitle("Unlimited depth fits training perfectly with little validation gain\n"
+             "First semester · Minimum leaf size 1 · Half the features per split",
+             fontsize=15, linespacing=1.5)
+export_figure(fig, "complexity_and_generalization")
+plt.show()
+
+# %% [markdown]
+# Logistic Regression scores slightly higher in both held-out scenarios.
+# The paired gaps are descriptive. The comparison does not estimate uncertainty
+# or establish a general ranking of model families.
+#
+# The depth plot shows stronger training fit with a larger generalization gap.
+# Mean validation macro-F1 still increases slightly from 10 to unlimited.
+#
 # ## Presentation shortlist
 #
-# **Lead with academic feature paths.** The curves make the shallow-depth
-# constraint and the later catch-up visible. Explain the denominator and the
-# meaning of the first hit before interpreting the curves.
+# **Lead with the held-out comparison.** Follow with academic feature paths
+# to explain a project-specific forest behavior.
 #
-# **Use ensemble stabilization next.** The disagreement panel shows stability
+# **Use ensemble stabilization if time allows.** The disagreement panel shows stability
 # continuing to improve after macro-F1 levels off. Explain why the two curves
 # answer different questions and why disagreement must reach zero at 100 trees.
 #
-# **Keep the student matrix as a backup.** The highlighted off-diagonal cells
+# **Keep the depth plot and student matrix as backups.** The matrix
 # show how aggregate gains coexist with individual losses in a compact view.
 # The two-feature regions are viva material. Retain the interpretable feature
 # pair rather than searching for a more dramatic separation.
