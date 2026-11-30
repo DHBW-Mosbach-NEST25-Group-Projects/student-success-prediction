@@ -1,0 +1,19 @@
+actual,predicted,count,owner,scenario,model,split
+Dropout,Dropout,147,Person B,enrollment_only,Random Forest,test
+Enrolled,Dropout,53,Person B,enrollment_only,Random Forest,test
+Graduate,Dropout,80,Person B,enrollment_only,Random Forest,test
+Dropout,Enrolled,16,Person B,enrollment_only,Random Forest,test
+Enrolled,Enrolled,16,Person B,enrollment_only,Random Forest,test
+Graduate,Enrolled,29,Person B,enrollment_only,Random Forest,test
+Dropout,Graduate,121,Person B,enrollment_only,Random Forest,test
+Enrolled,Graduate,90,Person B,enrollment_only,Random Forest,test
+Graduate,Graduate,333,Person B,enrollment_only,Random Forest,test
+Dropout,Dropout,188,Person B,first_semester,Random Forest,test
+Enrolled,Dropout,55,Person B,first_semester,Random Forest,test
+Graduate,Dropout,26,Person B,first_semester,Random Forest,test
+Dropout,Enrolled,32,Person B,first_semester,Random Forest,test
+Enrolled,Enrolled,38,Person B,first_semester,Random Forest,test
+Graduate,Enrolled,19,Person B,first_semester,Random Forest,test
+Dropout,Graduate,64,Person B,first_semester,Random Forest,test
+Enrolled,Graduate,66,Person B,first_semester,Random Forest,test
+Graduate,Graduate,397,Person B,first_semester,Random Forest,test

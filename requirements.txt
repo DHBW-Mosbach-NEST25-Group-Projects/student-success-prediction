@@ -5,3 +5,5 @@ pytest==7.4.4
 matplotlib==3.9.2
 jupyter==1.1.1
 joblib==1.4.2
+
+jupytext==1.19.7

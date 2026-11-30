@@ -9,7 +9,7 @@ The three outcome labels are **Dropout**, **Enrolled**, and **Graduate**. They d
 | Model | Enrollment features | Enrollment + first-semester features |
 |---|---|---|
 | Logistic Regression baseline | Complete | Complete |
-| Tuned Random Forest | Planned | Planned |
+| Tuned Random Forest | Complete | Complete |
 
 Use the same stratified train/test split for all four configurations. Fit preprocessing, select features, and tune hyperparameters using training data and cross-validation. Report held-out macro-F1, dropout precision and recall, and a confusion matrix. See the [evaluation protocol](docs/evaluation.md).
 
@@ -19,12 +19,21 @@ Use the same stratified train/test split for all four configurations. Fit prepro
 
 ## Setup
 
+with pip:
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 PYTHONPATH=src python src/download_data.py
 PYTHONPATH=src python src/prepare_data.py
+python -m pytest tests -q
+```
+
+alternatively with uv:
+```bash
+uv venv .venv
+source .venv/bin/activate
+uv pip install -r requirements.txt
 python -m pytest tests -q
 ```
 
@@ -56,4 +65,16 @@ comparison interface.
 
 ## Project status
 
-Sprint 1 provides the validated shared dataset, conservative feature scenarios, frozen split, and unfitted preprocessing. Logistic Regression, Random Forest, and the Streamlit app are not implemented yet. Add the public Streamlit URL only after verifying live predictions in a signed-out browser.
+The shared dataset, frozen split, Logistic Regression baselines, and Random Forest experiments are complete. The Streamlit app remains to be implemented. Add the public Streamlit URL only after verifying live predictions in a signed-out browser.
+
+## Random Forest experiments
+
+Using the existing environment with dependencies from `requirements.txt`:
+
+```bash
+PYTHONPATH=src python src/train_random_forest.py
+jupytext --to ipynb notebooks/03_person_b_random_forest.py
+jupyter nbconvert --to notebook --execute --inplace notebooks/03_person_b_random_forest.ipynb
+```
+
+Training performs two small grid searches and may take several minutes. It uses the committed processed data and split. See `docs/HANDOFF_PERSON_B.md` for artifacts and inference.
