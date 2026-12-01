@@ -5,7 +5,7 @@
 #let visuals = "/figures/random_forest/visual_experiments/"
 
 #title-slide(author: [Sahil · Fabian · Mohamed])
-#speaker-note[Introduce the question during the opening slide's 40 seconds.]
+#speaker-note[Sahil. Introduce the team and move to the research question. The title and question share 40 seconds.]
 
 == What changes after semester one?
 
@@ -31,18 +31,7 @@ How much do first-semester results improve predictions of recorded degree outcom
   ],
 )
 
-#speaker-note[0:45 · Sahil. Enrolled is the smallest class at about 18% of the training set. Macro-F1 averages the three class F1 scores equally.]
-
-== How did we keep the comparison fair?
-
-#align(center)[*4,424 validated rows → 3,539 training · 885 held out*]
-
-- One stratified split for all four configurations. Five-fold stratified CV on training data.
-- Zero missing cells or duplicate rows. Valid zero unit counts were retained.
-- One-hot encode categories and scale numeric inputs for Logistic Regression inside the folds.
-- Exclude the target, semester-two results, and fields with uncertain timing.
-
-#speaker-note[0:55 · Sahil. The split and folds use seed 42. For example, payment and debtor status could change after enrollment. Preprocessing learns only from the fitting portion of a fold.]
+#speaker-note[0:50 · Sahil. The data had no missing cells or duplicate rows. We kept valid zero counts and excluded semester-two results because they are unavailable at both cutoffs. Enrolled is the smallest class, about 18% of the training set.]
 
 == Approved units show an early signal
 
@@ -51,24 +40,39 @@ How much do first-semester results improve predictions of recorded degree outcom
 
 #speaker-note[0:40 · Sahil. The distributions overlap. Approved units are a reason to test first-semester information in the model rather than draw a causal conclusion from the chart.]
 
-== Deeper trees fit training data much better
-
-#align(center, image(visuals + "complexity_and_generalization.svg", width: 75%, alt: "Training macro-F1 reaches 1.000 at unlimited depth, while validation improves by only 0.004 over depth 10."))
-
-#speaker-note[0:55 · Fabian. Compare a fixed Logistic Regression baseline with a forest tuned on training-fold macro-F1. The selected forest uses 100 trees, unlimited depth, leaf size 1, and half the candidate features per split. At the shown settings, unlimited depth adds only 0.004 validation macro-F1 over depth 10 despite perfect training fit.]
-
-== Two academic inputs retain much of the signal
+== How much do two academic measures add?
 
 #table(
   columns: (2fr, 0.7fr, 1.4fr),
-  table.header([*Logistic Regression inputs*], [*Count*], [*CV macro-F1*]),
+  table.header([*Logistic Regression inputs*], [*Count*], [*Training CV macro-F1*]),
+  [Enrollment only], [18], [0.492 ± 0.018],
   [Enrollment + approved units and grade], [20], [0.591 ± 0.008],
   [Enrollment + all semester-one inputs], [24], [0.615 ± 0.009],
 )
 
-The full set improved training CV macro-F1 by *0.024*.
+Approved units and grade added *0.099* macro-F1 over enrollment alone. The full set added another *0.024*.
 
-#speaker-note[0:45 · Sahil. The two fields were predefined. The same fixed classifier and five training folds were used, with preprocessing fitted inside each fold. The values after ± are fold standard deviations. The held-out split was untouched.]
+#speaker-note[0:50 · Sahil. The two fields were predefined. The same fixed classifier and five training folds were used, with preprocessing fitted inside each fold. The values after ± are fold standard deviations. The held-out split was untouched.
+
+  *Handoff to Fabian.* The baseline suggests that semester-one results add useful signal. Fabian will show how we tested that on held-out students and whether a more flexible model helped.
+]
+
+== How did we make the comparison fair?
+
+#align(center)[*4,424 validated rows → 3,539 training · 885 held out*]
+
+- One frozen stratified split for all four configurations.
+- Five stratified folds on the training set for feature comparison and forest tuning.
+- Fit preprocessing within each fold. One-hot encode categories and scale numeric inputs for Logistic Regression.
+- Use macro-F1 to give each recorded outcome equal weight.
+
+#speaker-note[0:50 · Fabian. The split and folds use seed 42. Every configuration is evaluated on the same 885 held-out students. Macro-F1 averages the three class F1 scores equally.]
+
+== Deeper trees fit training data much better
+
+#align(center, image(visuals + "complexity_and_generalization.svg", width: 75%, alt: "Training macro-F1 reaches 1.000 at unlimited depth, while validation improves by only 0.004 over depth 10."))
+
+#speaker-note[0:50 · Fabian. Compare a fixed Logistic Regression baseline with a forest tuned on training-fold macro-F1. The selected forest uses 100 trees, unlimited depth, leaf size 1, and half the candidate features per split. At the shown settings, unlimited depth adds only 0.004 validation macro-F1 over depth 10 despite perfect training fit.]
 
 == Both models gain about 0.15 macro-F1
 
@@ -85,7 +89,20 @@ The full set improved training CV macro-F1 by *0.024*.
   )
 ]]
 
-#speaker-note[0:55 · Fabian. The same 885 students were used each time. Precision asks how many students flagged as Dropout had that recorded outcome. Recall asks how many recorded Dropout students were identified.]
+#speaker-note[1:00 · Fabian. The same 885 students were used each time. Precision asks how many students flagged as Dropout had that recorded outcome. Recall asks how many recorded Dropout students were identified. After semester one, Logistic Regression catches a larger share of Dropout cases despite the close overall macro-F1 scores.]
+
+== Why the demo uses the first-semester forest
+
+- The project required a forest export. First-semester training CV macro-F1 was *0.620* for the tuned forest and *0.615* for fixed Logistic Regression.
+- The forest was tuned on those same folds.
+
+#align(center)[*Student inputs → Fitted preprocessing → Random Forest → Predicted outcome*]
+
+#speaker-note[
+  0:40 · Fabian. The CV edge is small and may be optimistic because it comes from the folds used for tuning. The exported pipeline packages preprocessing with the classifier.
+
+  *Handoff to Mohamed.* Those aggregate scores are close, but the models miss different students. Mohamed will show where the deployed forest makes mistakes and what the app returns for one example.
+]
 
 == The deployed forest often misses Enrolled students
 
@@ -98,15 +115,7 @@ The full set improved training CV macro-F1 by *0.024*.
   ],
 )
 
-#speaker-note[0:55 · Mohamed. Percentages divide by the actual class count. If the predictions were used to prioritize outreach, Dropout cases assigned another label could be overlooked. Similar macro-F1 can coexist with different errors.]
-
-== Why the demo uses the first-semester forest
-
-- The project required a forest export. First-semester training CV macro-F1 was *0.620* for the tuned forest and *0.615* for fixed Logistic Regression.
-- Held-out macro-F1 was close for the two models.
-- The dataset has no individual withdrawal dates. We cannot estimate how much lead time an adviser would have.
-
-#speaker-note[0:45 · Fabian. The forest's CV advantage is small and tuning used the same folds. The serialized pipeline packages preprocessing and the model. The retrospective outcome says nothing about when an intervention could happen.]
+#speaker-note[0:55 · Mohamed. Percentages divide by the actual class count. If the predictions were used to prioritize outreach, Dropout cases assigned another label could be overlooked. The dataset lacks individual withdrawal dates, so we cannot tell how much lead time an adviser would have.]
 
 == Live prediction
 
@@ -132,4 +141,4 @@ The full set improved training CV macro-F1 by *0.024*.
   *Demo* #link(demo-url)
 ]
 
-#speaker-note[0:25 · Introduce the handoff to individual Q&A. Sahil covers feature timing and the baseline. Fabian covers split and tuning. Mohamed covers inference and errors. Reserve 3:10 for individual Q&A.]
+#speaker-note[0:25 · Mohamed. Close the talk and transition to individual Q&A. Sahil covers feature timing and the baseline. Fabian covers split and tuning. Mohamed covers inference and errors. Reserve 3:10 for individual Q&A.]
