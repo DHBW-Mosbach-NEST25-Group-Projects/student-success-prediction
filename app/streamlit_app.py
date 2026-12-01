@@ -16,6 +16,59 @@ FEATURE_METADATA_PATH = ROOT / "data" / "processed" / "feature_metadata.json"
 DATA_PATH = ROOT / "data" / "processed" / "student_success.csv"
 TARGET_COLUMN = "Target"
 
+# Human-readable labels for selected encoded categorical inputs.
+# Values remain numeric in the dataframe passed to the model.
+CODE_LABELS: dict[str, dict[int, str]] = {
+    "Marital status": {
+        1: "single",
+        2: "married",
+        3: "widower",
+        4: "divorced",
+        5: "facto union",
+        6: "legally separated",
+    },
+    "Daytime/evening attendance": {1: "daytime", 0: "evening"},
+    "Displaced": {1: "yes", 0: "no"},
+    "Educational special needs": {1: "yes", 0: "no"},
+    "Gender": {1: "male", 0: "female"},
+    "International": {1: "yes", 0: "no"},
+    "Nacionality": {
+        1: "Portuguese",
+        2: "German",
+        6: "Spanish",
+        11: "Italian",
+        13: "Dutch",
+        14: "English",
+        17: "Lithuanian",
+        21: "Angolan",
+        22: "Cape Verdean",
+        24: "Guinean",
+        25: "Mozambican",
+        26: "Santomean",
+        32: "Turkish",
+        41: "Brazilian",
+        62: "Romanian",
+        100: "Moldova (Republic of)",
+        101: "Mexican",
+        103: "Ukrainian",
+        105: "Russian",
+        108: "Cuban",
+        109: "Colombian",
+    },
+}
+
+
+def _format_coded_option(feature: str, value: object) -> str:
+    """Display coded categorical values as 'code - label' when labels exist."""
+    try:
+        code = int(value)
+    except (TypeError, ValueError):
+        return str(value)
+    label = CODE_LABELS.get(feature, {}).get(code)
+    if label is None:
+        return str(code)
+    return f"{code} - {label}"
+
 
 @st.cache_resource
 def load_model_and_metadata():
@@ -78,7 +131,12 @@ def _input_widget(
 
     options = sorted(frame[feature].dropna().unique().tolist())
     default_option = default_value if default_value in options else options[0]
-    return st.selectbox(feature, options=options, index=options.index(default_option))
+    return st.selectbox(
+        feature,
+        options=options,
+        index=options.index(default_option),
+        format_func=lambda value: _format_coded_option(feature, value),
+    )
 
 
 def _coerce_dtypes(input_frame: pd.DataFrame, feature_types: dict[str, str]) -> pd.DataFrame:
@@ -100,6 +158,10 @@ def main() -> None:
         "Predicts recorded outcome labels (Dropout, Enrolled, Graduate) "
         "using the merged first-semester Random Forest pipeline."
     )
+    st.caption(
+        "Some fields are official UCI categorical codes. Where available, the app shows "
+        "human-readable labels next to each code."
+    )
 
     try:
         model, model_metadata, feature_metadata, frame = load_model_and_metadata()
@@ -113,6 +175,9 @@ def main() -> None:
 
     profiles = _build_example_profiles(frame, feature_columns)
     profile_names = list(profiles.keys())
+    if not profile_names:
+        st.error("No example profiles were found in the processed dataset.")
+        st.stop()
     selected_profile_name = st.selectbox("Choose an example profile", options=profile_names)
     selected_profile = profiles[selected_profile_name]
 

@@ -95,4 +95,5 @@ Verify serialized-model parity with held-out Random Forest predictions:
 python app/verify_prediction_parity.py
 ```
 
-After public deployment, add the signed-out URL here.
+Public app URL (signed-out accessible):
+`https://student-success-prediction-pf9xviki5gtemagbvcwbapp.streamlit.app/`
