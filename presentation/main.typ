@@ -1,9 +1,10 @@
 #import "layouts/metropolis.typ": deck
+#import "content/demo.typ": title, subtitle, institution
 
 #show: deck.with(
-  title: [Student Success Prediction],
-  subtitle: [What changes after the first semester?],
-  institution: [DHBW Data Science group project],
+  title: title,
+  subtitle: subtitle,
+  institution: institution,
 )
 
 #include "content/demo.typ"

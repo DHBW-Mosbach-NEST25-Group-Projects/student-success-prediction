@@ -4,7 +4,16 @@
 #let repo-url = "https://github.com/fearless-dhbw/student-success-prediction"
 #let visuals = "/figures/random_forest/visual_experiments/"
 
-#title-slide(author: [Sahil · Fabian · Mohamed])
+#let title = [Student Success Prediction]
+#let subtitle = [What changes after the first semester?]
+#let institution = [DHBW Data Science group project]
+
+#title-slide(
+  title: text(size: 34pt, weight: "bold", title),
+  subtitle: text(size: 24pt, subtitle),
+  author: text(size: 22pt)[Sahil · Fabian · Mohamed],
+  institution: text(size: 19pt, institution),
+)
 #speaker-note[
   *Sahil · 0:10*
 
