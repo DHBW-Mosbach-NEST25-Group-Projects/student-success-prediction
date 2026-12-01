@@ -117,17 +117,13 @@ Approved units and grade added *0.099* macro-F1 over enrollment alone. The full 
 
 #speaker-note[0:55 · Mohamed. Percentages divide by the actual class count. If the predictions were used to prioritize outreach, Dropout cases assigned another label could be overlooked. The dataset lacks individual withdrawal dates, so we cannot tell how much lead time an adviser would have.]
 
-== Live prediction
+== Thank you & Live demo
 
-#text(size: 0.8em, link(demo-url))
-
-1. Choose the Dropout example.
-2. Increase first-semester approved units by one.
-3. Submit and read the model output.
-
-#speaker-note[1:10 · Mohamed. Start with a signed-out window. The preset's name comes from the record; the prediction comes from the fitted pipeline after the input edit. The label may stay the same. If the app is unavailable, report the locally verified output for the same edit (approved units 0 → 1): Dropout, with model probabilities of 72% Dropout, 25% Graduate, and 3% Enrolled.]
-
-== Thank you
+#block(width: 100%, fill: rgb("#e7f2ef"), inset: 9pt, radius: 3pt)[
+  #text(size: 1.15em, fill: rgb("#164c42"))[*Live demo · Open Streamlit*] \
+  #text(size: 0.8em, link(demo-url)) \
+  #text(size: 0.8em)[Choose the Dropout example → change approved units from 0 to 1 → submit.]
+]
 
 #table(
   columns: (1fr, 3fr),
@@ -136,9 +132,17 @@ Approved units and grade added *0.099* macro-F1 over enrollment alone. The full 
   [*Mohamed*], [Streamlit integration, deployment, prediction checks and error analysis],
 )
 
-#text(size: 0.8em)[
-  *GitHub* #link(repo-url) \
-  *Demo* #link(demo-url)
-]
+#text(size: 0.8em)[*GitHub* #link(repo-url)]
 
-#speaker-note[0:25 · Mohamed. Close the talk and transition to individual Q&A. Sahil covers feature timing and the baseline. Fabian covers split and tuning. Mohamed covers inference and errors. Reserve 3:10 for individual Q&A.]
+#speaker-note[
+  1:35 · Mohamed. Point out both links, then switch to signed-out Streamlit.
+  Choose the Dropout preset, change approved units from 0 to 1, and submit.
+  The preset names the recorded outcome. Read the model's prediction.
+
+  *App unavailable?* Stay on this slide. The same edit locally predicted
+  Dropout (72% Dropout, 25% Graduate, 3% Enrolled).
+
+  *Close aloud.* Semester-one results helped both models. The forest still
+  misses Dropout cases. Thank everyone and start 3:10 of Q&A from the app
+  or this slide if using the fallback.
+]
