@@ -30,6 +30,7 @@ The notes PDF contains one page per slide in deck order. The regular slide PDF k
 ## Rehearsal
 
 Allow 8:50 for the presentation and live demo, then 3:10 for individual Q&A.
-Open the public app signed out and rehearse the Dropout preset with approved
-units changed from 0 to 1. The live-demo speaker notes include the locally
-verified output for that edit.
+Open the public app signed out. Submit the Enrolled preset as shown, then set
+first-semester approved units to 4 and submit again. The speaker notes include
+the expected output from the checked-in model. Rehearse both submissions and
+the two presenter handoffs against the notes' time ranges.

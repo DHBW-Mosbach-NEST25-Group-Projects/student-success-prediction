@@ -27,6 +27,11 @@
             slide-number(self),
           )
         }),
+        note-setting: note => pad(x: 48pt, {
+          set text(size: 20pt)
+          set par(leading: 0.5em, spacing: 0.8em)
+          note
+        }),
         // Keep the hidden slide in the layout so Touying can collect its notes.
         preview-setting: preview => place(hide(preview)),
       ),
