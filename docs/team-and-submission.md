@@ -2,7 +2,7 @@
 
 | Role | Owner               | Responsibilities                                                                         |
 | ---- | ------------------- | ---------------------------------------------------------------------------------------- |
-| A    | Person A (teammate) | Data preparation, EDA, Logistic Regression baseline, and feature-subset experiment       |
+| A    | Sahil Panicker      | Data preparation, EDA, Logistic Regression baseline, and feature-subset experiment       |
 | B    | Fabian              | Shared split and metrics, Random Forest tuning, model comparison, and pipeline export    |
 | C    | Mohamed (@mannoubi) | Streamlit app, public deployment, prediction checks, and confusion matrix/error analysis |
 

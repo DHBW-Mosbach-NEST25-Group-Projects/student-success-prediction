@@ -474,7 +474,7 @@ print("Logistic Regression lead by scenario:", lr_lead.round(4).to_dict())
 fig, ax = plt.subplots(figsize=(9.5, 4.1), layout="constrained")
 positions = np.arange(len(models))
 for scenario, label, offset, color in zip(
-    scenarios, ["Enrollment", "First semester"], [-0.16, 0.16], ["#6a45a0", "#007267"]
+    scenarios, ["Enrollment", "Enrollment + semester one"], [-0.16, 0.16], ["#6a45a0", "#007267"]
 ):
     bars = ax.barh(positions + offset, heldout_scores[scenario], height=0.28,
                    color=color, label=label)
@@ -482,7 +482,7 @@ for scenario, label, offset, color in zip(
 for position, gain in zip(positions, information_gain):
     ax.text(0.69, position, f"+{gain:.3f}", va="center", ha="center",
             color="#007267", fontweight="bold")
-ax.text(0.69, -0.46, "Information gain", va="center", ha="center", fontsize=11)
+ax.text(0.69, -0.46, "Change in macro-F1", va="center", ha="center", fontsize=11)
 ax.set(xlabel="Held-out macro-F1", xlim=(0, 0.77), ylim=(1.48, -0.61),
        yticks=positions, yticklabels=models, xticks=np.arange(0, 0.7, 0.1))
 ax.legend(loc="upper left", ncols=2, frameon=False, fontsize=11)

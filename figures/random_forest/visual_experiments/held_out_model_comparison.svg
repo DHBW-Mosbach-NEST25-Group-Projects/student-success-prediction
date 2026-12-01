@@ -204,7 +204,7 @@ L 680.99976 257.97226
     <text style="fill: #007267; font: 700 12px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="623.244225" y="208.447986" transform="rotate(-0 623.244225 208.447986)">+0.155</text>
    </g>
    <g id="text_17">
-    <text style="font: 11px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="623.244225" y="47.463997" transform="rotate(-0 623.244225 47.463997)">Information gain</text>
+    <text style="font: 11px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="623.244225" y="47.463997" transform="rotate(-0 623.244225 47.463997)">Change in macro-F1</text>
    </g>
    <g id="text_18">
     <text style="font: 17px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="403.05125" y="15.917584" transform="rotate(-0 403.05125 15.917584)">Additional information matters more than model choice</text>
@@ -230,7 +230,7 @@ z
 " style="fill: #007267"/>
     </g>
     <g id="text_20">
-     <text style="font: 11px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="278.408365" y="46.175865" transform="rotate(-0 278.408365 46.175865)">First semester</text>
+     <text style="font: 11px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="278.408365" y="46.175865" transform="rotate(-0 278.408365 46.175865)">Enrollment + semester one</text>
     </g>
    </g>
   </g>

@@ -27,3 +27,22 @@ The frozen split contains 3,539 training and 885 held-out students. Five shuffle
 | First semester | 0.602 | 0.699 | 0.662 | 0.704 |
 
 Logistic Regression test macro-F1 is 0.455 and 0.604 respectively. The matched forest CV comparison (depth 10, leaf 5, sqrt features) rises from 0.413 to 0.510 with first-semester inputs. Separately tuned comparisons also reflect selection; differences between model families do not isolate nonlinearity. Macro-F1 treats classes equally; dropout precision and recall reveal false positive and false negative tradeoffs obscured by accuracy. The first-semester forest's Enrolled recall is 0.239; the cause is not established. Results describe recorded outcomes rather than dropout timing or causation.
+
+## Predefined smaller feature subset
+
+The smaller Logistic Regression subset retains all 18 enrollment inputs and adds
+only first-semester approved-unit count and grade. These two fields summarize
+academic progress and performance. Both configurations use the same fixed
+classifier and five shuffled stratified training folds (seed 42). Preprocessing
+fits inside each fold. The scores below are mean macro-F1 ± standard deviation
+across folds.
+
+| Inputs | Count | Training CV macro-F1 |
+|---|---:|---:|
+| Enrollment + approved units and grade | 20 | 0.591 ± 0.008 |
+| Enrollment + all semester-one inputs | 24 | 0.615 ± 0.009 |
+
+The full set scored 0.024 higher in training CV. The subset experiment did not
+use the held-out students or change the four main configurations or demo model.
+
+Reproduce with `PYTHONPATH=src python src/compare_feature_subset.py`.
