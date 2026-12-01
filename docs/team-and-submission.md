@@ -2,9 +2,9 @@
 
 | Role | Owner               | Responsibilities                                                                         |
 | ---- | ------------------- | ---------------------------------------------------------------------------------------- |
-| A    | Sahil Panicker      | Data preparation, EDA, Logistic Regression baseline, and feature-subset experiment       |
-| B    | Fabian              | Shared split and metrics, Random Forest tuning, model comparison, and pipeline export    |
-| C    | Mohamed (@mannoubi) | Streamlit app, public deployment, prediction checks, and confusion matrix/error analysis |
+| A    | Sahil (@fearless-dhbw, @s-panicker)       | Data preparation, EDA, Logistic Regression baseline, and feature-subset experiment       |
+| B    | Fabian (@codedeedope)              | Shared split and metrics, Random Forest tuning, model comparison, and pipeline export    |
+| C    | Mohamed (@mannoubim26) | Streamlit app, public deployment, prediction checks, and confusion matrix/error analysis |
 
 Each owner commits their own work, documents their contributions in GitHub and the slides, and prepares to explain their implementation and decisions in the individual viva.
 
