@@ -15,7 +15,7 @@
   institution: text(size: 19pt, institution),
 )
 #speaker-note[
-  *Sahil · 0:10*
+  *Sahil · 0:00–0:10 (0:10)*
 
   Hi everyone. I'm Sahil, and I'm presenting with Fabian and Mohamed. We looked at what the first semester adds to our ability to predict student outcomes.
 ]
@@ -28,7 +28,7 @@ How much do first-semester results improve predictions of recorded degree outcom
 #align(center)[*18 enrollment inputs* → *24 inputs after semester one*]
 
 #speaker-note[
-  *Sahil · 0:30*
+  *Sahil · 0:10–0:40 (0:30)*
 
   Imagine making a prediction on the day a student enrolls. We have 18 inputs at that point. By the end of semester one, we have six more, including grades and the number of units the student passed. We compare those two moments using the same students.
 ]
@@ -49,7 +49,7 @@ How much do first-semester results improve predictions of recorded degree outcom
 )
 
 #speaker-note[
-  *Sahil · 0:50*
+  *Sahil · 0:40–1:30 (0:50)*
 
   We have records for 4,424 students. The outcome tells us whether they had dropped out, graduated, or were still enrolled at the end of the normal program duration. Enrolled is the smallest group in our training set, at about 18 percent. We found no missing entries or duplicate rows. We kept real zeros, like a student passing zero units, and left out second-semester results because they weren't available at either prediction point.
 ]
@@ -60,7 +60,7 @@ How much do first-semester results improve predictions of recorded degree outcom
 #align(center)[Median approved units · *2 Dropout · 5 Enrolled · 6 Graduate*]
 
 #speaker-note[
-  *Sahil · 0:40*
+  *Sahil · 1:30–2:10 (0:40)*
 
   Look at the number of units students passed. The median was two for students who dropped out, five for students who were still enrolled, and six for graduates. The groups overlap, so a student's unit count alone doesn't tell us their outcome. It did give us a good reason to test whether those results help the model.
 ]
@@ -78,7 +78,7 @@ How much do first-semester results improve predictions of recorded degree outcom
 Approved units and grade added *0.099* macro-F1 over enrollment alone. The full set added another *0.024*.
 
 #speaker-note[
-  *Sahil · 0:50*
+  *Sahil · 2:10–3:00 (0:50)*
 
   We chose approved units and grade up front. With the same Logistic Regression model and training folds, adding those two fields raised macro-F1 from 0.492 to 0.591. Adding all six semester-one measures took it to 0.615. Most of the gain came from those first two measures. Fabian, how did that hold up on students the models hadn't seen?
 ]
@@ -93,7 +93,7 @@ Approved units and grade added *0.099* macro-F1 over enrollment alone. The full 
 - Use macro-F1 to give each recorded outcome equal weight.
 
 #speaker-note[
-  *Fabian · 0:50*
+  *Fabian · 3:00–3:50 (0:50)*
 
   We set aside the same 885 students for all four comparisons. Within each training fold, we fitted preprocessing using only the rows assigned to training. We scored the predictions with macro-F1, which gives each outcome equal weight. That way, the smaller Enrolled group counts just as much as Graduate.
 ]
@@ -103,7 +103,7 @@ Approved units and grade added *0.099* macro-F1 over enrollment alone. The full 
 #align(center, image(visuals + "complexity_and_generalization.svg", width: 75%, alt: "Training macro-F1 reaches 1.000 at unlimited depth, while validation improves by only 0.004 over depth 10."))
 
 #speaker-note[
-  *Fabian · 0:50*
+  *Fabian · 3:50–4:40 (0:50)*
 
   We tuned the forest on the five training folds. Look at what happens when we let the trees grow beyond depth ten. The training score reaches one, but the validation score improves by only four thousandths. The deeper trees fit the examples they'd seen much better, with very little extra benefit on validation.
 ]
@@ -124,7 +124,7 @@ Approved units and grade added *0.099* macro-F1 over enrollment alone. The full 
 ]]
 
 #speaker-note[
-  *Fabian · 1:00*
+  *Fabian · 4:40–5:40 (1:00)*
 
   On the held-out students, both models gained about 0.15 macro-F1 when we added semester-one results. With those results the overall scores were almost tied. If our priority is finding students who dropped out, though, Logistic Regression caught about 72 percent of those cases and the forest caught about 66 percent.
 ]
@@ -137,7 +137,7 @@ Approved units and grade added *0.099* macro-F1 over enrollment alone. The full 
 #align(center)[*Student inputs → Fitted preprocessing → Random Forest → Predicted outcome*]
 
 #speaker-note[
-  *Fabian · 0:40*
+  *Fabian · 5:40–6:20 (0:40)*
 
   The project called for a forest export, so that's what powers the demo. The forest had a small cross-validation edge, but those were also the folds we tuned it on. We exported preprocessing with the model so the app applies the same transformations. Mohamed, can you show where the forest gets it wrong and what a prediction looks like?
 ]
@@ -154,7 +154,7 @@ Approved units and grade added *0.099* macro-F1 over enrollment alone. The full 
 )
 
 #speaker-note[
-  *Mohamed · 0:55*
+  *Mohamed · 6:20–7:15 (0:55)*
 
   Look at the Enrolled row. The forest got 38 of those 159 students right and called 66 of them graduates. It also missed 96 students who actually dropped out. An adviser using these predictions to prioritize outreach could overlook those students. We don't have individual withdrawal dates, so we can't say how much time an adviser would have to act.
 ]
@@ -177,11 +177,13 @@ Approved units and grade added *0.099* macro-F1 over enrollment alone. The full 
 #text(size: 0.8em)[*GitHub* #link(repo-url)]
 
 #speaker-note[
-  *Mohamed · 1:35*
+  *Mohamed · 7:15–8:50 (1:35)*
 
   Both links are here. Let's open Streamlit. I'll use the Dropout example. That's the recorded outcome. I'll change approved units from zero to one and submit.
 
   _[Read the prediction and probabilities.]_
 
   Semester-one results helped both models. The forest still misses some Dropout cases. Thanks for listening. We're happy to take questions.
+
+  *Q&A · 8:50–12:00 (3:10)*
 ]
