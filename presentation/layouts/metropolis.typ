@@ -1,4 +1,4 @@
-#import "@preview/touying:0.8.0": appendix, themes, config-common, config-info, speaker-note, utils
+#import "@preview/touying:0.8.0": themes, config-common, config-info, speaker-note, utils
 #import themes.metropolis: metropolis-theme, notes, title-slide as metropolis-title-slide
 
 #let title-slide = metropolis-title-slide.with(config: config-common(freeze-slide-counter: false))

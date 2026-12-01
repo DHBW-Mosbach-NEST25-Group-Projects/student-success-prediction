@@ -1,10 +1,10 @@
-#import "../layouts/metropolis.typ": appendix, speaker-note, title-slide
+#import "../layouts/metropolis.typ": speaker-note, title-slide
 
 #let demo-url = "https://student-success-prediction-pf9xviki5gtemagbvcwbapp.streamlit.app/"
 #let repo-url = "https://github.com/fearless-dhbw/student-success-prediction"
 #let visuals = "/figures/random_forest/visual_experiments/"
 
-#title-slide()
+#title-slide(author: [Sahil · Fabian · Mohamed])
 #speaker-note[Introduce the question during the opening slide's 40 seconds.]
 
 == What changes after semester one?
@@ -110,68 +110,26 @@ The full set improved training CV macro-F1 by *0.024*.
 
 == Live prediction
 
-#link(demo-url)[*Open the public Streamlit app*]
+#text(size: 0.8em, link(demo-url))
 
 1. Choose the Dropout example.
 2. Increase first-semester approved units by one.
 3. Submit and read the model output.
 
-#speaker-note[1:10 · Mohamed. Start with a signed-out window. The preset's name comes from the record; the prediction comes from the fitted pipeline after the input edit. The label may stay the same. If the app is unavailable, show the demo fallback.]
+#speaker-note[1:10 · Mohamed. Start with a signed-out window. The preset's name comes from the record; the prediction comes from the fitted pipeline after the input edit. The label may stay the same. If the app is unavailable, report the locally verified output for the same edit (approved units 0 → 1): Dropout, with model probabilities of 72% Dropout, 25% Graduate, and 3% Enrolled.]
 
-== Who built what?
+== Thank you
 
 #table(
   columns: (1fr, 3fr),
-  [*Sahil Panicker*], [Data preparation, EDA, Logistic Regression and feature-subset analysis],
+  [*Sahil*], [Data preparation, EDA, Logistic Regression and feature-subset analysis],
   [*Fabian*], [Frozen split, metrics, tuning, model comparison and pipeline export],
   [*Mohamed*], [Streamlit integration, deployment, prediction checks and error analysis],
 )
 
-#link(repo-url)[GitHub repository] · #link(demo-url)[Public demo]
+#text(size: 0.8em)[
+  *GitHub* #link(repo-url) \
+  *Demo* #link(demo-url)
+]
 
-#speaker-note[0:25 · Introduce the handoff to individual Q&A. Sahil covers feature timing and the baseline. Fabian covers split and tuning. Mohamed covers inference and errors.]
-
-== Thank you
-
-#link(repo-url)[Code, data and reproducible commands] · #link(demo-url)[Public demo]
-
-#speaker-note[Reserve 3:10 for individual Q&A. The following slides are available during questions.]
-
-#show: appendix
-
-== Backup · Individual predictions changed in both directions
-
-#align(center, image(visuals + "student_correctness_transitions.svg", width: 95%, alt: "The forest gained 182 correct classifications and lost 55 when adding first-semester inputs."))
-
-#speaker-note[These are paired correctness transitions on the same held-out students. They measure changes in the count of correct classifications.]
-
-== Backup · Enrollment patterns
-
-#grid(columns: (1fr, 1fr), gutter: 0.5em, align: horizon,
-  image("/figures/eda/02_enrollment_characteristics.png", width: 100%, alt: "Age and admission grade by recorded outcome."),
-  image("/figures/eda/03_course_outcome_composition.png", width: 100%, alt: "Recorded outcome composition by course code."),
-)
-
-#speaker-note[Both charts describe training data. Discuss overlap or the variation across course codes if asked.]
-
-== Backup · Logistic Regression errors
-
-#align(center, image("/figures/logistic_regression/confusion_matrix_first_semester.png", width: 53%, alt: "First-semester Logistic Regression confusion matrix."))
-
-#speaker-note[Use this slide if asked how baseline errors differ from those of the deployed forest.]
-
-== Demo fallback · Dropout example
-
-Approved units in semester one · *0 → 1*
-
-*Predicted outcome · Dropout*
-
-#table(
-  columns: (1.3fr, 1fr),
-  table.header([*Recorded outcome class*], [*Model probability*]),
-  [Dropout], [72%],
-  [Graduate], [25%],
-  [Enrolled], [3%],
-)
-
-#speaker-note[Show this if the public app is unavailable. These values come from the exported forest after applying the demo edit to the app's Dropout preset, dataset row 0. The probabilities are model outputs and have not been calibrated.]
+#speaker-note[0:25 · Introduce the handoff to individual Q&A. Sahil covers feature timing and the baseline. Fabian covers split and tuning. Mohamed covers inference and errors. Reserve 3:10 for individual Q&A.]

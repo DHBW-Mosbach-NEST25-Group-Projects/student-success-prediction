@@ -29,8 +29,7 @@ The notes PDF contains one page per slide in deck order. The regular slide PDF k
 
 ## Rehearsal
 
-Present the 11 main content slides in 8:50 including the live demo, then allow
-3:10 for individual Q&A. The four slides after Thank you are available for
-questions or demo fallback. Open the public app signed out and rehearse the
-Dropout preset with approved units changed from 0 to 1. The fallback shows the
-exported model's prediction for that edit.
+Allow 8:50 for the presentation and live demo, then 3:10 for individual Q&A.
+Open the public app signed out and rehearse the Dropout preset with approved
+units changed from 0 to 1. The live-demo speaker notes include the locally
+verified output for that edit.
