@@ -6,10 +6,10 @@ The three outcome labels are **Dropout**, **Enrolled**, and **Graduate**. They d
 
 ## Experiment
 
-| Model | Enrollment features | Enrollment + first-semester features |
-|---|---|---|
-| Logistic Regression baseline | Complete | Complete |
-| Tuned Random Forest | Complete | Complete |
+| Model                        | Enrollment features | Enrollment + first-semester features |
+| ---------------------------- | ------------------- | ------------------------------------ |
+| Logistic Regression baseline | Complete            | Complete                             |
+| Tuned Random Forest          | Complete            | Complete                             |
 
 Use the same stratified train/test split for all four configurations. Fit preprocessing, select features, and tune hyperparameters using training data and cross-validation. Report held-out macro-F1, dropout precision and recall, and a confusion matrix. See the [evaluation protocol](docs/evaluation.md).
 
@@ -20,6 +20,7 @@ Use the same stratified train/test split for all four configurations. Fit prepro
 ## Setup
 
 with pip:
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
@@ -30,6 +31,7 @@ python -m pytest tests -q
 ```
 
 alternatively with uv:
+
 ```bash
 uv venv .venv
 source .venv/bin/activate
@@ -55,17 +57,17 @@ comparison interface.
 
 ## Repository structure
 
-| Location | Purpose |
-|---|---|
-| [data/](data/README.md) | Data source, feature timing, and processed dataset |
-| [src/](src/README.md) | Preprocessing, training, and evaluation code |
-| [app/](app/README.md) | Streamlit demo and model integration |
-| [docs/evaluation.md](docs/evaluation.md) | Comparison design, metrics, and results template |
-| [docs/team-and-submission.md](docs/team-and-submission.md) | Ownership, rubric, and submission checklist |
+| Location                                                   | Purpose                                            |
+| ---------------------------------------------------------- | -------------------------------------------------- |
+| [data/](data/README.md)                                    | Data source, feature timing, and processed dataset |
+| [src/](src/README.md)                                      | Preprocessing, training, and evaluation code       |
+| [app/](app/README.md)                                      | Streamlit demo and model integration               |
+| [docs/evaluation.md](docs/evaluation.md)                   | Comparison design, metrics, and results template   |
+| [docs/team-and-submission.md](docs/team-and-submission.md) | Ownership, rubric, and submission checklist        |
 
 ## Project status
 
-The shared dataset, frozen split, Logistic Regression baselines, and Random Forest experiments are complete. The Streamlit app remains to be implemented. Add the public Streamlit URL only after verifying live predictions in a signed-out browser.
+The shared dataset, frozen split, Logistic Regression baselines, Random Forest experiments, and local Streamlit demo implementation are complete. Add the public Streamlit URL only after verifying live predictions in a signed-out browser.
 
 ## Random Forest experiments
 
@@ -78,3 +80,19 @@ jupyter nbconvert --to notebook --execute --inplace notebooks/03_person_b_random
 ```
 
 Training performs two small grid searches and may take several minutes. It uses the committed processed data and split. See `docs/HANDOFF_PERSON_B.md` for artifacts and inference.
+
+## Streamlit demo (Person C)
+
+Run the one-page app locally:
+
+```bash
+streamlit run app/streamlit_app.py
+```
+
+Verify serialized-model parity with held-out Random Forest predictions:
+
+```bash
+python app/verify_prediction_parity.py
+```
+
+After public deployment, add the signed-out URL here.

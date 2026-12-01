@@ -1,10 +1,10 @@
 # Team and submission
 
-| Role | Owner | Responsibilities |
-|---|---|---|
-| A | To assign | Data preparation, EDA, Logistic Regression baseline, and feature-subset experiment |
-| B | To assign | Shared split and metrics, Random Forest tuning, model comparison, and pipeline export |
-| C | To assign | Streamlit app, public deployment, prediction checks, and confusion matrix/error analysis |
+| Role | Owner               | Responsibilities                                                                         |
+| ---- | ------------------- | ---------------------------------------------------------------------------------------- |
+| A    | Person A (teammate) | Data preparation, EDA, Logistic Regression baseline, and feature-subset experiment       |
+| B    | Fabian              | Shared split and metrics, Random Forest tuning, model comparison, and pipeline export    |
+| C    | Mohamed (@mannoubi) | Streamlit app, public deployment, prediction checks, and confusion matrix/error analysis |
 
 Each owner commits their own work, documents their contributions in GitHub and the slides, and prepares to explain their implementation and decisions in the individual viva.
 
