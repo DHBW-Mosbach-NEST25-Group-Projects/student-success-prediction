@@ -16,3 +16,13 @@ typst compile --root .. main.typ student-success-demo.pdf
 The PDF is written to `presentation/student-success-demo.pdf`. The `--root ..` flag lets Typst read the shared outcome chart in the repository's `figures/` directory.
 
 Replace `compile` with `watch` to rebuild the same PDF while editing. Typst needs network access to download the package on the first build if it is absent from the local cache.
+
+## Speaker notes
+
+Add a `#speaker-note[Your talking points]` block within a slide or immediately after `#title-slide()`. Export a separate notes PDF from inside `presentation/`:
+
+```sh
+typst compile --root .. --input notes=true main.typ student-success-notes.pdf
+```
+
+The notes PDF contains one page per slide in deck order. The regular slide PDF keeps notes off the slides.
