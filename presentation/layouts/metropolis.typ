@@ -3,6 +3,16 @@
 
 #let title-slide = metropolis-title-slide.with(config: config-common(freeze-slide-counter: false))
 
+#let diagram-step(body) = block(
+  width: 100%,
+  fill: rgb("#e7f2ef"),
+  inset: 10pt,
+  radius: 3pt,
+  align(center, body),
+)
+
+#let diagram-arrow(body) = text(fill: rgb("#164c42"), weight: "bold", body)
+
 #let slide-number(self) = if not self.appendix {
   context utils.slide-counter.display() + " / " + utils.last-slide-number
 }
