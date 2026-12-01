@@ -1,5 +1,5 @@
 #import "layouts/metropolis.typ": deck
-#import "content/demo.typ": title, subtitle, institution
+#import "content/content.typ": title, subtitle, institution
 
 #show: deck.with(
   title: title,
@@ -7,4 +7,4 @@
   institution: institution,
 )
 
-#include "content/demo.typ"
+#include "content/content.typ"
