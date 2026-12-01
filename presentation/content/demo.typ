@@ -1,4 +1,4 @@
-#import "../layouts/metropolis.typ": speaker-note, title-slide
+#import "../layouts/metropolis.typ": appendix, speaker-note, title-slide
 
 #let demo-url = "https://student-success-prediction-pf9xviki5gtemagbvcwbapp.streamlit.app/"
 #let repo-url = "https://github.com/fearless-dhbw/student-success-prediction"
@@ -136,6 +136,8 @@ The full set improved training CV macro-F1 by *0.024*.
 #link(repo-url)[Code, data and reproducible commands] · #link(demo-url)[Public demo]
 
 #speaker-note[Reserve 3:10 for individual Q&A. The following slides are available during questions.]
+
+#show: appendix
 
 == Backup · Individual predictions changed in both directions
 
