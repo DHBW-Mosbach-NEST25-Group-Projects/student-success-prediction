@@ -1,0 +1,5 @@
+owner,scenario,model,split,n_samples,accuracy,macro_f1,weighted_f1,dropout_precision,dropout_recall,train_seconds,seed
+Person A,enrollment_only,Majority class (Graduate),train,3539,0.4992935857586889,0.22201281568036188,0.33254872447629225,0.0,0.0,,42
+Person A,enrollment_only,Majority class (Graduate),test,885,0.4994350282485876,0.22205476011052497,0.33270577616560015,0.0,0.0,,42
+Person A,first_semester,Majority class (Graduate),train,3539,0.4992935857586889,0.22201281568036188,0.33254872447629225,0.0,0.0,,42
+Person A,first_semester,Majority class (Graduate),test,885,0.4994350282485876,0.22205476011052497,0.33270577616560015,0.0,0.0,,42

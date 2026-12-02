@@ -1,0 +1,26 @@
+subset,n_features,fold,macro_f1,seed
+Enrollment only,18,1,0.49702141900937075,42
+Enrollment only,18,2,0.5101021931798705,42
+Enrollment only,18,3,0.5112849882902802,42
+Enrollment only,18,4,0.46709335598224494,42
+Enrollment only,18,5,0.47490885661630466,42
+Enrollment + approved units,19,1,0.5780175885895873,42
+Enrollment + approved units,19,2,0.5781915410525151,42
+Enrollment + approved units,19,3,0.58085923836903,42
+Enrollment + approved units,19,4,0.556702540042544,42
+Enrollment + approved units,19,5,0.5837464635476332,42
+Enrollment + grade,19,1,0.5743214846051726,42
+Enrollment + grade,19,2,0.5673324113744599,42
+Enrollment + grade,19,3,0.5743169505732321,42
+Enrollment + grade,19,4,0.5472017862352435,42
+Enrollment + grade,19,5,0.5392024008092605,42
+Enrollment + approved units and grade,20,1,0.5973470360887468,42
+Enrollment + approved units and grade,20,2,0.5953309052234462,42
+Enrollment + approved units and grade,20,3,0.596213137402287,42
+Enrollment + approved units and grade,20,4,0.5764935457029035,42
+Enrollment + approved units and grade,20,5,0.5880138884822221,42
+Enrollment + all semester-one inputs,24,1,0.6273434636093876,42
+Enrollment + all semester-one inputs,24,2,0.6099956637569456,42
+Enrollment + all semester-one inputs,24,3,0.6029343982791168,42
+Enrollment + all semester-one inputs,24,4,0.611828102887323,42
+Enrollment + all semester-one inputs,24,5,0.6230887252058892,42

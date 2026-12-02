@@ -14,8 +14,7 @@ from .data import load_dataset, get_features_and_target
 from .features import get_feature_columns
 from .preprocessing import build_preprocessor
 from .split import load_split_indices, SEED
-from .evaluation import evaluate_classifier, METRIC_COLUMNS
-from .logistic_regression import _scoring
+from .evaluation import evaluate_classifier, METRIC_COLUMNS, multiclass_scoring
 
 ROOT = Path(__file__).resolve().parents[2]
 SCENARIOS = ('enrollment_only', 'first_semester')
@@ -47,9 +46,9 @@ def run_training():
     records, reports, matrices, predictions = [], [], [], []
     for scenario, (X, y, search) in searches.items():
         model = search.best_estimator_
-        selected = cross_validate(build_pipeline(X.iloc[train]).set_params(**search.best_params_), X.iloc[train], y.iloc[train], cv=cv, scoring=_scoring())
+        selected = cross_validate(build_pipeline(X.iloc[train]).set_params(**search.best_params_), X.iloc[train], y.iloc[train], cv=cv, scoring=multiclass_scoring())
         record = {'owner': 'Person B', 'scenario': scenario, 'model': 'Random Forest', 'split': '5-fold CV (training only)', 'n_samples': len(train), 'seed': SEED, 'train_seconds': np.nan, 'cv_std_macro_f1': selected['test_macro_f1'].std()}
-        record.update({k: selected['test_'+k].mean() for k in _scoring()})
+        record.update({k: selected['test_'+k].mean() for k in multiclass_scoring()})
         records.append(record)
         for split, idx in [('train', train), ('test', test)]:
             rec, report, matrix = evaluate_classifier(model, X.iloc[idx], y.iloc[idx], split, scenario, owner='Person B', model_name='Random Forest')

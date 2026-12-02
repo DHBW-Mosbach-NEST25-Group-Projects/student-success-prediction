@@ -10,12 +10,14 @@ Each owner commits their own work, documents their contributions in GitHub and t
 
 ## Submission checklist
 
-- [ ] Problem and data pipeline (15 marks). Research question, data provenance, cleaning, feature engineering, and EDA.
-- [ ] Model progression (20 marks). Baseline, tuned ensemble, feature selection, fair comparison, and diagnostics.
-- [ ] Evaluation and visuals (15 marks). Metrics for each configuration, confusion matrix, and discussion of errors.
+- [x] Problem and data pipeline (15 marks). Research question, data provenance, cleaning, feature engineering, EDA, timing audit and data dictionary are documented.
+- [x] Model progression (20 marks). Majority baseline, Logistic Regression, tuned Random Forest, predefined feature-subset comparison and fair shared-split comparison are available.
+- [x] Evaluation and visuals (15 marks). Metrics for each configuration, confusion matrices, reports and documented recurring errors are available.
 - [ ] Live deployment (15 marks). Public link opens in a signed-out session and returns predictions.
-- [ ] Ownership and viva (15 marks). Contributors and responsibilities documented in GitHub and slides.
-- [ ] GitHub contains clean code, the preprocessed dataset, and a structured README with reproducible commands.
-- [ ] Deck has at most 15 slides excluding title and thank-you slides. Presentation, demo, and individual Q&A fit in 12 minutes.
+- [x] Ownership and viva (15 marks). Contributors, responsibilities and speaker roles are documented in GitHub and slides; individual rehearsal remains required.
+- [x] GitHub contains clean code, the preprocessed dataset, a structured README and reproducible commands.
+- [x] Deck source contains 11 main slides (within the 15-slide maximum); final timing rehearsal remains required.
 
-Team target: November 25 for a working demo, final results, and rehearsal. Course presentation windows are December 2 and December 9. Record the assigned date here when confirmed.
+**Outstanding final checks:** Person C must verify signed-out deployment; the team
+must confirm whether the 12-minute session includes Q&A, rehearse against that
+limit, and record the assigned presentation date (2 or 9 December 2026).

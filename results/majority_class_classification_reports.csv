@@ -1,0 +1,21 @@
+label,precision,recall,f1-score,support,owner,scenario,model,split
+Dropout,0.0,0.0,0.0,1137.0,Person A,enrollment_only,Majority class (Graduate),train
+Enrolled,0.0,0.0,0.0,635.0,Person A,enrollment_only,Majority class (Graduate),train
+Graduate,0.4992935857586889,1.0,0.6660384470410856,1767.0,Person A,enrollment_only,Majority class (Graduate),train
+macro avg,0.1664311952528963,0.3333333333333333,0.22201281568036188,3539.0,Person A,enrollment_only,Majority class (Graduate),train
+weighted avg,0.24929408477976922,0.4992935857586889,0.33254872447629225,3539.0,Person A,enrollment_only,Majority class (Graduate),train
+Dropout,0.0,0.0,0.0,284.0,Person A,enrollment_only,Majority class (Graduate),test
+Enrolled,0.0,0.0,0.0,159.0,Person A,enrollment_only,Majority class (Graduate),test
+Graduate,0.4994350282485876,1.0,0.6661642803315749,442.0,Person A,enrollment_only,Majority class (Graduate),test
+macro avg,0.1664783427495292,0.3333333333333333,0.22205476011052497,885.0,Person A,enrollment_only,Majority class (Graduate),test
+weighted avg,0.24943534744166748,0.4994350282485876,0.33270577616560015,885.0,Person A,enrollment_only,Majority class (Graduate),test
+Dropout,0.0,0.0,0.0,1137.0,Person A,first_semester,Majority class (Graduate),train
+Enrolled,0.0,0.0,0.0,635.0,Person A,first_semester,Majority class (Graduate),train
+Graduate,0.4992935857586889,1.0,0.6660384470410856,1767.0,Person A,first_semester,Majority class (Graduate),train
+macro avg,0.1664311952528963,0.3333333333333333,0.22201281568036188,3539.0,Person A,first_semester,Majority class (Graduate),train
+weighted avg,0.24929408477976922,0.4992935857586889,0.33254872447629225,3539.0,Person A,first_semester,Majority class (Graduate),train
+Dropout,0.0,0.0,0.0,284.0,Person A,first_semester,Majority class (Graduate),test
+Enrolled,0.0,0.0,0.0,159.0,Person A,first_semester,Majority class (Graduate),test
+Graduate,0.4994350282485876,1.0,0.6661642803315749,442.0,Person A,first_semester,Majority class (Graduate),test
+macro avg,0.1664783427495292,0.3333333333333333,0.22205476011052497,885.0,Person A,first_semester,Majority class (Graduate),test
+weighted avg,0.24943534744166748,0.4994350282485876,0.33270577616560015,885.0,Person A,first_semester,Majority class (Graduate),test

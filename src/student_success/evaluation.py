@@ -5,7 +5,13 @@ from __future__ import annotations
 from time import perf_counter
 
 import pandas as pd
-from sklearn.metrics import classification_report, confusion_matrix
+from sklearn.metrics import (
+    classification_report,
+    confusion_matrix,
+    make_scorer,
+    precision_score,
+    recall_score,
+)
 
 from . import CLASS_LABELS
 from .split import SEED
@@ -25,6 +31,23 @@ METRIC_COLUMNS = [
     "train_seconds",
     "seed",
 ]
+
+REPORT_LABELS = [*CLASS_LABELS, "macro avg", "weighted avg"]
+
+
+def multiclass_scoring() -> dict:
+    """Return the shared CV scoring definitions for all project classifiers."""
+    return {
+        "accuracy": "accuracy",
+        "macro_f1": "f1_macro",
+        "weighted_f1": "f1_weighted",
+        "dropout_precision": make_scorer(
+            precision_score, labels=["Dropout"], average="macro", zero_division=0
+        ),
+        "dropout_recall": make_scorer(
+            recall_score, labels=["Dropout"], average="macro", zero_division=0
+        ),
+    }
 
 
 def evaluate_classifier(
@@ -61,10 +84,13 @@ def evaluate_classifier(
         "train_seconds": train_seconds,
         "seed": SEED,
     }
-    report_frame = (
-        pd.DataFrame(report).T.rename_axis("label").reset_index().assign(
-            owner=owner, scenario=scenario, model=model_name, split=split_name
-        )
+    report_frame = pd.DataFrame(
+        [
+            {"label": label, **report[label]}
+            for label in REPORT_LABELS
+        ]
+    ).assign(
+        owner=owner, scenario=scenario, model=model_name, split=split_name
     )
     matrix = confusion_matrix(y, predictions, labels=list(CLASS_LABELS))
     matrix_frame = pd.DataFrame(matrix, index=CLASS_LABELS, columns=CLASS_LABELS)
