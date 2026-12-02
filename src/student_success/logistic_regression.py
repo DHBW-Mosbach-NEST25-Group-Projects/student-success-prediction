@@ -10,15 +10,20 @@ import joblib
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+import sklearn
 from sklearn.base import clone
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import make_scorer, precision_score, recall_score
 from sklearn.model_selection import StratifiedKFold
 from sklearn.pipeline import Pipeline
 
 from . import CLASS_LABELS, TARGET_COLUMN
 from .data import get_features_and_target, load_dataset
-from .evaluation import METRIC_COLUMNS, evaluate_classifier, evaluate_cross_validation
+from .evaluation import (
+    METRIC_COLUMNS,
+    evaluate_classifier,
+    evaluate_cross_validation,
+    multiclass_scoring,
+)
 from .features import get_feature_columns
 from .preprocessing import build_preprocessor
 from .split import SEED, load_split_indices
@@ -53,17 +58,8 @@ def build_logistic_regression_pipeline(X_train: pd.DataFrame) -> Pipeline:
 
 
 def _scoring() -> dict:
-    return {
-        "accuracy": "accuracy",
-        "macro_f1": "f1_macro",
-        "weighted_f1": "f1_weighted",
-        "dropout_precision": make_scorer(
-            precision_score, labels=["Dropout"], average="macro", zero_division=0
-        ),
-        "dropout_recall": make_scorer(
-            recall_score, labels=["Dropout"], average="macro", zero_division=0
-        ),
-    }
+    """Backward-compatible alias for the shared project scoring definitions."""
+    return multiclass_scoring()
 
 
 def _save_confusion_matrix(matrix: pd.DataFrame, scenario: str) -> None:
@@ -100,13 +96,15 @@ def train_scenario(frame: pd.DataFrame, scenario: str) -> tuple[list[dict], pd.D
     """Cross-validate, fit, test, and persist one fixed-scenario baseline."""
     feature_columns = get_feature_columns(scenario)
     X, y = get_features_and_target(frame, feature_columns)
-    train_index, test_index = load_split_indices(PROCESSED_DIR / "split_indices.npz")
+    train_index, test_index = load_split_indices(PROCESSED_DIR / "split_indices.npz", frame=frame)
     X_train, y_train = X.iloc[train_index], y.iloc[train_index]
     X_test, y_test = X.iloc[test_index], y.iloc[test_index]
 
     pipeline = build_logistic_regression_pipeline(X_train)
     cv = StratifiedKFold(n_splits=CV_FOLDS, shuffle=True, random_state=SEED)
-    cv_scores, cv_seconds = evaluate_cross_validation(pipeline, X_train, y_train, cv, _scoring())
+    cv_scores, cv_seconds = evaluate_cross_validation(
+        pipeline, X_train, y_train, cv, multiclass_scoring()
+    )
     cv_record = {
         "owner": OWNER,
         "scenario": scenario,
@@ -154,12 +152,25 @@ def train_scenario(frame: pd.DataFrame, scenario: str) -> tuple[list[dict], pd.D
         "target_column": TARGET_COLUMN,
         "class_labels": list(CLASS_LABELS),
         "feature_columns": feature_columns,
+        "feature_types": {column: str(X_train[column].dtype) for column in feature_columns},
         "random_state": SEED,
         "cv_folds": CV_FOLDS,
+        "estimator_classes": list(fitted_pipeline.classes_),
         "estimator": {
             "C": 1.0,
             "max_iter": 2000,
             "solver": "lbfgs",
+        },
+        "sklearn_version": sklearn.__version__,
+        "pandas_version": pd.__version__,
+        "numpy_version": np.__version__,
+        "joblib_version": joblib.__version__,
+        "version_fields_provenance": "training environment",
+        "training_environment": {
+            "sklearn_version": sklearn.__version__,
+            "pandas_version": pd.__version__,
+            "numpy_version": np.__version__,
+            "joblib_version": joblib.__version__,
         },
     }
     (ARTIFACTS_DIR / f"logistic_regression_{scenario}_metadata.json").write_text(

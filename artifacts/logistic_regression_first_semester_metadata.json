@@ -39,5 +39,48 @@
     "C": 1.0,
     "max_iter": 2000,
     "solver": "lbfgs"
+  },
+  "feature_types": {
+    "Marital status": "int64",
+    "Application mode": "int64",
+    "Application order": "int64",
+    "Course": "int64",
+    "Daytime/evening attendance": "int64",
+    "Previous qualification": "int64",
+    "Previous qualification (grade)": "float64",
+    "Nacionality": "int64",
+    "Mother's qualification": "int64",
+    "Father's qualification": "int64",
+    "Mother's occupation": "int64",
+    "Father's occupation": "int64",
+    "Admission grade": "float64",
+    "Displaced": "int64",
+    "Educational special needs": "int64",
+    "Gender": "int64",
+    "Age at enrollment": "int64",
+    "International": "int64",
+    "Curricular units 1st sem (credited)": "int64",
+    "Curricular units 1st sem (enrolled)": "int64",
+    "Curricular units 1st sem (evaluations)": "int64",
+    "Curricular units 1st sem (approved)": "int64",
+    "Curricular units 1st sem (grade)": "float64",
+    "Curricular units 1st sem (without evaluations)": "int64"
+  },
+  "estimator_classes": [
+    "Dropout",
+    "Enrolled",
+    "Graduate"
+  ],
+  "sklearn_version": "1.5.1",
+  "pandas_version": "2.2.2",
+  "numpy_version": "1.26.4",
+  "joblib_version": "1.4.2",
+  "version_fields_provenance": "metadata refresh environment; original training versions not recorded",
+  "training_environment": "not recorded at original fit",
+  "metadata_refresh_environment": {
+    "sklearn_version": "1.5.1",
+    "pandas_version": "2.2.2",
+    "numpy_version": "1.26.4",
+    "joblib_version": "1.4.2"
   }
 }

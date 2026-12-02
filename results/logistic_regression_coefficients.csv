@@ -1,0 +1,1357 @@
+scenario,class_label,transformed_feature,raw_feature,coefficient,absolute_coefficient
+enrollment_only,Dropout,numeric__Application order,Application order,0.07300414557723835,0.07300414557723835
+enrollment_only,Dropout,numeric__Previous qualification (grade),Previous qualification (grade),0.017375802990388753,0.017375802990388753
+enrollment_only,Dropout,numeric__Admission grade,Admission grade,-0.13108826744328989,0.13108826744328989
+enrollment_only,Dropout,numeric__Age at enrollment,Age at enrollment,0.1659036922265714,0.1659036922265714
+enrollment_only,Dropout,categorical__Marital status_1,Marital status,0.08077528117086108,0.08077528117086108
+enrollment_only,Dropout,categorical__Marital status_2,Marital status,-0.15437393611587827,0.15437393611587827
+enrollment_only,Dropout,categorical__Marital status_3,Marital status,0.044628123043641,0.044628123043641
+enrollment_only,Dropout,categorical__Marital status_4,Marital status,-0.24489990469386658,0.24489990469386658
+enrollment_only,Dropout,categorical__Marital status_5,Marital status,-0.1418234464208244,0.1418234464208244
+enrollment_only,Dropout,categorical__Marital status_6,Marital status,0.46453303313572386,0.46453303313572386
+enrollment_only,Dropout,categorical__Application mode_1,Application mode,-0.21995538487090674,0.21995538487090674
+enrollment_only,Dropout,categorical__Application mode_2,Application mode,0.20905420601675995,0.20905420601675995
+enrollment_only,Dropout,categorical__Application mode_5,Application mode,-0.5957335750140843,0.5957335750140843
+enrollment_only,Dropout,categorical__Application mode_7,Application mode,0.9218483983642748,0.9218483983642748
+enrollment_only,Dropout,categorical__Application mode_10,Application mode,0.32771320952026595,0.32771320952026595
+enrollment_only,Dropout,categorical__Application mode_15,Application mode,-0.6164608204084465,0.6164608204084465
+enrollment_only,Dropout,categorical__Application mode_16,Application mode,-0.6865840605863701,0.6865840605863701
+enrollment_only,Dropout,categorical__Application mode_17,Application mode,0.06895362037745426,0.06895362037745426
+enrollment_only,Dropout,categorical__Application mode_18,Application mode,0.5115616493347008,0.5115616493347008
+enrollment_only,Dropout,categorical__Application mode_26,Application mode,0.06594968725931476,0.06594968725931476
+enrollment_only,Dropout,categorical__Application mode_27,Application mode,0.1297769115196858,0.1297769115196858
+enrollment_only,Dropout,categorical__Application mode_39,Application mode,0.5959839643989101,0.5959839643989101
+enrollment_only,Dropout,categorical__Application mode_42,Application mode,0.3293773942045632,0.3293773942045632
+enrollment_only,Dropout,categorical__Application mode_43,Application mode,0.033809082653738366,0.033809082653738366
+enrollment_only,Dropout,categorical__Application mode_44,Application mode,-0.22234106623929273,0.22234106623929273
+enrollment_only,Dropout,categorical__Application mode_51,Application mode,0.13094293889820413,0.13094293889820413
+enrollment_only,Dropout,categorical__Application mode_53,Application mode,-0.6848829993796178,0.6848829993796178
+enrollment_only,Dropout,categorical__Application mode_57,Application mode,-0.2501740059294952,0.2501740059294952
+enrollment_only,Dropout,categorical__Course_33,Course,0.2753731049530707,0.2753731049530707
+enrollment_only,Dropout,categorical__Course_171,Course,0.34249493318240276,0.34249493318240276
+enrollment_only,Dropout,categorical__Course_8014,Course,-0.3782798972902054,0.3782798972902054
+enrollment_only,Dropout,categorical__Course_9003,Course,-0.20525970490547724,0.20525970490547724
+enrollment_only,Dropout,categorical__Course_9070,Course,-0.3099388090368875,0.3099388090368875
+enrollment_only,Dropout,categorical__Course_9085,Course,-0.17646239107238576,0.17646239107238576
+enrollment_only,Dropout,categorical__Course_9119,Course,0.2178065980862959,0.2178065980862959
+enrollment_only,Dropout,categorical__Course_9130,Course,0.5911369633859372,0.5911369633859372
+enrollment_only,Dropout,categorical__Course_9147,Course,-0.037239127181985826,0.037239127181985826
+enrollment_only,Dropout,categorical__Course_9238,Course,-0.20884216028585,0.20884216028585
+enrollment_only,Dropout,categorical__Course_9254,Course,0.13177292444727792,0.13177292444727792
+enrollment_only,Dropout,categorical__Course_9500,Course,-0.5622255940569636,0.5622255940569636
+enrollment_only,Dropout,categorical__Course_9556,Course,-0.20190399336605525,0.20190399336605525
+enrollment_only,Dropout,categorical__Course_9670,Course,-0.19737298348742732,0.19737298348742732
+enrollment_only,Dropout,categorical__Course_9773,Course,0.08377476171826112,0.08377476171826112
+enrollment_only,Dropout,categorical__Course_9853,Course,0.42967110249076157,0.42967110249076157
+enrollment_only,Dropout,categorical__Course_9991,Course,0.2543334225388752,0.2543334225388752
+enrollment_only,Dropout,categorical__Daytime/evening attendance_0,Daytime/evening attendance,-0.12394647475132939,0.12394647475132939
+enrollment_only,Dropout,categorical__Daytime/evening attendance_1,Daytime/evening attendance,0.17278562487097904,0.17278562487097904
+enrollment_only,Dropout,categorical__Previous qualification_1,Previous qualification,-0.21722504263591236,0.21722504263591236
+enrollment_only,Dropout,categorical__Previous qualification_2,Previous qualification,0.5845129759631427,0.5845129759631427
+enrollment_only,Dropout,categorical__Previous qualification_3,Previous qualification,0.2361678766316508,0.2361678766316508
+enrollment_only,Dropout,categorical__Previous qualification_4,Previous qualification,0.20539674748092832,0.20539674748092832
+enrollment_only,Dropout,categorical__Previous qualification_5,Previous qualification,0.35662562549047044,0.35662562549047044
+enrollment_only,Dropout,categorical__Previous qualification_6,Previous qualification,-0.39320565437808097,0.39320565437808097
+enrollment_only,Dropout,categorical__Previous qualification_9,Previous qualification,0.6053408541829547,0.6053408541829547
+enrollment_only,Dropout,categorical__Previous qualification_10,Previous qualification,-0.24168514891616147,0.24168514891616147
+enrollment_only,Dropout,categorical__Previous qualification_12,Previous qualification,-0.24461112580563973,0.24461112580563973
+enrollment_only,Dropout,categorical__Previous qualification_14,Previous qualification,0.3196615255839907,0.3196615255839907
+enrollment_only,Dropout,categorical__Previous qualification_15,Previous qualification,-0.5357162035848061,0.5357162035848061
+enrollment_only,Dropout,categorical__Previous qualification_19,Previous qualification,0.17766959734614524,0.17766959734614524
+enrollment_only,Dropout,categorical__Previous qualification_38,Previous qualification,-0.2878175838308412,0.2878175838308412
+enrollment_only,Dropout,categorical__Previous qualification_39,Previous qualification,0.14021094059986944,0.14021094059986944
+enrollment_only,Dropout,categorical__Previous qualification_40,Previous qualification,-0.7129215625403085,0.7129215625403085
+enrollment_only,Dropout,categorical__Previous qualification_42,Previous qualification,0.3320095679749703,0.3320095679749703
+enrollment_only,Dropout,categorical__Previous qualification_43,Previous qualification,-0.2755742394427339,0.2755742394427339
+enrollment_only,Dropout,categorical__Nacionality_1,Nacionality,0.03250377546015859,0.03250377546015859
+enrollment_only,Dropout,categorical__Nacionality_2,Nacionality,-0.21377966947292198,0.21377966947292198
+enrollment_only,Dropout,categorical__Nacionality_6,Nacionality,-0.2642708641624254,0.2642708641624254
+enrollment_only,Dropout,categorical__Nacionality_11,Nacionality,-0.5663487075228834,0.5663487075228834
+enrollment_only,Dropout,categorical__Nacionality_13,Nacionality,-0.06645475720397419,0.06645475720397419
+enrollment_only,Dropout,categorical__Nacionality_14,Nacionality,-0.1236763793161062,0.1236763793161062
+enrollment_only,Dropout,categorical__Nacionality_21,Nacionality,0.3210491830174537,0.3210491830174537
+enrollment_only,Dropout,categorical__Nacionality_22,Nacionality,0.3468415277226034,0.3468415277226034
+enrollment_only,Dropout,categorical__Nacionality_24,Nacionality,0.1647620769943206,0.1647620769943206
+enrollment_only,Dropout,categorical__Nacionality_25,Nacionality,-0.38752172286547965,0.38752172286547965
+enrollment_only,Dropout,categorical__Nacionality_26,Nacionality,-0.11661749405447232,0.11661749405447232
+enrollment_only,Dropout,categorical__Nacionality_32,Nacionality,-0.04090265752971056,0.04090265752971056
+enrollment_only,Dropout,categorical__Nacionality_41,Nacionality,0.021215468922620488,0.021215468922620488
+enrollment_only,Dropout,categorical__Nacionality_62,Nacionality,-0.137458985805071,0.137458985805071
+enrollment_only,Dropout,categorical__Nacionality_100,Nacionality,0.4055226071158879,0.4055226071158879
+enrollment_only,Dropout,categorical__Nacionality_101,Nacionality,0.07952732724367188,0.07952732724367188
+enrollment_only,Dropout,categorical__Nacionality_103,Nacionality,0.3355050486701596,0.3355050486701596
+enrollment_only,Dropout,categorical__Nacionality_105,Nacionality,0.27848492094141974,0.27848492094141974
+enrollment_only,Dropout,categorical__Nacionality_108,Nacionality,-0.019541548035593805,0.019541548035593805
+enrollment_only,Dropout,categorical__Mother's qualification_1,Mother's qualification,-0.19594156801648663,0.19594156801648663
+enrollment_only,Dropout,categorical__Mother's qualification_2,Mother's qualification,-0.6168875777066272,0.6168875777066272
+enrollment_only,Dropout,categorical__Mother's qualification_3,Mother's qualification,-0.24917309454366895,0.24917309454366895
+enrollment_only,Dropout,categorical__Mother's qualification_4,Mother's qualification,-0.686157034963905,0.686157034963905
+enrollment_only,Dropout,categorical__Mother's qualification_5,Mother's qualification,-0.09525994625459229,0.09525994625459229
+enrollment_only,Dropout,categorical__Mother's qualification_6,Mother's qualification,-0.12415289083751037,0.12415289083751037
+enrollment_only,Dropout,categorical__Mother's qualification_9,Mother's qualification,0.8284211275323091,0.8284211275323091
+enrollment_only,Dropout,categorical__Mother's qualification_10,Mother's qualification,0.10313919775722202,0.10313919775722202
+enrollment_only,Dropout,categorical__Mother's qualification_11,Mother's qualification,0.0903063435822674,0.0903063435822674
+enrollment_only,Dropout,categorical__Mother's qualification_12,Mother's qualification,0.5023385029655075,0.5023385029655075
+enrollment_only,Dropout,categorical__Mother's qualification_14,Mother's qualification,0.34109736268300966,0.34109736268300966
+enrollment_only,Dropout,categorical__Mother's qualification_18,Mother's qualification,0.49570403035354993,0.49570403035354993
+enrollment_only,Dropout,categorical__Mother's qualification_19,Mother's qualification,-0.21464861003035157,0.21464861003035157
+enrollment_only,Dropout,categorical__Mother's qualification_22,Mother's qualification,-0.18600720413998023,0.18600720413998023
+enrollment_only,Dropout,categorical__Mother's qualification_26,Mother's qualification,-0.24944373660613567,0.24944373660613567
+enrollment_only,Dropout,categorical__Mother's qualification_29,Mother's qualification,0.05688456929960613,0.05688456929960613
+enrollment_only,Dropout,categorical__Mother's qualification_30,Mother's qualification,-0.33549360661629213,0.33549360661629213
+enrollment_only,Dropout,categorical__Mother's qualification_34,Mother's qualification,0.5739112232554318,0.5739112232554318
+enrollment_only,Dropout,categorical__Mother's qualification_35,Mother's qualification,0.21662835859405827,0.21662835859405827
+enrollment_only,Dropout,categorical__Mother's qualification_36,Mother's qualification,0.09512773755130761,0.09512773755130761
+enrollment_only,Dropout,categorical__Mother's qualification_37,Mother's qualification,-0.21010403837129674,0.21010403837129674
+enrollment_only,Dropout,categorical__Mother's qualification_38,Mother's qualification,-0.18223029021969217,0.18223029021969217
+enrollment_only,Dropout,categorical__Mother's qualification_39,Mother's qualification,-0.1931544713634333,0.1931544713634333
+enrollment_only,Dropout,categorical__Mother's qualification_40,Mother's qualification,0.14527287304276862,0.14527287304276862
+enrollment_only,Dropout,categorical__Mother's qualification_41,Mother's qualification,0.18549065910110007,0.18549065910110007
+enrollment_only,Dropout,categorical__Mother's qualification_42,Mother's qualification,0.08950170664596224,0.08950170664596224
+enrollment_only,Dropout,categorical__Mother's qualification_43,Mother's qualification,-0.3019547956269882,0.3019547956269882
+enrollment_only,Dropout,categorical__Mother's qualification_44,Mother's qualification,0.1656243230525321,0.1656243230525321
+enrollment_only,Dropout,categorical__Father's qualification_1,Father's qualification,-0.24977492234414747,0.24977492234414747
+enrollment_only,Dropout,categorical__Father's qualification_2,Father's qualification,-0.23011146480112926,0.23011146480112926
+enrollment_only,Dropout,categorical__Father's qualification_3,Father's qualification,-0.079290770487013,0.079290770487013
+enrollment_only,Dropout,categorical__Father's qualification_4,Father's qualification,0.10299526886198902,0.10299526886198902
+enrollment_only,Dropout,categorical__Father's qualification_5,Father's qualification,0.42585355187143925,0.42585355187143925
+enrollment_only,Dropout,categorical__Father's qualification_6,Father's qualification,0.34950578028575446,0.34950578028575446
+enrollment_only,Dropout,categorical__Father's qualification_9,Father's qualification,-0.4276515088105779,0.4276515088105779
+enrollment_only,Dropout,categorical__Father's qualification_10,Father's qualification,0.7748387551362726,0.7748387551362726
+enrollment_only,Dropout,categorical__Father's qualification_11,Father's qualification,-0.1287055681213584,0.1287055681213584
+enrollment_only,Dropout,categorical__Father's qualification_12,Father's qualification,-0.38825915377713216,0.38825915377713216
+enrollment_only,Dropout,categorical__Father's qualification_14,Father's qualification,-0.2157027384109079,0.2157027384109079
+enrollment_only,Dropout,categorical__Father's qualification_18,Father's qualification,0.49570403035354993,0.49570403035354993
+enrollment_only,Dropout,categorical__Father's qualification_19,Father's qualification,-0.3668848375784843,0.3668848375784843
+enrollment_only,Dropout,categorical__Father's qualification_20,Father's qualification,0.11744413102876441,0.11744413102876441
+enrollment_only,Dropout,categorical__Father's qualification_22,Father's qualification,0.2774093146302099,0.2774093146302099
+enrollment_only,Dropout,categorical__Father's qualification_25,Father's qualification,0.20739172004695033,0.20739172004695033
+enrollment_only,Dropout,categorical__Father's qualification_26,Father's qualification,0.0177591317127442,0.0177591317127442
+enrollment_only,Dropout,categorical__Father's qualification_27,Father's qualification,0.17289395574707977,0.17289395574707977
+enrollment_only,Dropout,categorical__Father's qualification_29,Father's qualification,0.5405805257151047,0.5405805257151047
+enrollment_only,Dropout,categorical__Father's qualification_30,Father's qualification,-0.5122820797207457,0.5122820797207457
+enrollment_only,Dropout,categorical__Father's qualification_31,Father's qualification,0.3106373609010271,0.3106373609010271
+enrollment_only,Dropout,categorical__Father's qualification_34,Father's qualification,-0.42155269462038064,0.42155269462038064
+enrollment_only,Dropout,categorical__Father's qualification_35,Father's qualification,0.21662835859405827,0.21662835859405827
+enrollment_only,Dropout,categorical__Father's qualification_36,Father's qualification,-0.3541021748354607,0.3541021748354607
+enrollment_only,Dropout,categorical__Father's qualification_37,Father's qualification,-0.29396527312340837,0.29396527312340837
+enrollment_only,Dropout,categorical__Father's qualification_38,Father's qualification,-0.4236805914374834,0.4236805914374834
+enrollment_only,Dropout,categorical__Father's qualification_39,Father's qualification,-0.22450461372532424,0.22450461372532424
+enrollment_only,Dropout,categorical__Father's qualification_40,Father's qualification,0.4905770055325746,0.4905770055325746
+enrollment_only,Dropout,categorical__Father's qualification_41,Father's qualification,0.1417894383465091,0.1417894383465091
+enrollment_only,Dropout,categorical__Father's qualification_42,Father's qualification,-0.3837573691684137,0.3837573691684137
+enrollment_only,Dropout,categorical__Father's qualification_43,Father's qualification,-0.3695818002026506,0.3695818002026506
+enrollment_only,Dropout,categorical__Father's qualification_44,Father's qualification,0.47663838252025387,0.47663838252025387
+enrollment_only,Dropout,categorical__Mother's occupation_0,Mother's occupation,1.163999928253228,1.163999928253228
+enrollment_only,Dropout,categorical__Mother's occupation_1,Mother's occupation,0.362089024977765,0.362089024977765
+enrollment_only,Dropout,categorical__Mother's occupation_2,Mother's occupation,0.14996573603954455,0.14996573603954455
+enrollment_only,Dropout,categorical__Mother's occupation_3,Mother's occupation,0.031871259542293674,0.031871259542293674
+enrollment_only,Dropout,categorical__Mother's occupation_4,Mother's occupation,0.1554921746028478,0.1554921746028478
+enrollment_only,Dropout,categorical__Mother's occupation_5,Mother's occupation,0.19236276169613128,0.19236276169613128
+enrollment_only,Dropout,categorical__Mother's occupation_6,Mother's occupation,-0.258894359640479,0.258894359640479
+enrollment_only,Dropout,categorical__Mother's occupation_7,Mother's occupation,0.2847803091359668,0.2847803091359668
+enrollment_only,Dropout,categorical__Mother's occupation_8,Mother's occupation,0.35710186037913666,0.35710186037913666
+enrollment_only,Dropout,categorical__Mother's occupation_9,Mother's occupation,0.08411652494617912,0.08411652494617912
+enrollment_only,Dropout,categorical__Mother's occupation_10,Mother's occupation,-0.03353439925813003,0.03353439925813003
+enrollment_only,Dropout,categorical__Mother's occupation_90,Mother's occupation,0.9505991488865139,0.9505991488865139
+enrollment_only,Dropout,categorical__Mother's occupation_99,Mother's occupation,0.5065425347997122,0.5065425347997122
+enrollment_only,Dropout,categorical__Mother's occupation_122,Mother's occupation,-0.04485503530932316,0.04485503530932316
+enrollment_only,Dropout,categorical__Mother's occupation_123,Mother's occupation,0.3215650886685828,0.3215650886685828
+enrollment_only,Dropout,categorical__Mother's occupation_131,Mother's occupation,-0.04998175006070947,0.04998175006070947
+enrollment_only,Dropout,categorical__Mother's occupation_132,Mother's occupation,-0.2551682900174361,0.2551682900174361
+enrollment_only,Dropout,categorical__Mother's occupation_134,Mother's occupation,-0.27178868718861615,0.27178868718861615
+enrollment_only,Dropout,categorical__Mother's occupation_141,Mother's occupation,-0.6238618495312275,0.6238618495312275
+enrollment_only,Dropout,categorical__Mother's occupation_143,Mother's occupation,-0.1521169286292839,0.1521169286292839
+enrollment_only,Dropout,categorical__Mother's occupation_144,Mother's occupation,-0.4421631482547735,0.4421631482547735
+enrollment_only,Dropout,categorical__Mother's occupation_151,Mother's occupation,-0.2961876880085931,0.2961876880085931
+enrollment_only,Dropout,categorical__Mother's occupation_152,Mother's occupation,-0.04780662472097339,0.04780662472097339
+enrollment_only,Dropout,categorical__Mother's occupation_153,Mother's occupation,-0.16294226369544743,0.16294226369544743
+enrollment_only,Dropout,categorical__Mother's occupation_171,Mother's occupation,-0.30743347249582487,0.30743347249582487
+enrollment_only,Dropout,categorical__Mother's occupation_173,Mother's occupation,-0.06171362038758291,0.06171362038758291
+enrollment_only,Dropout,categorical__Mother's occupation_175,Mother's occupation,-0.442691415131212,0.442691415131212
+enrollment_only,Dropout,categorical__Mother's occupation_191,Mother's occupation,-1.1035957940488936,1.1035957940488936
+enrollment_only,Dropout,categorical__Mother's occupation_192,Mother's occupation,-0.43358575287159684,0.43358575287159684
+enrollment_only,Dropout,categorical__Mother's occupation_193,Mother's occupation,0.5375309110253981,0.5375309110253981
+enrollment_only,Dropout,categorical__Mother's occupation_194,Mother's occupation,-0.06085703358355152,0.06085703358355152
+enrollment_only,Dropout,categorical__Father's occupation_0,Father's occupation,0.4538945448591662,0.4538945448591662
+enrollment_only,Dropout,categorical__Father's occupation_1,Father's occupation,0.23514730000401646,0.23514730000401646
+enrollment_only,Dropout,categorical__Father's occupation_2,Father's occupation,0.014888806963807165,0.014888806963807165
+enrollment_only,Dropout,categorical__Father's occupation_3,Father's occupation,0.23966142272730107,0.23966142272730107
+enrollment_only,Dropout,categorical__Father's occupation_4,Father's occupation,0.3446108054615159,0.3446108054615159
+enrollment_only,Dropout,categorical__Father's occupation_5,Father's occupation,0.18033080636310916,0.18033080636310916
+enrollment_only,Dropout,categorical__Father's occupation_6,Father's occupation,0.22436698953158207,0.22436698953158207
+enrollment_only,Dropout,categorical__Father's occupation_7,Father's occupation,0.1403047327622093,0.1403047327622093
+enrollment_only,Dropout,categorical__Father's occupation_8,Father's occupation,0.273274761981895,0.273274761981895
+enrollment_only,Dropout,categorical__Father's occupation_9,Father's occupation,0.36843285322569874,0.36843285322569874
+enrollment_only,Dropout,categorical__Father's occupation_10,Father's occupation,0.2055234155306878,0.2055234155306878
+enrollment_only,Dropout,categorical__Father's occupation_90,Father's occupation,0.953982672022253,0.953982672022253
+enrollment_only,Dropout,categorical__Father's occupation_99,Father's occupation,0.018075928606379157,0.018075928606379157
+enrollment_only,Dropout,categorical__Father's occupation_101,Father's occupation,-0.1335436687701517,0.1335436687701517
+enrollment_only,Dropout,categorical__Father's occupation_102,Father's occupation,-0.02693871815315464,0.02693871815315464
+enrollment_only,Dropout,categorical__Father's occupation_103,Father's occupation,0.17573016942384048,0.17573016942384048
+enrollment_only,Dropout,categorical__Father's occupation_112,Father's occupation,-0.0828926476414,0.0828926476414
+enrollment_only,Dropout,categorical__Father's occupation_122,Father's occupation,-0.3411917488634848,0.3411917488634848
+enrollment_only,Dropout,categorical__Father's occupation_123,Father's occupation,-0.22889545713887263,0.22889545713887263
+enrollment_only,Dropout,categorical__Father's occupation_131,Father's occupation,-0.2516649816968699,0.2516649816968699
+enrollment_only,Dropout,categorical__Father's occupation_134,Father's occupation,-0.15065206998723635,0.15065206998723635
+enrollment_only,Dropout,categorical__Father's occupation_135,Father's occupation,-0.20205250754096246,0.20205250754096246
+enrollment_only,Dropout,categorical__Father's occupation_141,Father's occupation,-0.12205553357630908,0.12205553357630908
+enrollment_only,Dropout,categorical__Father's occupation_143,Father's occupation,-0.07518964161006442,0.07518964161006442
+enrollment_only,Dropout,categorical__Father's occupation_144,Father's occupation,-0.3714731822285378,0.3714731822285378
+enrollment_only,Dropout,categorical__Father's occupation_151,Father's occupation,-0.1461018546377046,0.1461018546377046
+enrollment_only,Dropout,categorical__Father's occupation_152,Father's occupation,-0.10003536393967456,0.10003536393967456
+enrollment_only,Dropout,categorical__Father's occupation_153,Father's occupation,-0.07724228743513421,0.07724228743513421
+enrollment_only,Dropout,categorical__Father's occupation_154,Father's occupation,-0.03770796312570654,0.03770796312570654
+enrollment_only,Dropout,categorical__Father's occupation_161,Father's occupation,-0.1388277613283607,0.1388277613283607
+enrollment_only,Dropout,categorical__Father's occupation_163,Father's occupation,-0.461448643880438,0.461448643880438
+enrollment_only,Dropout,categorical__Father's occupation_171,Father's occupation,-0.3398515904512036,0.3398515904512036
+enrollment_only,Dropout,categorical__Father's occupation_172,Father's occupation,-0.1416842670160055,0.1416842670160055
+enrollment_only,Dropout,categorical__Father's occupation_175,Father's occupation,-0.10699925075063327,0.10699925075063327
+enrollment_only,Dropout,categorical__Father's occupation_181,Father's occupation,-0.10085297104063837,0.10085297104063837
+enrollment_only,Dropout,categorical__Father's occupation_182,Father's occupation,-0.27202891901382953,0.27202891901382953
+enrollment_only,Dropout,categorical__Father's occupation_183,Father's occupation,-0.08682314337564111,0.08682314337564111
+enrollment_only,Dropout,categorical__Father's occupation_192,Father's occupation,-0.29964742687698837,0.29964742687698837
+enrollment_only,Dropout,categorical__Father's occupation_193,Father's occupation,0.0395016825034754,0.0395016825034754
+enrollment_only,Dropout,categorical__Father's occupation_194,Father's occupation,0.5321812463774502,0.5321812463774502
+enrollment_only,Dropout,categorical__Father's occupation_195,Father's occupation,-0.05526738814573413,0.05526738814573413
+enrollment_only,Dropout,categorical__Displaced_0,Displaced,0.023478976136655727,0.023478976136655727
+enrollment_only,Dropout,categorical__Displaced_1,Displaced,0.02536017398299528,0.02536017398299528
+enrollment_only,Dropout,categorical__Educational special needs_0,Educational special needs,-0.07262749418492279,0.07262749418492279
+enrollment_only,Dropout,categorical__Educational special needs_1,Educational special needs,0.12146664430456741,0.12146664430456741
+enrollment_only,Dropout,categorical__Gender_0,Gender,-0.15420735826292417,0.15420735826292417
+enrollment_only,Dropout,categorical__Gender_1,Gender,0.2030465083825771,0.2030465083825771
+enrollment_only,Dropout,categorical__International_0,International,0.03250377546015859,0.03250377546015859
+enrollment_only,Dropout,categorical__International_1,International,0.016335374659498803,0.016335374659498803
+enrollment_only,Enrolled,numeric__Application order,Application order,-0.13182166287698585,0.13182166287698585
+enrollment_only,Enrolled,numeric__Previous qualification (grade),Previous qualification (grade),-0.054419629789294204,0.054419629789294204
+enrollment_only,Enrolled,numeric__Admission grade,Admission grade,-0.07079463650788004,0.07079463650788004
+enrollment_only,Enrolled,numeric__Age at enrollment,Age at enrollment,-0.13370263813411132,0.13370263813411132
+enrollment_only,Enrolled,categorical__Marital status_1,Marital status,-0.1992095049040591,0.1992095049040591
+enrollment_only,Enrolled,categorical__Marital status_2,Marital status,-0.20404632533486744,0.20404632533486744
+enrollment_only,Enrolled,categorical__Marital status_3,Marital status,0.2021378898530606,0.2021378898530606
+enrollment_only,Enrolled,categorical__Marital status_4,Marital status,0.14723911215029692,0.14723911215029692
+enrollment_only,Enrolled,categorical__Marital status_5,Marital status,-0.35264432569915893,0.35264432569915893
+enrollment_only,Enrolled,categorical__Marital status_6,Marital status,0.31934673242369954,0.31934673242369954
+enrollment_only,Enrolled,categorical__Application mode_1,Application mode,-0.03744634998261303,0.03744634998261303
+enrollment_only,Enrolled,categorical__Application mode_2,Application mode,-0.37324908505261234,0.37324908505261234
+enrollment_only,Enrolled,categorical__Application mode_5,Application mode,0.8806033211633502,0.8806033211633502
+enrollment_only,Enrolled,categorical__Application mode_7,Application mode,-0.1905470946205582,0.1905470946205582
+enrollment_only,Enrolled,categorical__Application mode_10,Application mode,-0.7475454986325355,0.7475454986325355
+enrollment_only,Enrolled,categorical__Application mode_15,Application mode,-0.15637336999462342,0.15637336999462342
+enrollment_only,Enrolled,categorical__Application mode_16,Application mode,0.30455682726749883,0.30455682726749883
+enrollment_only,Enrolled,categorical__Application mode_17,Application mode,-0.11041223371678376,0.11041223371678376
+enrollment_only,Enrolled,categorical__Application mode_18,Application mode,-0.6362138591598399,0.6362138591598399
+enrollment_only,Enrolled,categorical__Application mode_26,Application mode,-0.003509408036159739,0.003509408036159739
+enrollment_only,Enrolled,categorical__Application mode_27,Application mode,-0.002076298234612967,0.002076298234612967
+enrollment_only,Enrolled,categorical__Application mode_39,Application mode,0.021015266378932994,0.021015266378932994
+enrollment_only,Enrolled,categorical__Application mode_42,Application mode,-0.3728199767645898,0.3728199767645898
+enrollment_only,Enrolled,categorical__Application mode_43,Application mode,0.3100849637500612,0.3100849637500612
+enrollment_only,Enrolled,categorical__Application mode_44,Application mode,0.501191985720681,0.501191985720681
+enrollment_only,Enrolled,categorical__Application mode_51,Application mode,-0.16668091081254963,0.16668091081254963
+enrollment_only,Enrolled,categorical__Application mode_53,Application mode,0.8472089420228621,0.8472089420228621
+enrollment_only,Enrolled,categorical__Application mode_57,Application mode,-0.15496364280692176,0.15496364280692176
+enrollment_only,Enrolled,categorical__Course_33,Course,0.14214663877216166,0.14214663877216166
+enrollment_only,Enrolled,categorical__Course_171,Course,-0.20978618319793252,0.20978618319793252
+enrollment_only,Enrolled,categorical__Course_8014,Course,-0.16625970492013106,0.16625970492013106
+enrollment_only,Enrolled,categorical__Course_9003,Course,-0.13901903638439553,0.13901903638439553
+enrollment_only,Enrolled,categorical__Course_9070,Course,-0.02687363374830873,0.02687363374830873
+enrollment_only,Enrolled,categorical__Course_9085,Course,0.12943765551760533,0.12943765551760533
+enrollment_only,Enrolled,categorical__Course_9119,Course,0.9842650963551314,0.9842650963551314
+enrollment_only,Enrolled,categorical__Course_9130,Course,-0.40293680109812513,0.40293680109812513
+enrollment_only,Enrolled,categorical__Course_9147,Course,0.39498325149915603,0.39498325149915603
+enrollment_only,Enrolled,categorical__Course_9238,Course,-0.4283709323522925,0.4283709323522925
+enrollment_only,Enrolled,categorical__Course_9254,Course,-0.15708778692706832,0.15708778692706832
+enrollment_only,Enrolled,categorical__Course_9500,Course,-0.03878884920061586,0.03878884920061586
+enrollment_only,Enrolled,categorical__Course_9556,Course,-0.02012211405361215,0.02012211405361215
+enrollment_only,Enrolled,categorical__Course_9670,Course,-0.08197512372233498,0.08197512372233498
+enrollment_only,Enrolled,categorical__Course_9773,Course,-0.3591119515667626,0.3591119515667626
+enrollment_only,Enrolled,categorical__Course_9853,Course,0.1551161703660271,0.1551161703660271
+enrollment_only,Enrolled,categorical__Course_9991,Course,0.13720688315047702,0.13720688315047702
+enrollment_only,Enrolled,categorical__Daytime/evening attendance_0,Daytime/evening attendance,-0.029052821769656362,0.029052821769656362
+enrollment_only,Enrolled,categorical__Daytime/evening attendance_1,Daytime/evening attendance,-0.05812359974136723,0.05812359974136723
+enrollment_only,Enrolled,categorical__Previous qualification_1,Previous qualification,0.5304762545245675,0.5304762545245675
+enrollment_only,Enrolled,categorical__Previous qualification_2,Previous qualification,-0.1656439741598252,0.1656439741598252
+enrollment_only,Enrolled,categorical__Previous qualification_3,Previous qualification,-0.42529095296703434,0.42529095296703434
+enrollment_only,Enrolled,categorical__Previous qualification_4,Previous qualification,-0.33604523438430445,0.33604523438430445
+enrollment_only,Enrolled,categorical__Previous qualification_5,Previous qualification,-0.04729023114861767,0.04729023114861767
+enrollment_only,Enrolled,categorical__Previous qualification_6,Previous qualification,0.19993218712590757,0.19993218712590757
+enrollment_only,Enrolled,categorical__Previous qualification_9,Previous qualification,-0.1436345942181941,0.1436345942181941
+enrollment_only,Enrolled,categorical__Previous qualification_10,Previous qualification,-0.018672646174577524,0.018672646174577524
+enrollment_only,Enrolled,categorical__Previous qualification_12,Previous qualification,0.18861546244594143,0.18861546244594143
+enrollment_only,Enrolled,categorical__Previous qualification_14,Previous qualification,-0.0055850105248223285,0.0055850105248223285
+enrollment_only,Enrolled,categorical__Previous qualification_15,Previous qualification,-0.012820411234536809,0.012820411234536809
+enrollment_only,Enrolled,categorical__Previous qualification_19,Previous qualification,-0.05208463786350533,0.05208463786350533
+enrollment_only,Enrolled,categorical__Previous qualification_38,Previous qualification,0.14805422719534553,0.14805422719534553
+enrollment_only,Enrolled,categorical__Previous qualification_39,Previous qualification,0.26236484803248616,0.26236484803248616
+enrollment_only,Enrolled,categorical__Previous qualification_40,Previous qualification,0.3228862865446735,0.3228862865446735
+enrollment_only,Enrolled,categorical__Previous qualification_42,Previous qualification,-0.25474887332865626,0.25474887332865626
+enrollment_only,Enrolled,categorical__Previous qualification_43,Previous qualification,-0.2776891213758712,0.2776891213758712
+enrollment_only,Enrolled,categorical__Nacionality_1,Nacionality,-0.12461219620429168,0.12461219620429168
+enrollment_only,Enrolled,categorical__Nacionality_2,Nacionality,-0.16916020693526007,0.16916020693526007
+enrollment_only,Enrolled,categorical__Nacionality_6,Nacionality,0.3876852126192367,0.3876852126192367
+enrollment_only,Enrolled,categorical__Nacionality_11,Nacionality,-0.36911987443534516,0.36911987443534516
+enrollment_only,Enrolled,categorical__Nacionality_13,Nacionality,-0.15836075757907397,0.15836075757907397
+enrollment_only,Enrolled,categorical__Nacionality_14,Nacionality,-0.1474245403308365,0.1474245403308365
+enrollment_only,Enrolled,categorical__Nacionality_21,Nacionality,-0.01879058978465167,0.01879058978465167
+enrollment_only,Enrolled,categorical__Nacionality_22,Nacionality,-0.17471121464601433,0.17471121464601433
+enrollment_only,Enrolled,categorical__Nacionality_24,Nacionality,-0.23447628873664364,0.23447628873664364
+enrollment_only,Enrolled,categorical__Nacionality_25,Nacionality,0.47140413844598567,0.47140413844598567
+enrollment_only,Enrolled,categorical__Nacionality_26,Nacionality,-0.07058767972974105,0.07058767972974105
+enrollment_only,Enrolled,categorical__Nacionality_32,Nacionality,0.15688180307163965,0.15688180307163965
+enrollment_only,Enrolled,categorical__Nacionality_41,Nacionality,-0.30519712624963674,0.30519712624963674
+enrollment_only,Enrolled,categorical__Nacionality_62,Nacionality,0.022324810924664686,0.022324810924664686
+enrollment_only,Enrolled,categorical__Nacionality_100,Nacionality,0.2682197587453467,0.2682197587453467
+enrollment_only,Enrolled,categorical__Nacionality_101,Nacionality,-0.1723286039424636,0.1723286039424636
+enrollment_only,Enrolled,categorical__Nacionality_103,Nacionality,-0.19607216046746714,0.19607216046746714
+enrollment_only,Enrolled,categorical__Nacionality_105,Nacionality,0.34143568311880546,0.34143568311880546
+enrollment_only,Enrolled,categorical__Nacionality_108,Nacionality,0.4057134106047303,0.4057134106047303
+enrollment_only,Enrolled,categorical__Mother's qualification_1,Mother's qualification,0.17242284981223027,0.17242284981223027
+enrollment_only,Enrolled,categorical__Mother's qualification_2,Mother's qualification,0.4647518159525802,0.4647518159525802
+enrollment_only,Enrolled,categorical__Mother's qualification_3,Mother's qualification,0.26670205777134637,0.26670205777134637
+enrollment_only,Enrolled,categorical__Mother's qualification_4,Mother's qualification,0.31013401928221357,0.31013401928221357
+enrollment_only,Enrolled,categorical__Mother's qualification_5,Mother's qualification,0.4270075183487429,0.4270075183487429
+enrollment_only,Enrolled,categorical__Mother's qualification_6,Mother's qualification,-0.08870771302275242,0.08870771302275242
+enrollment_only,Enrolled,categorical__Mother's qualification_9,Mother's qualification,-0.43377879730563756,0.43377879730563756
+enrollment_only,Enrolled,categorical__Mother's qualification_10,Mother's qualification,-0.22915692570142962,0.22915692570142962
+enrollment_only,Enrolled,categorical__Mother's qualification_11,Mother's qualification,-0.01573814772550656,0.01573814772550656
+enrollment_only,Enrolled,categorical__Mother's qualification_12,Mother's qualification,-0.2687703303746033,0.2687703303746033
+enrollment_only,Enrolled,categorical__Mother's qualification_14,Mother's qualification,-0.008939597381433215,0.008939597381433215
+enrollment_only,Enrolled,categorical__Mother's qualification_18,Mother's qualification,-0.06862947498538702,0.06862947498538702
+enrollment_only,Enrolled,categorical__Mother's qualification_19,Mother's qualification,0.30308639929592934,0.30308639929592934
+enrollment_only,Enrolled,categorical__Mother's qualification_22,Mother's qualification,-0.02158027702920418,0.02158027702920418
+enrollment_only,Enrolled,categorical__Mother's qualification_26,Mother's qualification,-0.05486523155760606,0.05486523155760606
+enrollment_only,Enrolled,categorical__Mother's qualification_29,Mother's qualification,-0.27304663869954904,0.27304663869954904
+enrollment_only,Enrolled,categorical__Mother's qualification_30,Mother's qualification,-0.07459693550109311,0.07459693550109311
+enrollment_only,Enrolled,categorical__Mother's qualification_34,Mother's qualification,-0.39568604821347864,0.39568604821347864
+enrollment_only,Enrolled,categorical__Mother's qualification_35,Mother's qualification,-0.08449972795580958,0.08449972795580958
+enrollment_only,Enrolled,categorical__Mother's qualification_36,Mother's qualification,-0.24329031256817116,0.24329031256817116
+enrollment_only,Enrolled,categorical__Mother's qualification_37,Mother's qualification,0.2663574904500701,0.2663574904500701
+enrollment_only,Enrolled,categorical__Mother's qualification_38,Mother's qualification,0.13844078129824394,0.13844078129824394
+enrollment_only,Enrolled,categorical__Mother's qualification_39,Mother's qualification,0.20368812557839847,0.20368812557839847
+enrollment_only,Enrolled,categorical__Mother's qualification_40,Mother's qualification,-0.015199160525098562,0.015199160525098562
+enrollment_only,Enrolled,categorical__Mother's qualification_41,Mother's qualification,-0.5143557976980269,0.5143557976980269
+enrollment_only,Enrolled,categorical__Mother's qualification_42,Mother's qualification,-0.1865428596500156,0.1865428596500156
+enrollment_only,Enrolled,categorical__Mother's qualification_43,Mother's qualification,0.4150030948561417,0.4150030948561417
+enrollment_only,Enrolled,categorical__Mother's qualification_44,Mother's qualification,-0.07738659826210569,0.07738659826210569
+enrollment_only,Enrolled,categorical__Father's qualification_1,Father's qualification,0.2037687065462311,0.2037687065462311
+enrollment_only,Enrolled,categorical__Father's qualification_2,Father's qualification,0.7158366869416366,0.7158366869416366
+enrollment_only,Enrolled,categorical__Father's qualification_3,Father's qualification,0.11435483768706788,0.11435483768706788
+enrollment_only,Enrolled,categorical__Father's qualification_4,Father's qualification,-0.2552353024424648,0.2552353024424648
+enrollment_only,Enrolled,categorical__Father's qualification_5,Father's qualification,-0.5132761216678681,0.5132761216678681
+enrollment_only,Enrolled,categorical__Father's qualification_6,Father's qualification,-0.0516464296679904,0.0516464296679904
+enrollment_only,Enrolled,categorical__Father's qualification_9,Father's qualification,-0.16538737596418923,0.16538737596418923
+enrollment_only,Enrolled,categorical__Father's qualification_10,Father's qualification,-0.16351571709118132,0.16351571709118132
+enrollment_only,Enrolled,categorical__Father's qualification_11,Father's qualification,-0.32828506255317796,0.32828506255317796
+enrollment_only,Enrolled,categorical__Father's qualification_12,Father's qualification,-0.09510439069801982,0.09510439069801982
+enrollment_only,Enrolled,categorical__Father's qualification_14,Father's qualification,-0.16747665896894404,0.16747665896894404
+enrollment_only,Enrolled,categorical__Father's qualification_18,Father's qualification,-0.06862947498538702,0.06862947498538702
+enrollment_only,Enrolled,categorical__Father's qualification_19,Father's qualification,0.165136590621572,0.165136590621572
+enrollment_only,Enrolled,categorical__Father's qualification_20,Father's qualification,-0.007859066284370633,0.007859066284370633
+enrollment_only,Enrolled,categorical__Father's qualification_22,Father's qualification,-0.12427698103036933,0.12427698103036933
+enrollment_only,Enrolled,categorical__Father's qualification_25,Father's qualification,-0.009260767461524735,0.009260767461524735
+enrollment_only,Enrolled,categorical__Father's qualification_26,Father's qualification,-0.0015088228854609755,0.0015088228854609755
+enrollment_only,Enrolled,categorical__Father's qualification_27,Father's qualification,-0.020608050509763005,0.020608050509763005
+enrollment_only,Enrolled,categorical__Father's qualification_29,Father's qualification,-0.20375243304991275,0.20375243304991275
+enrollment_only,Enrolled,categorical__Father's qualification_30,Father's qualification,0.6028924303257166,0.6028924303257166
+enrollment_only,Enrolled,categorical__Father's qualification_31,Father's qualification,-0.14673855318540843,0.14673855318540843
+enrollment_only,Enrolled,categorical__Father's qualification_34,Father's qualification,0.09276900251824305,0.09276900251824305
+enrollment_only,Enrolled,categorical__Father's qualification_35,Father's qualification,-0.08449972795580958,0.08449972795580958
+enrollment_only,Enrolled,categorical__Father's qualification_36,Father's qualification,-0.29819383019825874,0.29819383019825874
+enrollment_only,Enrolled,categorical__Father's qualification_37,Father's qualification,0.1587936482887428,0.1587936482887428
+enrollment_only,Enrolled,categorical__Father's qualification_38,Father's qualification,0.22373382622664215,0.22373382622664215
+enrollment_only,Enrolled,categorical__Father's qualification_39,Father's qualification,1.0120740794481078,1.0120740794481078
+enrollment_only,Enrolled,categorical__Father's qualification_40,Father's qualification,-0.3761649494415455,0.3761649494415455
+enrollment_only,Enrolled,categorical__Father's qualification_41,Father's qualification,0.23389508468492143,0.23389508468492143
+enrollment_only,Enrolled,categorical__Father's qualification_42,Father's qualification,-0.051999300131449204,0.051999300131449204
+enrollment_only,Enrolled,categorical__Father's qualification_43,Father's qualification,-0.36986295016193826,0.36986295016193826
+enrollment_only,Enrolled,categorical__Father's qualification_44,Father's qualification,-0.10714934846486462,0.10714934846486462
+enrollment_only,Enrolled,categorical__Mother's occupation_0,Mother's occupation,-1.301414225033766,1.301414225033766
+enrollment_only,Enrolled,categorical__Mother's occupation_1,Mother's occupation,-0.31709368871547877,0.31709368871547877
+enrollment_only,Enrolled,categorical__Mother's occupation_2,Mother's occupation,-0.11210698783370332,0.11210698783370332
+enrollment_only,Enrolled,categorical__Mother's occupation_3,Mother's occupation,-0.11431746894130816,0.11431746894130816
+enrollment_only,Enrolled,categorical__Mother's occupation_4,Mother's occupation,-0.22287402065293643,0.22287402065293643
+enrollment_only,Enrolled,categorical__Mother's occupation_5,Mother's occupation,-0.35670224505746373,0.35670224505746373
+enrollment_only,Enrolled,categorical__Mother's occupation_6,Mother's occupation,-0.30589650803139345,0.30589650803139345
+enrollment_only,Enrolled,categorical__Mother's occupation_7,Mother's occupation,-0.24064917107553452,0.24064917107553452
+enrollment_only,Enrolled,categorical__Mother's occupation_8,Mother's occupation,0.1035349480054156,0.1035349480054156
+enrollment_only,Enrolled,categorical__Mother's occupation_9,Mother's occupation,-0.23140093451614005,0.23140093451614005
+enrollment_only,Enrolled,categorical__Mother's occupation_10,Mother's occupation,-0.025851174889016,0.025851174889016
+enrollment_only,Enrolled,categorical__Mother's occupation_90,Mother's occupation,-1.1540531647427146,1.1540531647427146
+enrollment_only,Enrolled,categorical__Mother's occupation_99,Mother's occupation,0.19540482028584163,0.19540482028584163
+enrollment_only,Enrolled,categorical__Mother's occupation_122,Mother's occupation,0.730893587224026,0.730893587224026
+enrollment_only,Enrolled,categorical__Mother's occupation_123,Mother's occupation,-0.11377042284326791,0.11377042284326791
+enrollment_only,Enrolled,categorical__Mother's occupation_131,Mother's occupation,0.5184109860281234,0.5184109860281234
+enrollment_only,Enrolled,categorical__Mother's occupation_132,Mother's occupation,0.4841021896661303,0.4841021896661303
+enrollment_only,Enrolled,categorical__Mother's occupation_134,Mother's occupation,0.6013244797148225,0.6013244797148225
+enrollment_only,Enrolled,categorical__Mother's occupation_141,Mother's occupation,0.4101437251119452,0.4101437251119452
+enrollment_only,Enrolled,categorical__Mother's occupation_143,Mother's occupation,0.12799842372768447,0.12799842372768447
+enrollment_only,Enrolled,categorical__Mother's occupation_144,Mother's occupation,0.040148818671356834,0.040148818671356834
+enrollment_only,Enrolled,categorical__Mother's occupation_151,Mother's occupation,0.1367643647366387,0.1367643647366387
+enrollment_only,Enrolled,categorical__Mother's occupation_152,Mother's occupation,-0.11105931038935173,0.11105931038935173
+enrollment_only,Enrolled,categorical__Mother's occupation_153,Mother's occupation,-0.3429407701265541,0.3429407701265541
+enrollment_only,Enrolled,categorical__Mother's occupation_171,Mother's occupation,-0.20526637696935557,0.20526637696935557
+enrollment_only,Enrolled,categorical__Mother's occupation_173,Mother's occupation,0.23615112247352604,0.23615112247352604
+enrollment_only,Enrolled,categorical__Mother's occupation_175,Mother's occupation,0.11172361221953148,0.11172361221953148
+enrollment_only,Enrolled,categorical__Mother's occupation_191,Mother's occupation,0.6402379202604208,0.6402379202604208
+enrollment_only,Enrolled,categorical__Mother's occupation_192,Mother's occupation,0.7474218644262738,0.7474218644262738
+enrollment_only,Enrolled,categorical__Mother's occupation_193,Mother's occupation,-0.3232320965631956,0.3232320965631956
+enrollment_only,Enrolled,categorical__Mother's occupation_194,Mother's occupation,0.3071912823184369,0.3071912823184369
+enrollment_only,Enrolled,categorical__Father's occupation_0,Father's occupation,-0.6550173744448459,0.6550173744448459
+enrollment_only,Enrolled,categorical__Father's occupation_1,Father's occupation,-0.23831596497947122,0.23831596497947122
+enrollment_only,Enrolled,categorical__Father's occupation_2,Father's occupation,0.11308891706641706,0.11308891706641706
+enrollment_only,Enrolled,categorical__Father's occupation_3,Father's occupation,-0.392828864206911,0.392828864206911
+enrollment_only,Enrolled,categorical__Father's occupation_4,Father's occupation,-0.1552845205087655,0.1552845205087655
+enrollment_only,Enrolled,categorical__Father's occupation_5,Father's occupation,0.018778328666069263,0.018778328666069263
+enrollment_only,Enrolled,categorical__Father's occupation_6,Father's occupation,-0.1739461034622764,0.1739461034622764
+enrollment_only,Enrolled,categorical__Father's occupation_7,Father's occupation,-0.1953101273307347,0.1953101273307347
+enrollment_only,Enrolled,categorical__Father's occupation_8,Father's occupation,-0.19537622135935243,0.19537622135935243
+enrollment_only,Enrolled,categorical__Father's occupation_9,Father's occupation,-0.3144845207336617,0.3144845207336617
+enrollment_only,Enrolled,categorical__Father's occupation_10,Father's occupation,0.009797794400488209,0.009797794400488209
+enrollment_only,Enrolled,categorical__Father's occupation_90,Father's occupation,-1.0361928226704769,1.0361928226704769
+enrollment_only,Enrolled,categorical__Father's occupation_99,Father's occupation,-0.04782597588316762,0.04782597588316762
+enrollment_only,Enrolled,categorical__Father's occupation_101,Father's occupation,-0.19381099008584088,0.19381099008584088
+enrollment_only,Enrolled,categorical__Father's occupation_102,Father's occupation,0.47917447839426636,0.47917447839426636
+enrollment_only,Enrolled,categorical__Father's occupation_103,Father's occupation,-0.44643754706995614,0.44643754706995614
+enrollment_only,Enrolled,categorical__Father's occupation_112,Father's occupation,0.3827315252574493,0.3827315252574493
+enrollment_only,Enrolled,categorical__Father's occupation_122,Father's occupation,0.3287632403790369,0.3287632403790369
+enrollment_only,Enrolled,categorical__Father's occupation_123,Father's occupation,0.5762512582755934,0.5762512582755934
+enrollment_only,Enrolled,categorical__Father's occupation_131,Father's occupation,-0.2910918679258558,0.2910918679258558
+enrollment_only,Enrolled,categorical__Father's occupation_134,Father's occupation,0.35632940013897557,0.35632940013897557
+enrollment_only,Enrolled,categorical__Father's occupation_135,Father's occupation,0.12154574969380683,0.12154574969380683
+enrollment_only,Enrolled,categorical__Father's occupation_141,Father's occupation,-0.07900765596308693,0.07900765596308693
+enrollment_only,Enrolled,categorical__Father's occupation_143,Father's occupation,-0.3692070023790252,0.3692070023790252
+enrollment_only,Enrolled,categorical__Father's occupation_144,Father's occupation,0.3223650312235406,0.3223650312235406
+enrollment_only,Enrolled,categorical__Father's occupation_151,Father's occupation,-0.3194884131759912,0.3194884131759912
+enrollment_only,Enrolled,categorical__Father's occupation_152,Father's occupation,0.5073503865526531,0.5073503865526531
+enrollment_only,Enrolled,categorical__Father's occupation_153,Father's occupation,-0.12823137067245385,0.12823137067245385
+enrollment_only,Enrolled,categorical__Father's occupation_154,Father's occupation,-0.46607822032226454,0.46607822032226454
+enrollment_only,Enrolled,categorical__Father's occupation_161,Father's occupation,0.6203023742100052,0.6203023742100052
+enrollment_only,Enrolled,categorical__Father's occupation_163,Father's occupation,0.5921909444334879,0.5921909444334879
+enrollment_only,Enrolled,categorical__Father's occupation_171,Father's occupation,0.2628158544444809,0.2628158544444809
+enrollment_only,Enrolled,categorical__Father's occupation_172,Father's occupation,0.09374967238104694,0.09374967238104694
+enrollment_only,Enrolled,categorical__Father's occupation_175,Father's occupation,0.26155210685242697,0.26155210685242697
+enrollment_only,Enrolled,categorical__Father's occupation_181,Father's occupation,0.3402306991765915,0.3402306991765915
+enrollment_only,Enrolled,categorical__Father's occupation_182,Father's occupation,0.03842781078948904,0.03842781078948904
+enrollment_only,Enrolled,categorical__Father's occupation_183,Father's occupation,0.7118268965341917,0.7118268965341917
+enrollment_only,Enrolled,categorical__Father's occupation_192,Father's occupation,-0.16310972411232888,0.16310972411232888
+enrollment_only,Enrolled,categorical__Father's occupation_193,Father's occupation,0.35643905556295624,0.35643905556295624
+enrollment_only,Enrolled,categorical__Father's occupation_194,Father's occupation,-0.33401859011792634,0.33401859011792634
+enrollment_only,Enrolled,categorical__Father's occupation_195,Father's occupation,-0.38582406853961654,0.38582406853961654
+enrollment_only,Enrolled,categorical__Displaced_0,Displaced,-0.04899538800624038,0.04899538800624038
+enrollment_only,Enrolled,categorical__Displaced_1,Displaced,-0.038181033504783635,0.038181033504783635
+enrollment_only,Enrolled,categorical__Educational special needs_0,Educational special needs,-0.10114187808909862,0.10114187808909862
+enrollment_only,Enrolled,categorical__Educational special needs_1,Educational special needs,0.013965456578084281,0.013965456578084281
+enrollment_only,Enrolled,categorical__Gender_0,Gender,-0.030036416978957373,0.030036416978957373
+enrollment_only,Enrolled,categorical__Gender_1,Gender,-0.05714000453206194,0.05714000453206194
+enrollment_only,Enrolled,categorical__International_0,International,-0.12461219620429168,0.12461219620429168
+enrollment_only,Enrolled,categorical__International_1,International,0.037435774693269405,0.037435774693269405
+enrollment_only,Graduate,numeric__Application order,Application order,0.05881751729974607,0.05881751729974607
+enrollment_only,Graduate,numeric__Previous qualification (grade),Previous qualification (grade),0.03704382679891489,0.03704382679891489
+enrollment_only,Graduate,numeric__Admission grade,Admission grade,0.20188290395118233,0.20188290395118233
+enrollment_only,Graduate,numeric__Age at enrollment,Age at enrollment,-0.03220105409246204,0.03220105409246204
+enrollment_only,Graduate,categorical__Marital status_1,Marital status,0.11843422373318188,0.11843422373318188
+enrollment_only,Graduate,categorical__Marital status_2,Marital status,0.35842026145074873,0.35842026145074873
+enrollment_only,Graduate,categorical__Marital status_3,Marital status,-0.24676601289670427,0.24676601289670427
+enrollment_only,Graduate,categorical__Marital status_4,Marital status,0.09766079254357037,0.09766079254357037
+enrollment_only,Graduate,categorical__Marital status_5,Marital status,0.49446777211998455,0.49446777211998455
+enrollment_only,Graduate,categorical__Marital status_6,Marital status,-0.7838797655594164,0.7838797655594164
+enrollment_only,Graduate,categorical__Application mode_1,Application mode,0.25740173485351825,0.25740173485351825
+enrollment_only,Graduate,categorical__Application mode_2,Application mode,0.1641948790358527,0.1641948790358527
+enrollment_only,Graduate,categorical__Application mode_5,Application mode,-0.2848697461492716,0.2848697461492716
+enrollment_only,Graduate,categorical__Application mode_7,Application mode,-0.7313013037437108,0.7313013037437108
+enrollment_only,Graduate,categorical__Application mode_10,Application mode,0.4198322891122671,0.4198322891122671
+enrollment_only,Graduate,categorical__Application mode_15,Application mode,0.7728341904030738,0.7728341904030738
+enrollment_only,Graduate,categorical__Application mode_16,Application mode,0.382027233318874,0.382027233318874
+enrollment_only,Graduate,categorical__Application mode_17,Application mode,0.04145861333932694,0.04145861333932694
+enrollment_only,Graduate,categorical__Application mode_18,Application mode,0.12465220982514238,0.12465220982514238
+enrollment_only,Graduate,categorical__Application mode_26,Application mode,-0.06244027922315494,0.06244027922315494
+enrollment_only,Graduate,categorical__Application mode_27,Application mode,-0.12770061328507293,0.12770061328507293
+enrollment_only,Graduate,categorical__Application mode_39,Application mode,-0.6169992307778372,0.6169992307778372
+enrollment_only,Graduate,categorical__Application mode_42,Application mode,0.04344258256002637,0.04344258256002637
+enrollment_only,Graduate,categorical__Application mode_43,Application mode,-0.3438940464037978,0.3438940464037978
+enrollment_only,Graduate,categorical__Application mode_44,Application mode,-0.27885091948138657,0.27885091948138657
+enrollment_only,Graduate,categorical__Application mode_51,Application mode,0.03573797191434669,0.03573797191434669
+enrollment_only,Graduate,categorical__Application mode_53,Application mode,-0.1623259426432466,0.1623259426432466
+enrollment_only,Graduate,categorical__Application mode_57,Application mode,0.4051376487364199,0.4051376487364199
+enrollment_only,Graduate,categorical__Course_33,Course,-0.4175197437252293,0.4175197437252293
+enrollment_only,Graduate,categorical__Course_171,Course,-0.13270874998447518,0.13270874998447518
+enrollment_only,Graduate,categorical__Course_8014,Course,0.5445396022103369,0.5445396022103369
+enrollment_only,Graduate,categorical__Course_9003,Course,0.3442787412898734,0.3442787412898734
+enrollment_only,Graduate,categorical__Course_9070,Course,0.33681244278519445,0.33681244278519445
+enrollment_only,Graduate,categorical__Course_9085,Course,0.04702473555478054,0.04702473555478054
+enrollment_only,Graduate,categorical__Course_9119,Course,-1.2020716944414283,1.2020716944414283
+enrollment_only,Graduate,categorical__Course_9130,Course,-0.18820016228781092,0.18820016228781092
+enrollment_only,Graduate,categorical__Course_9147,Course,-0.3577441243171665,0.3577441243171665
+enrollment_only,Graduate,categorical__Course_9238,Course,0.6372130926381392,0.6372130926381392
+enrollment_only,Graduate,categorical__Course_9254,Course,0.025314862479788813,0.025314862479788813
+enrollment_only,Graduate,categorical__Course_9500,Course,0.6010144432575723,0.6010144432575723
+enrollment_only,Graduate,categorical__Course_9556,Course,0.22202610741966722,0.22202610741966722
+enrollment_only,Graduate,categorical__Course_9670,Course,0.2793481072097574,0.2793481072097574
+enrollment_only,Graduate,categorical__Course_9773,Course,0.2753371898485024,0.2753371898485024
+enrollment_only,Graduate,categorical__Course_9853,Course,-0.5847872728567847,0.5847872728567847
+enrollment_only,Graduate,categorical__Course_9991,Course,-0.3915403056893534,0.3915403056893534
+enrollment_only,Graduate,categorical__Daytime/evening attendance_0,Daytime/evening attendance,0.15299929652098695,0.15299929652098695
+enrollment_only,Graduate,categorical__Daytime/evening attendance_1,Daytime/evening attendance,-0.11466202512963268,0.11466202512963268
+enrollment_only,Graduate,categorical__Previous qualification_1,Previous qualification,-0.31325121188866245,0.31325121188866245
+enrollment_only,Graduate,categorical__Previous qualification_2,Previous qualification,-0.41886900180331677,0.41886900180331677
+enrollment_only,Graduate,categorical__Previous qualification_3,Previous qualification,0.1891230763353828,0.1891230763353828
+enrollment_only,Graduate,categorical__Previous qualification_4,Previous qualification,0.13064848690337744,0.13064848690337744
+enrollment_only,Graduate,categorical__Previous qualification_5,Previous qualification,-0.30933539434185187,0.30933539434185187
+enrollment_only,Graduate,categorical__Previous qualification_6,Previous qualification,0.19327346725217232,0.19327346725217232
+enrollment_only,Graduate,categorical__Previous qualification_9,Previous qualification,-0.46170625996476183,0.46170625996476183
+enrollment_only,Graduate,categorical__Previous qualification_10,Previous qualification,0.26035779509074164,0.26035779509074164
+enrollment_only,Graduate,categorical__Previous qualification_12,Previous qualification,0.055995663359699806,0.055995663359699806
+enrollment_only,Graduate,categorical__Previous qualification_14,Previous qualification,-0.31407651505916967,0.31407651505916967
+enrollment_only,Graduate,categorical__Previous qualification_15,Previous qualification,0.5485366148193398,0.5485366148193398
+enrollment_only,Graduate,categorical__Previous qualification_19,Previous qualification,-0.12558495948264153,0.12558495948264153
+enrollment_only,Graduate,categorical__Previous qualification_38,Previous qualification,0.13976335663549241,0.13976335663549241
+enrollment_only,Graduate,categorical__Previous qualification_39,Previous qualification,-0.4025757886323552,0.4025757886323552
+enrollment_only,Graduate,categorical__Previous qualification_40,Previous qualification,0.3900352759956316,0.3900352759956316
+enrollment_only,Graduate,categorical__Previous qualification_42,Previous qualification,-0.07726069464631499,0.07726069464631499
+enrollment_only,Graduate,categorical__Previous qualification_43,Previous qualification,0.5532633608186046,0.5532633608186046
+enrollment_only,Graduate,categorical__Nacionality_1,Nacionality,0.09210842074412698,0.09210842074412698
+enrollment_only,Graduate,categorical__Nacionality_2,Nacionality,0.38293987640818417,0.38293987640818417
+enrollment_only,Graduate,categorical__Nacionality_6,Nacionality,-0.12341434845680575,0.12341434845680575
+enrollment_only,Graduate,categorical__Nacionality_11,Nacionality,0.9354685819582311,0.9354685819582311
+enrollment_only,Graduate,categorical__Nacionality_13,Nacionality,0.2248155147830483,0.2248155147830483
+enrollment_only,Graduate,categorical__Nacionality_14,Nacionality,0.27110091964694155,0.27110091964694155
+enrollment_only,Graduate,categorical__Nacionality_21,Nacionality,-0.30225859323280274,0.30225859323280274
+enrollment_only,Graduate,categorical__Nacionality_22,Nacionality,-0.17213031307659113,0.17213031307659113
+enrollment_only,Graduate,categorical__Nacionality_24,Nacionality,0.06971421174232291,0.06971421174232291
+enrollment_only,Graduate,categorical__Nacionality_25,Nacionality,-0.08388241558050596,0.08388241558050596
+enrollment_only,Graduate,categorical__Nacionality_26,Nacionality,0.18720517378420995,0.18720517378420995
+enrollment_only,Graduate,categorical__Nacionality_32,Nacionality,-0.11597914554192955,0.11597914554192955
+enrollment_only,Graduate,categorical__Nacionality_41,Nacionality,0.2839816573270189,0.2839816573270189
+enrollment_only,Graduate,categorical__Nacionality_62,Nacionality,0.11513417488040613,0.11513417488040613
+enrollment_only,Graduate,categorical__Nacionality_100,Nacionality,-0.6737423658612338,0.6737423658612338
+enrollment_only,Graduate,categorical__Nacionality_101,Nacionality,0.09280127669879137,0.09280127669879137
+enrollment_only,Graduate,categorical__Nacionality_103,Nacionality,-0.13943288820269326,0.13943288820269326
+enrollment_only,Graduate,categorical__Nacionality_105,Nacionality,-0.6199206040602196,0.6199206040602196
+enrollment_only,Graduate,categorical__Nacionality_108,Nacionality,-0.38617186256913544,0.38617186256913544
+enrollment_only,Graduate,categorical__Mother's qualification_1,Mother's qualification,0.023518718204258476,0.023518718204258476
+enrollment_only,Graduate,categorical__Mother's qualification_2,Mother's qualification,0.15213576175405105,0.15213576175405105
+enrollment_only,Graduate,categorical__Mother's qualification_3,Mother's qualification,-0.01752896322767728,0.01752896322767728
+enrollment_only,Graduate,categorical__Mother's qualification_4,Mother's qualification,0.37602301568169644,0.37602301568169644
+enrollment_only,Graduate,categorical__Mother's qualification_5,Mother's qualification,-0.33174757209414724,0.33174757209414724
+enrollment_only,Graduate,categorical__Mother's qualification_6,Mother's qualification,0.21286060386026195,0.21286060386026195
+enrollment_only,Graduate,categorical__Mother's qualification_9,Mother's qualification,-0.39464233022667444,0.39464233022667444
+enrollment_only,Graduate,categorical__Mother's qualification_10,Mother's qualification,0.1260177279442073,0.1260177279442073
+enrollment_only,Graduate,categorical__Mother's qualification_11,Mother's qualification,-0.07456819585676056,0.07456819585676056
+enrollment_only,Graduate,categorical__Mother's qualification_12,Mother's qualification,-0.23356817259090373,0.23356817259090373
+enrollment_only,Graduate,categorical__Mother's qualification_14,Mother's qualification,-0.3321577653015741,0.3321577653015741
+enrollment_only,Graduate,categorical__Mother's qualification_18,Mother's qualification,-0.42707455536816635,0.42707455536816635
+enrollment_only,Graduate,categorical__Mother's qualification_19,Mother's qualification,-0.08843778926557772,0.08843778926557772
+enrollment_only,Graduate,categorical__Mother's qualification_22,Mother's qualification,0.2075874811691831,0.2075874811691831
+enrollment_only,Graduate,categorical__Mother's qualification_26,Mother's qualification,0.30430896816374114,0.30430896816374114
+enrollment_only,Graduate,categorical__Mother's qualification_29,Mother's qualification,0.21616206939994337,0.21616206939994337
+enrollment_only,Graduate,categorical__Mother's qualification_30,Mother's qualification,0.41009054211738644,0.41009054211738644
+enrollment_only,Graduate,categorical__Mother's qualification_34,Mother's qualification,-0.1782251750419524,0.1782251750419524
+enrollment_only,Graduate,categorical__Mother's qualification_35,Mother's qualification,-0.1321286306382473,0.1321286306382473
+enrollment_only,Graduate,categorical__Mother's qualification_36,Mother's qualification,0.14816257501686167,0.14816257501686167
+enrollment_only,Graduate,categorical__Mother's qualification_37,Mother's qualification,-0.05625345207877356,0.05625345207877356
+enrollment_only,Graduate,categorical__Mother's qualification_38,Mother's qualification,0.043789508921449886,0.043789508921449886
+enrollment_only,Graduate,categorical__Mother's qualification_39,Mother's qualification,-0.010533654214964881,0.010533654214964881
+enrollment_only,Graduate,categorical__Mother's qualification_40,Mother's qualification,-0.1300737125176696,0.1300737125176696
+enrollment_only,Graduate,categorical__Mother's qualification_41,Mother's qualification,0.3288651385969264,0.3288651385969264
+enrollment_only,Graduate,categorical__Mother's qualification_42,Mother's qualification,0.09704115300405286,0.09704115300405286
+enrollment_only,Graduate,categorical__Mother's qualification_43,Mother's qualification,-0.11304829922915084,0.11304829922915084
+enrollment_only,Graduate,categorical__Mother's qualification_44,Mother's qualification,-0.08823772479042506,0.08823772479042506
+enrollment_only,Graduate,categorical__Father's qualification_1,Father's qualification,0.046006215797915466,0.046006215797915466
+enrollment_only,Graduate,categorical__Father's qualification_2,Father's qualification,-0.4857252221405016,0.4857252221405016
+enrollment_only,Graduate,categorical__Father's qualification_3,Father's qualification,-0.0350640672000553,0.0350640672000553
+enrollment_only,Graduate,categorical__Father's qualification_4,Father's qualification,0.1522400335804735,0.1522400335804735
+enrollment_only,Graduate,categorical__Father's qualification_5,Father's qualification,0.08742256979642707,0.08742256979642707
+enrollment_only,Graduate,categorical__Father's qualification_6,Father's qualification,-0.29785935061776375,0.29785935061776375
+enrollment_only,Graduate,categorical__Father's qualification_9,Father's qualification,0.5930388847747673,0.5930388847747673
+enrollment_only,Graduate,categorical__Father's qualification_10,Father's qualification,-0.6113230380450877,0.6113230380450877
+enrollment_only,Graduate,categorical__Father's qualification_11,Father's qualification,0.4569906306745397,0.4569906306745397
+enrollment_only,Graduate,categorical__Father's qualification_12,Father's qualification,0.4833635444751528,0.4833635444751528
+enrollment_only,Graduate,categorical__Father's qualification_14,Father's qualification,0.38317939737985285,0.38317939737985285
+enrollment_only,Graduate,categorical__Father's qualification_18,Father's qualification,-0.42707455536816635,0.42707455536816635
+enrollment_only,Graduate,categorical__Father's qualification_19,Father's qualification,0.20174824695691818,0.20174824695691818
+enrollment_only,Graduate,categorical__Father's qualification_20,Father's qualification,-0.10958506474439414,0.10958506474439414
+enrollment_only,Graduate,categorical__Father's qualification_22,Father's qualification,-0.15313233359983933,0.15313233359983933
+enrollment_only,Graduate,categorical__Father's qualification_25,Father's qualification,-0.19813095258542415,0.19813095258542415
+enrollment_only,Graduate,categorical__Father's qualification_26,Father's qualification,-0.016250308827283108,0.016250308827283108
+enrollment_only,Graduate,categorical__Father's qualification_27,Father's qualification,-0.15228590523731655,0.15228590523731655
+enrollment_only,Graduate,categorical__Father's qualification_29,Father's qualification,-0.33682809266519625,0.33682809266519625
+enrollment_only,Graduate,categorical__Father's qualification_30,Father's qualification,-0.09061035060497143,0.09061035060497143
+enrollment_only,Graduate,categorical__Father's qualification_31,Father's qualification,-0.1638988077156235,0.1638988077156235
+enrollment_only,Graduate,categorical__Father's qualification_34,Father's qualification,0.32878369210213776,0.32878369210213776
+enrollment_only,Graduate,categorical__Father's qualification_35,Father's qualification,-0.1321286306382473,0.1321286306382473
+enrollment_only,Graduate,categorical__Father's qualification_36,Father's qualification,0.6522960050337283,0.6522960050337283
+enrollment_only,Graduate,categorical__Father's qualification_37,Father's qualification,0.1351716248346651,0.1351716248346651
+enrollment_only,Graduate,categorical__Father's qualification_38,Father's qualification,0.19994676521084317,0.19994676521084317
+enrollment_only,Graduate,categorical__Father's qualification_39,Father's qualification,-0.7875694657227923,0.7875694657227923
+enrollment_only,Graduate,categorical__Father's qualification_40,Father's qualification,-0.1144120560910222,0.1144120560910222
+enrollment_only,Graduate,categorical__Father's qualification_41,Father's qualification,-0.375684523031433,0.375684523031433
+enrollment_only,Graduate,categorical__Father's qualification_42,Father's qualification,0.4357566692998633,0.4357566692998633
+enrollment_only,Graduate,categorical__Father's qualification_43,Father's qualification,0.7394447503645944,0.7394447503645944
+enrollment_only,Graduate,categorical__Father's qualification_44,Father's qualification,-0.3694890340553888,0.3694890340553888
+enrollment_only,Graduate,categorical__Mother's occupation_0,Mother's occupation,0.13741429678052766,0.13741429678052766
+enrollment_only,Graduate,categorical__Mother's occupation_1,Mother's occupation,-0.04499533626228812,0.04499533626228812
+enrollment_only,Graduate,categorical__Mother's occupation_2,Mother's occupation,-0.03785874820584285,0.03785874820584285
+enrollment_only,Graduate,categorical__Mother's occupation_3,Mother's occupation,0.08244620939901312,0.08244620939901312
+enrollment_only,Graduate,categorical__Mother's occupation_4,Mother's occupation,0.06738184605008966,0.06738184605008966
+enrollment_only,Graduate,categorical__Mother's occupation_5,Mother's occupation,0.16433948336132745,0.16433948336132745
+enrollment_only,Graduate,categorical__Mother's occupation_6,Mother's occupation,0.564790867671872,0.564790867671872
+enrollment_only,Graduate,categorical__Mother's occupation_7,Mother's occupation,-0.04413113806043309,0.04413113806043309
+enrollment_only,Graduate,categorical__Mother's occupation_8,Mother's occupation,-0.46063680838455007,0.46063680838455007
+enrollment_only,Graduate,categorical__Mother's occupation_9,Mother's occupation,0.14728440956996264,0.14728440956996264
+enrollment_only,Graduate,categorical__Mother's occupation_10,Mother's occupation,0.05938557414714581,0.05938557414714581
+enrollment_only,Graduate,categorical__Mother's occupation_90,Mother's occupation,0.20345401585620898,0.20345401585620898
+enrollment_only,Graduate,categorical__Mother's occupation_99,Mother's occupation,-0.7019473550855443,0.7019473550855443
+enrollment_only,Graduate,categorical__Mother's occupation_122,Mother's occupation,-0.6860385519147075,0.6860385519147075
+enrollment_only,Graduate,categorical__Mother's occupation_123,Mother's occupation,-0.20779466582531506,0.20779466582531506
+enrollment_only,Graduate,categorical__Mother's occupation_131,Mother's occupation,-0.4684292359674149,0.4684292359674149
+enrollment_only,Graduate,categorical__Mother's occupation_132,Mother's occupation,-0.2289338996486932,0.2289338996486932
+enrollment_only,Graduate,categorical__Mother's occupation_134,Mother's occupation,-0.3295357925262021,0.3295357925262021
+enrollment_only,Graduate,categorical__Mother's occupation_141,Mother's occupation,0.2137181244192839,0.2137181244192839
+enrollment_only,Graduate,categorical__Mother's occupation_143,Mother's occupation,0.02411850490159868,0.02411850490159868
+enrollment_only,Graduate,categorical__Mother's occupation_144,Mother's occupation,0.4020143295834191,0.4020143295834191
+enrollment_only,Graduate,categorical__Mother's occupation_151,Mother's occupation,0.1594233232719548,0.1594233232719548
+enrollment_only,Graduate,categorical__Mother's occupation_152,Mother's occupation,0.15886593511032565,0.15886593511032565
+enrollment_only,Graduate,categorical__Mother's occupation_153,Mother's occupation,0.5058830338220031,0.5058830338220031
+enrollment_only,Graduate,categorical__Mother's occupation_171,Mother's occupation,0.5126998494651821,0.5126998494651821
+enrollment_only,Graduate,categorical__Mother's occupation_173,Mother's occupation,-0.17443750208594522,0.17443750208594522
+enrollment_only,Graduate,categorical__Mother's occupation_175,Mother's occupation,0.3309678029116776,0.3309678029116776
+enrollment_only,Graduate,categorical__Mother's occupation_191,Mother's occupation,0.4633578737884723,0.4633578737884723
+enrollment_only,Graduate,categorical__Mother's occupation_192,Mother's occupation,-0.3138361115546783,0.3138361115546783
+enrollment_only,Graduate,categorical__Mother's occupation_193,Mother's occupation,-0.21429881446219815,0.21429881446219815
+enrollment_only,Graduate,categorical__Mother's occupation_194,Mother's occupation,-0.24633424873488347,0.24633424873488347
+enrollment_only,Graduate,categorical__Father's occupation_0,Father's occupation,0.2011228295856752,0.2011228295856752
+enrollment_only,Graduate,categorical__Father's occupation_1,Father's occupation,0.003168664975455664,0.003168664975455664
+enrollment_only,Graduate,categorical__Father's occupation_2,Father's occupation,-0.12797772403022506,0.12797772403022506
+enrollment_only,Graduate,categorical__Father's occupation_3,Father's occupation,0.15316744147960856,0.15316744147960856
+enrollment_only,Graduate,categorical__Father's occupation_4,Father's occupation,-0.1893262849527522,0.1893262849527522
+enrollment_only,Graduate,categorical__Father's occupation_5,Father's occupation,-0.19910913502917799,0.19910913502917799
+enrollment_only,Graduate,categorical__Father's occupation_6,Father's occupation,-0.050420886069305004,0.050420886069305004
+enrollment_only,Graduate,categorical__Father's occupation_7,Father's occupation,0.05500539456852376,0.05500539456852376
+enrollment_only,Graduate,categorical__Father's occupation_8,Father's occupation,-0.07789854062254208,0.07789854062254208
+enrollment_only,Graduate,categorical__Father's occupation_9,Father's occupation,-0.05394833249204128,0.05394833249204128
+enrollment_only,Graduate,categorical__Father's occupation_10,Father's occupation,-0.21532120993117743,0.21532120993117743
+enrollment_only,Graduate,categorical__Father's occupation_90,Father's occupation,0.08221015064822627,0.08221015064822627
+enrollment_only,Graduate,categorical__Father's occupation_99,Father's occupation,0.029750047276787466,0.029750047276787466
+enrollment_only,Graduate,categorical__Father's occupation_101,Father's occupation,0.3273546588559904,0.3273546588559904
+enrollment_only,Graduate,categorical__Father's occupation_102,Father's occupation,-0.45223576024110657,0.45223576024110657
+enrollment_only,Graduate,categorical__Father's occupation_103,Father's occupation,0.2707073776461131,0.2707073776461131
+enrollment_only,Graduate,categorical__Father's occupation_112,Father's occupation,-0.2998388776160527,0.2998388776160527
+enrollment_only,Graduate,categorical__Father's occupation_122,Father's occupation,0.012428508484449683,0.012428508484449683
+enrollment_only,Graduate,categorical__Father's occupation_123,Father's occupation,-0.34735580113672765,0.34735580113672765
+enrollment_only,Graduate,categorical__Father's occupation_131,Father's occupation,0.5427568496227255,0.5427568496227255
+enrollment_only,Graduate,categorical__Father's occupation_134,Father's occupation,-0.20567733015174655,0.20567733015174655
+enrollment_only,Graduate,categorical__Father's occupation_135,Father's occupation,0.08050675784715682,0.08050675784715682
+enrollment_only,Graduate,categorical__Father's occupation_141,Father's occupation,0.2010631895393973,0.2010631895393973
+enrollment_only,Graduate,categorical__Father's occupation_143,Father's occupation,0.4443966439890918,0.4443966439890918
+enrollment_only,Graduate,categorical__Father's occupation_144,Father's occupation,0.049108151004997005,0.049108151004997005
+enrollment_only,Graduate,categorical__Father's occupation_151,Father's occupation,0.46559026781369584,0.46559026781369584
+enrollment_only,Graduate,categorical__Father's occupation_152,Father's occupation,-0.40731502261297925,0.40731502261297925
+enrollment_only,Graduate,categorical__Father's occupation_153,Father's occupation,0.20547365810758983,0.20547365810758983
+enrollment_only,Graduate,categorical__Father's occupation_154,Father's occupation,0.5037861834479707,0.5037861834479707
+enrollment_only,Graduate,categorical__Father's occupation_161,Father's occupation,-0.48147461288164434,0.48147461288164434
+enrollment_only,Graduate,categorical__Father's occupation_163,Father's occupation,-0.1307423005530471,0.1307423005530471
+enrollment_only,Graduate,categorical__Father's occupation_171,Father's occupation,0.07703573600672517,0.07703573600672517
+enrollment_only,Graduate,categorical__Father's occupation_172,Father's occupation,0.04793459463495762,0.04793459463495762
+enrollment_only,Graduate,categorical__Father's occupation_175,Father's occupation,-0.1545528561017914,0.1545528561017914
+enrollment_only,Graduate,categorical__Father's occupation_181,Father's occupation,-0.23937772813595476,0.23937772813595476
+enrollment_only,Graduate,categorical__Father's occupation_182,Father's occupation,0.2336011082243405,0.2336011082243405
+enrollment_only,Graduate,categorical__Father's occupation_183,Father's occupation,-0.6250037531585565,0.6250037531585565
+enrollment_only,Graduate,categorical__Father's occupation_192,Father's occupation,0.46275715098931247,0.46275715098931247
+enrollment_only,Graduate,categorical__Father's occupation_193,Father's occupation,-0.39594073806643226,0.39594073806643226
+enrollment_only,Graduate,categorical__Father's occupation_194,Father's occupation,-0.19816265625952725,0.19816265625952725
+enrollment_only,Graduate,categorical__Father's occupation_195,Father's occupation,0.44109145668534644,0.44109145668534644
+enrollment_only,Graduate,categorical__Displaced_0,Displaced,0.025516411869577826,0.025516411869577826
+enrollment_only,Graduate,categorical__Displaced_1,Displaced,0.012820859521782762,0.012820859521782762
+enrollment_only,Graduate,categorical__Educational special needs_0,Educational special needs,0.17376937227401698,0.17376937227401698
+enrollment_only,Graduate,categorical__Educational special needs_1,Educational special needs,-0.13543210088265384,0.13543210088265384
+enrollment_only,Graduate,categorical__Gender_0,Gender,0.18424377524187754,0.18424377524187754
+enrollment_only,Graduate,categorical__Gender_1,Gender,-0.14590650385051454,0.14590650385051454
+enrollment_only,Graduate,categorical__International_0,International,0.09210842074412698,0.09210842074412698
+enrollment_only,Graduate,categorical__International_1,International,-0.053771149352768756,0.053771149352768756
+first_semester,Dropout,numeric__Application order,Application order,0.059757708495101265,0.059757708495101265
+first_semester,Dropout,numeric__Previous qualification (grade),Previous qualification (grade),0.01102342637738648,0.01102342637738648
+first_semester,Dropout,numeric__Admission grade,Admission grade,-0.041438836777267084,0.041438836777267084
+first_semester,Dropout,numeric__Age at enrollment,Age at enrollment,0.16709993680122714,0.16709993680122714
+first_semester,Dropout,numeric__Curricular units 1st sem (credited),Curricular units 1st sem (credited),0.45770062037503384,0.45770062037503384
+first_semester,Dropout,numeric__Curricular units 1st sem (enrolled),Curricular units 1st sem (enrolled),0.792457129197282,0.792457129197282
+first_semester,Dropout,numeric__Curricular units 1st sem (evaluations),Curricular units 1st sem (evaluations),-0.0802954341827924,0.0802954341827924
+first_semester,Dropout,numeric__Curricular units 1st sem (approved),Curricular units 1st sem (approved),-1.7217068702599132,1.7217068702599132
+first_semester,Dropout,numeric__Curricular units 1st sem (grade),Curricular units 1st sem (grade),-0.32463288297681503,0.32463288297681503
+first_semester,Dropout,numeric__Curricular units 1st sem (without evaluations),Curricular units 1st sem (without evaluations),-0.17274778202959498,0.17274778202959498
+first_semester,Dropout,categorical__Marital status_1,Marital status,0.1825208415312053,0.1825208415312053
+first_semester,Dropout,categorical__Marital status_2,Marital status,0.07544548686863117,0.07544548686863117
+first_semester,Dropout,categorical__Marital status_3,Marital status,-0.30579431625415526,0.30579431625415526
+first_semester,Dropout,categorical__Marital status_4,Marital status,-0.367452589360763,0.367452589360763
+first_semester,Dropout,categorical__Marital status_5,Marital status,0.11942742681246409,0.11942742681246409
+first_semester,Dropout,categorical__Marital status_6,Marital status,0.27366299850972337,0.27366299850972337
+first_semester,Dropout,categorical__Application mode_1,Application mode,-0.14025236856317097,0.14025236856317097
+first_semester,Dropout,categorical__Application mode_2,Application mode,0.11100639352966934,0.11100639352966934
+first_semester,Dropout,categorical__Application mode_5,Application mode,-0.4223786454341413,0.4223786454341413
+first_semester,Dropout,categorical__Application mode_7,Application mode,0.6485631222691454,0.6485631222691454
+first_semester,Dropout,categorical__Application mode_10,Application mode,0.48913910586182335,0.48913910586182335
+first_semester,Dropout,categorical__Application mode_15,Application mode,-0.49581978027469537,0.49581978027469537
+first_semester,Dropout,categorical__Application mode_16,Application mode,-0.5697698943338048,0.5697698943338048
+first_semester,Dropout,categorical__Application mode_17,Application mode,0.09358492255640842,0.09358492255640842
+first_semester,Dropout,categorical__Application mode_18,Application mode,0.30350406507038175,0.30350406507038175
+first_semester,Dropout,categorical__Application mode_26,Application mode,0.06232246549649244,0.06232246549649244
+first_semester,Dropout,categorical__Application mode_27,Application mode,0.3433217235120181,0.3433217235120181
+first_semester,Dropout,categorical__Application mode_39,Application mode,0.31909419850719395,0.31909419850719395
+first_semester,Dropout,categorical__Application mode_42,Application mode,0.2869740247847926,0.2869740247847926
+first_semester,Dropout,categorical__Application mode_43,Application mode,-0.18925637299228487,0.18925637299228487
+first_semester,Dropout,categorical__Application mode_44,Application mode,-0.36475577332317105,0.36475577332317105
+first_semester,Dropout,categorical__Application mode_51,Application mode,0.10585147858857621,0.10585147858857621
+first_semester,Dropout,categorical__Application mode_53,Application mode,-0.27987383079254663,0.27987383079254663
+first_semester,Dropout,categorical__Application mode_57,Application mode,-0.32344498635558494,0.32344498635558494
+first_semester,Dropout,categorical__Course_33,Course,0.5654151544283759,0.5654151544283759
+first_semester,Dropout,categorical__Course_171,Course,-1.1207147922029923,1.1207147922029923
+first_semester,Dropout,categorical__Course_8014,Course,-0.21864342970814146,0.21864342970814146
+first_semester,Dropout,categorical__Course_9003,Course,-0.20273813202853014,0.20273813202853014
+first_semester,Dropout,categorical__Course_9070,Course,-0.09198796290511536,0.09198796290511536
+first_semester,Dropout,categorical__Course_9085,Course,-0.109232142650222,0.109232142650222
+first_semester,Dropout,categorical__Course_9119,Course,-0.10783452686760679,0.10783452686760679
+first_semester,Dropout,categorical__Course_9130,Course,0.6918423861800942,0.6918423861800942
+first_semester,Dropout,categorical__Course_9147,Course,-0.3029559234950638,0.3029559234950638
+first_semester,Dropout,categorical__Course_9238,Course,-0.31361729974080993,0.31361729974080993
+first_semester,Dropout,categorical__Course_9254,Course,0.2485865869805415,0.2485865869805415
+first_semester,Dropout,categorical__Course_9500,Course,-0.15426079263994943,0.15426079263994943
+first_semester,Dropout,categorical__Course_9556,Course,0.06042622029698154,0.06042622029698154
+first_semester,Dropout,categorical__Course_9670,Course,-0.08694408020756456,0.08694408020756456
+first_semester,Dropout,categorical__Course_9773,Course,0.30777322676921415,0.30777322676921415
+first_semester,Dropout,categorical__Course_9853,Course,0.7448351541573789,0.7448351541573789
+first_semester,Dropout,categorical__Course_9991,Course,0.06786020174051628,0.06786020174051628
+first_semester,Dropout,categorical__Daytime/evening attendance_0,Daytime/evening attendance,-0.15078322796762295,0.15078322796762295
+first_semester,Dropout,categorical__Daytime/evening attendance_1,Daytime/evening attendance,0.128593076074724,0.128593076074724
+first_semester,Dropout,categorical__Previous qualification_1,Previous qualification,-0.12832433512925448,0.12832433512925448
+first_semester,Dropout,categorical__Previous qualification_2,Previous qualification,0.8171624020561604,0.8171624020561604
+first_semester,Dropout,categorical__Previous qualification_3,Previous qualification,0.22647050679037123,0.22647050679037123
+first_semester,Dropout,categorical__Previous qualification_4,Previous qualification,0.4180824152897967,0.4180824152897967
+first_semester,Dropout,categorical__Previous qualification_5,Previous qualification,0.006835798484251373,0.006835798484251373
+first_semester,Dropout,categorical__Previous qualification_6,Previous qualification,-0.24999795399976932,0.24999795399976932
+first_semester,Dropout,categorical__Previous qualification_9,Previous qualification,0.16407881897003765,0.16407881897003765
+first_semester,Dropout,categorical__Previous qualification_10,Previous qualification,-0.03768294750829654,0.03768294750829654
+first_semester,Dropout,categorical__Previous qualification_12,Previous qualification,-0.41737938724104723,0.41737938724104723
+first_semester,Dropout,categorical__Previous qualification_14,Previous qualification,0.031041787879816235,0.031041787879816235
+first_semester,Dropout,categorical__Previous qualification_15,Previous qualification,-0.27908133478846825,0.27908133478846825
+first_semester,Dropout,categorical__Previous qualification_19,Previous qualification,0.16115602189700193,0.16115602189700193
+first_semester,Dropout,categorical__Previous qualification_38,Previous qualification,-0.35143137029780463,0.35143137029780463
+first_semester,Dropout,categorical__Previous qualification_39,Previous qualification,0.2283922631167734,0.2283922631167734
+first_semester,Dropout,categorical__Previous qualification_40,Previous qualification,-0.2395923430111051,0.2395923430111051
+first_semester,Dropout,categorical__Previous qualification_42,Previous qualification,-0.025421687225776063,0.025421687225776063
+first_semester,Dropout,categorical__Previous qualification_43,Previous qualification,-0.34649880717559467,0.34649880717559467
+first_semester,Dropout,categorical__Nacionality_1,Nacionality,0.01520786477979039,0.01520786477979039
+first_semester,Dropout,categorical__Nacionality_2,Nacionality,-0.07399138900690659,0.07399138900690659
+first_semester,Dropout,categorical__Nacionality_6,Nacionality,-0.42596640130841507,0.42596640130841507
+first_semester,Dropout,categorical__Nacionality_11,Nacionality,-0.19909905135153502,0.19909905135153502
+first_semester,Dropout,categorical__Nacionality_13,Nacionality,-0.015750645994387153,0.015750645994387153
+first_semester,Dropout,categorical__Nacionality_14,Nacionality,-0.033996618729727285,0.033996618729727285
+first_semester,Dropout,categorical__Nacionality_21,Nacionality,0.05016010368367677,0.05016010368367677
+first_semester,Dropout,categorical__Nacionality_22,Nacionality,0.1468787014485241,0.1468787014485241
+first_semester,Dropout,categorical__Nacionality_24,Nacionality,0.40679922460207457,0.40679922460207457
+first_semester,Dropout,categorical__Nacionality_25,Nacionality,-0.5312743919016282,0.5312743919016282
+first_semester,Dropout,categorical__Nacionality_26,Nacionality,-0.41963799027636933,0.41963799027636933
+first_semester,Dropout,categorical__Nacionality_32,Nacionality,-0.057558864460319735,0.057558864460319735
+first_semester,Dropout,categorical__Nacionality_41,Nacionality,0.14501445602025737,0.14501445602025737
+first_semester,Dropout,categorical__Nacionality_62,Nacionality,-0.035925177720619414,0.035925177720619414
+first_semester,Dropout,categorical__Nacionality_100,Nacionality,0.31220326990520736,0.31220326990520736
+first_semester,Dropout,categorical__Nacionality_101,Nacionality,0.14818574330680168,0.14818574330680168
+first_semester,Dropout,categorical__Nacionality_103,Nacionality,0.10128109679263013,0.10128109679263013
+first_semester,Dropout,categorical__Nacionality_105,Nacionality,0.5270638434853024,0.5270638434853024
+first_semester,Dropout,categorical__Nacionality_108,Nacionality,-0.08178392516726256,0.08178392516726256
+first_semester,Dropout,categorical__Mother's qualification_1,Mother's qualification,-0.12064381164579283,0.12064381164579283
+first_semester,Dropout,categorical__Mother's qualification_2,Mother's qualification,-0.6606222103586136,0.6606222103586136
+first_semester,Dropout,categorical__Mother's qualification_3,Mother's qualification,-0.22382193448758678,0.22382193448758678
+first_semester,Dropout,categorical__Mother's qualification_4,Mother's qualification,-0.7725072441658731,0.7725072441658731
+first_semester,Dropout,categorical__Mother's qualification_5,Mother's qualification,-0.11861428730335072,0.11861428730335072
+first_semester,Dropout,categorical__Mother's qualification_6,Mother's qualification,-0.3291648238438079,0.3291648238438079
+first_semester,Dropout,categorical__Mother's qualification_9,Mother's qualification,0.5616923804635292,0.5616923804635292
+first_semester,Dropout,categorical__Mother's qualification_10,Mother's qualification,0.32818678605148094,0.32818678605148094
+first_semester,Dropout,categorical__Mother's qualification_11,Mother's qualification,0.17345902272272154,0.17345902272272154
+first_semester,Dropout,categorical__Mother's qualification_12,Mother's qualification,0.3125884871699033,0.3125884871699033
+first_semester,Dropout,categorical__Mother's qualification_14,Mother's qualification,0.006775570698407795,0.006775570698407795
+first_semester,Dropout,categorical__Mother's qualification_18,Mother's qualification,0.5264542811332789,0.5264542811332789
+first_semester,Dropout,categorical__Mother's qualification_19,Mother's qualification,-0.24914753991747213,0.24914753991747213
+first_semester,Dropout,categorical__Mother's qualification_22,Mother's qualification,-0.014991595972968152,0.014991595972968152
+first_semester,Dropout,categorical__Mother's qualification_26,Mother's qualification,-0.17518424692781157,0.17518424692781157
+first_semester,Dropout,categorical__Mother's qualification_29,Mother's qualification,-0.2278618066630013,0.2278618066630013
+first_semester,Dropout,categorical__Mother's qualification_30,Mother's qualification,-0.0782315779580969,0.0782315779580969
+first_semester,Dropout,categorical__Mother's qualification_34,Mother's qualification,0.5540268582650859,0.5540268582650859
+first_semester,Dropout,categorical__Mother's qualification_35,Mother's qualification,0.15442830442896635,0.15442830442896635
+first_semester,Dropout,categorical__Mother's qualification_36,Mother's qualification,0.25291354490202705,0.25291354490202705
+first_semester,Dropout,categorical__Mother's qualification_37,Mother's qualification,-0.13358687656663126,0.13358687656663126
+first_semester,Dropout,categorical__Mother's qualification_38,Mother's qualification,-0.17791288772606212,0.17791288772606212
+first_semester,Dropout,categorical__Mother's qualification_39,Mother's qualification,-0.3547874577247773,0.3547874577247773
+first_semester,Dropout,categorical__Mother's qualification_40,Mother's qualification,0.4436288930409397,0.4436288930409397
+first_semester,Dropout,categorical__Mother's qualification_41,Mother's qualification,0.22048784975044738,0.22048784975044738
+first_semester,Dropout,categorical__Mother's qualification_42,Mother's qualification,0.012378564213532445,0.012378564213532445
+first_semester,Dropout,categorical__Mother's qualification_43,Mother's qualification,-0.18065730753312706,0.18065730753312706
+first_semester,Dropout,categorical__Mother's qualification_44,Mother's qualification,0.24852491406178073,0.24852491406178073
+first_semester,Dropout,categorical__Father's qualification_1,Father's qualification,-0.20772902851010022,0.20772902851010022
+first_semester,Dropout,categorical__Father's qualification_2,Father's qualification,0.05254239258714765,0.05254239258714765
+first_semester,Dropout,categorical__Father's qualification_3,Father's qualification,0.10614704524361791,0.10614704524361791
+first_semester,Dropout,categorical__Father's qualification_4,Father's qualification,0.2938344089855409,0.2938344089855409
+first_semester,Dropout,categorical__Father's qualification_5,Father's qualification,0.4649584706460106,0.4649584706460106
+first_semester,Dropout,categorical__Father's qualification_6,Father's qualification,0.08856032136080356,0.08856032136080356
+first_semester,Dropout,categorical__Father's qualification_9,Father's qualification,-0.6360296733626241,0.6360296733626241
+first_semester,Dropout,categorical__Father's qualification_10,Father's qualification,0.2517492240125498,0.2517492240125498
+first_semester,Dropout,categorical__Father's qualification_11,Father's qualification,-0.3866082671998517,0.3866082671998517
+first_semester,Dropout,categorical__Father's qualification_12,Father's qualification,-0.11032429163332302,0.11032429163332302
+first_semester,Dropout,categorical__Father's qualification_14,Father's qualification,-0.05933083174467785,0.05933083174467785
+first_semester,Dropout,categorical__Father's qualification_18,Father's qualification,0.5264542811332789,0.5264542811332789
+first_semester,Dropout,categorical__Father's qualification_19,Father's qualification,-0.3041679015122028,0.3041679015122028
+first_semester,Dropout,categorical__Father's qualification_20,Father's qualification,0.029382663901972538,0.029382663901972538
+first_semester,Dropout,categorical__Father's qualification_22,Father's qualification,0.5375585718895944,0.5375585718895944
+first_semester,Dropout,categorical__Father's qualification_25,Father's qualification,0.06891229400231443,0.06891229400231443
+first_semester,Dropout,categorical__Father's qualification_26,Father's qualification,0.002943095203176497,0.002943095203176497
+first_semester,Dropout,categorical__Father's qualification_27,Father's qualification,0.01226169771690132,0.01226169771690132
+first_semester,Dropout,categorical__Father's qualification_29,Father's qualification,0.3963530160953627,0.3963530160953627
+first_semester,Dropout,categorical__Father's qualification_30,Father's qualification,-0.5697834388738077,0.5697834388738077
+first_semester,Dropout,categorical__Father's qualification_31,Father's qualification,0.31386785282346735,0.31386785282346735
+first_semester,Dropout,categorical__Father's qualification_34,Father's qualification,0.08858556497849203,0.08858556497849203
+first_semester,Dropout,categorical__Father's qualification_35,Father's qualification,0.15442830442896635,0.15442830442896635
+first_semester,Dropout,categorical__Father's qualification_36,Father's qualification,-0.14749850760171732,0.14749850760171732
+first_semester,Dropout,categorical__Father's qualification_37,Father's qualification,-0.20632551021470033,0.20632551021470033
+first_semester,Dropout,categorical__Father's qualification_38,Father's qualification,-0.30549384485079656,0.30549384485079656
+first_semester,Dropout,categorical__Father's qualification_39,Father's qualification,-0.20161077537903943,0.20161077537903943
+first_semester,Dropout,categorical__Father's qualification_40,Father's qualification,0.5272192374580522,0.5272192374580522
+first_semester,Dropout,categorical__Father's qualification_41,Father's qualification,-0.24014077221175853,0.24014077221175853
+first_semester,Dropout,categorical__Father's qualification_42,Father's qualification,-0.17373570725696505,0.17373570725696505
+first_semester,Dropout,categorical__Father's qualification_43,Father's qualification,-0.47054859785068837,0.47054859785068837
+first_semester,Dropout,categorical__Father's qualification_44,Father's qualification,0.08137855384210456,0.08137855384210456
+first_semester,Dropout,categorical__Mother's occupation_0,Mother's occupation,0.9807544870776316,0.9807544870776316
+first_semester,Dropout,categorical__Mother's occupation_1,Mother's occupation,0.3528746836476476,0.3528746836476476
+first_semester,Dropout,categorical__Mother's occupation_2,Mother's occupation,0.2720869544159178,0.2720869544159178
+first_semester,Dropout,categorical__Mother's occupation_3,Mother's occupation,0.1935153427676086,0.1935153427676086
+first_semester,Dropout,categorical__Mother's occupation_4,Mother's occupation,0.2626796797631583,0.2626796797631583
+first_semester,Dropout,categorical__Mother's occupation_5,Mother's occupation,0.29173475365883805,0.29173475365883805
+first_semester,Dropout,categorical__Mother's occupation_6,Mother's occupation,-0.24022910565867783,0.24022910565867783
+first_semester,Dropout,categorical__Mother's occupation_7,Mother's occupation,0.3302070378914485,0.3302070378914485
+first_semester,Dropout,categorical__Mother's occupation_8,Mother's occupation,0.6494466933249542,0.6494466933249542
+first_semester,Dropout,categorical__Mother's occupation_9,Mother's occupation,0.18840196030625403,0.18840196030625403
+first_semester,Dropout,categorical__Mother's occupation_10,Mother's occupation,-0.27085726764068013,0.27085726764068013
+first_semester,Dropout,categorical__Mother's occupation_90,Mother's occupation,0.3455961855190044,0.3455961855190044
+first_semester,Dropout,categorical__Mother's occupation_99,Mother's occupation,0.16364589556244255,0.16364589556244255
+first_semester,Dropout,categorical__Mother's occupation_122,Mother's occupation,-0.14692457115460647,0.14692457115460647
+first_semester,Dropout,categorical__Mother's occupation_123,Mother's occupation,0.35054112880415894,0.35054112880415894
+first_semester,Dropout,categorical__Mother's occupation_131,Mother's occupation,-0.11703167798644908,0.11703167798644908
+first_semester,Dropout,categorical__Mother's occupation_132,Mother's occupation,-0.06860478152058275,0.06860478152058275
+first_semester,Dropout,categorical__Mother's occupation_134,Mother's occupation,-0.5807369857385233,0.5807369857385233
+first_semester,Dropout,categorical__Mother's occupation_141,Mother's occupation,-0.25169794642218846,0.25169794642218846
+first_semester,Dropout,categorical__Mother's occupation_143,Mother's occupation,-0.12098259028231054,0.12098259028231054
+first_semester,Dropout,categorical__Mother's occupation_144,Mother's occupation,-0.39199972610507106,0.39199972610507106
+first_semester,Dropout,categorical__Mother's occupation_151,Mother's occupation,-0.3085337952015471,0.3085337952015471
+first_semester,Dropout,categorical__Mother's occupation_152,Mother's occupation,-0.010669393642623882,0.010669393642623882
+first_semester,Dropout,categorical__Mother's occupation_153,Mother's occupation,-0.03233924020022093,0.03233924020022093
+first_semester,Dropout,categorical__Mother's occupation_171,Mother's occupation,-0.05973568492059344,0.05973568492059344
+first_semester,Dropout,categorical__Mother's occupation_173,Mother's occupation,-0.07270051431158125,0.07270051431158125
+first_semester,Dropout,categorical__Mother's occupation_175,Mother's occupation,-0.15261623912229494,0.15261623912229494
+first_semester,Dropout,categorical__Mother's occupation_191,Mother's occupation,-1.1270262495107137,1.1270262495107137
+first_semester,Dropout,categorical__Mother's occupation_192,Mother's occupation,-0.4654203464814756,0.4654203464814756
+first_semester,Dropout,categorical__Mother's occupation_193,Mother's occupation,0.08657638453649645,0.08657638453649645
+first_semester,Dropout,categorical__Mother's occupation_194,Mother's occupation,-0.07214522326831017,0.07214522326831017
+first_semester,Dropout,categorical__Father's occupation_0,Father's occupation,0.2915466430587665,0.2915466430587665
+first_semester,Dropout,categorical__Father's occupation_1,Father's occupation,0.20430998352206345,0.20430998352206345
+first_semester,Dropout,categorical__Father's occupation_2,Father's occupation,-0.11681450589747247,0.11681450589747247
+first_semester,Dropout,categorical__Father's occupation_3,Father's occupation,0.27667147211970966,0.27667147211970966
+first_semester,Dropout,categorical__Father's occupation_4,Father's occupation,0.45562426346948115,0.45562426346948115
+first_semester,Dropout,categorical__Father's occupation_5,Father's occupation,0.1288300819798543,0.1288300819798543
+first_semester,Dropout,categorical__Father's occupation_6,Father's occupation,-0.005728548976388068,0.005728548976388068
+first_semester,Dropout,categorical__Father's occupation_7,Father's occupation,0.19098681440973916,0.19098681440973916
+first_semester,Dropout,categorical__Father's occupation_8,Father's occupation,0.21821185059612871,0.21821185059612871
+first_semester,Dropout,categorical__Father's occupation_9,Father's occupation,0.33800658023732666,0.33800658023732666
+first_semester,Dropout,categorical__Father's occupation_10,Father's occupation,0.19570257354773848,0.19570257354773848
+first_semester,Dropout,categorical__Father's occupation_90,Father's occupation,0.9344443236637839,0.9344443236637839
+first_semester,Dropout,categorical__Father's occupation_99,Father's occupation,-0.06471287291655312,0.06471287291655312
+first_semester,Dropout,categorical__Father's occupation_101,Father's occupation,-0.017142328166919265,0.017142328166919265
+first_semester,Dropout,categorical__Father's occupation_102,Father's occupation,-0.10737692891626652,0.10737692891626652
+first_semester,Dropout,categorical__Father's occupation_103,Father's occupation,0.38565788271475426,0.38565788271475426
+first_semester,Dropout,categorical__Father's occupation_112,Father's occupation,-0.07337002304951737,0.07337002304951737
+first_semester,Dropout,categorical__Father's occupation_122,Father's occupation,-0.12109050885488486,0.12109050885488486
+first_semester,Dropout,categorical__Father's occupation_123,Father's occupation,-0.33231769631375946,0.33231769631375946
+first_semester,Dropout,categorical__Father's occupation_131,Father's occupation,-0.07582430566142719,0.07582430566142719
+first_semester,Dropout,categorical__Father's occupation_134,Father's occupation,-0.45675031350913725,0.45675031350913725
+first_semester,Dropout,categorical__Father's occupation_135,Father's occupation,-0.07526288040308933,0.07526288040308933
+first_semester,Dropout,categorical__Father's occupation_141,Father's occupation,-0.020286070681229753,0.020286070681229753
+first_semester,Dropout,categorical__Father's occupation_143,Father's occupation,-0.015458807506315762,0.015458807506315762
+first_semester,Dropout,categorical__Father's occupation_144,Father's occupation,-0.16753220531412089,0.16753220531412089
+first_semester,Dropout,categorical__Father's occupation_151,Father's occupation,-0.11745359989423154,0.11745359989423154
+first_semester,Dropout,categorical__Father's occupation_152,Father's occupation,-0.10104216731353735,0.10104216731353735
+first_semester,Dropout,categorical__Father's occupation_153,Father's occupation,-0.018518232148489338,0.018518232148489338
+first_semester,Dropout,categorical__Father's occupation_154,Father's occupation,-0.019539063228566977,0.019539063228566977
+first_semester,Dropout,categorical__Father's occupation_161,Father's occupation,-0.2099040103818284,0.2099040103818284
+first_semester,Dropout,categorical__Father's occupation_163,Father's occupation,-0.2941416327720423,0.2941416327720423
+first_semester,Dropout,categorical__Father's occupation_171,Father's occupation,-0.15556830813618255,0.15556830813618255
+first_semester,Dropout,categorical__Father's occupation_172,Father's occupation,-0.13203002078622858,0.13203002078622858
+first_semester,Dropout,categorical__Father's occupation_175,Father's occupation,-0.0764175903433143,0.0764175903433143
+first_semester,Dropout,categorical__Father's occupation_181,Father's occupation,-0.12563390467993618,0.12563390467993618
+first_semester,Dropout,categorical__Father's occupation_182,Father's occupation,-0.10609974927242212,0.10609974927242212
+first_semester,Dropout,categorical__Father's occupation_183,Father's occupation,-0.10934423276055376,0.10934423276055376
+first_semester,Dropout,categorical__Father's occupation_192,Father's occupation,-0.17350672777163648,0.17350672777163648
+first_semester,Dropout,categorical__Father's occupation_193,Father's occupation,-0.4076206258766989,0.4076206258766989
+first_semester,Dropout,categorical__Father's occupation_194,Father's occupation,0.06911879543780727,0.06911879543780727
+first_semester,Dropout,categorical__Father's occupation_195,Father's occupation,-0.014813555117294331,0.014813555117294331
+first_semester,Dropout,categorical__Displaced_0,Displaced,-0.055240036337184814,0.055240036337184814
+first_semester,Dropout,categorical__Displaced_1,Displaced,0.033049884444289204,0.033049884444289204
+first_semester,Dropout,categorical__Educational special needs_0,Educational special needs,-0.049532105337706175,0.049532105337706175
+first_semester,Dropout,categorical__Educational special needs_1,Educational special needs,0.027341953444809098,0.027341953444809098
+first_semester,Dropout,categorical__Gender_0,Gender,-0.16799638038561926,0.16799638038561926
+first_semester,Dropout,categorical__Gender_1,Gender,0.14580622849272346,0.14580622849272346
+first_semester,Dropout,categorical__International_0,International,0.01520786477979039,0.01520786477979039
+first_semester,Dropout,categorical__International_1,International,-0.03739801667269047,0.03739801667269047
+first_semester,Enrolled,numeric__Application order,Application order,-0.1308220105170095,0.1308220105170095
+first_semester,Enrolled,numeric__Previous qualification (grade),Previous qualification (grade),-0.03106242742259373,0.03106242742259373
+first_semester,Enrolled,numeric__Admission grade,Admission grade,-0.029636433597267205,0.029636433597267205
+first_semester,Enrolled,numeric__Age at enrollment,Age at enrollment,-0.07685658842098492,0.07685658842098492
+first_semester,Enrolled,numeric__Curricular units 1st sem (credited),Curricular units 1st sem (credited),-0.1819767258330197,0.1819767258330197
+first_semester,Enrolled,numeric__Curricular units 1st sem (enrolled),Curricular units 1st sem (enrolled),0.1997225847127207,0.1997225847127207
+first_semester,Enrolled,numeric__Curricular units 1st sem (evaluations),Curricular units 1st sem (evaluations),0.34154835076084833,0.34154835076084833
+first_semester,Enrolled,numeric__Curricular units 1st sem (approved),Curricular units 1st sem (approved),-0.4417705201498041,0.4417705201498041
+first_semester,Enrolled,numeric__Curricular units 1st sem (grade),Curricular units 1st sem (grade),-0.15885442727501703,0.15885442727501703
+first_semester,Enrolled,numeric__Curricular units 1st sem (without evaluations),Curricular units 1st sem (without evaluations),0.026639598780194527,0.026639598780194527
+first_semester,Enrolled,categorical__Marital status_1,Marital status,-0.058834474090613376,0.058834474090613376
+first_semester,Enrolled,categorical__Marital status_2,Marital status,-0.17584117727294474,0.17584117727294474
+first_semester,Enrolled,categorical__Marital status_3,Marital status,0.11952586632440611,0.11952586632440611
+first_semester,Enrolled,categorical__Marital status_4,Marital status,0.06281257125225882,0.06281257125225882
+first_semester,Enrolled,categorical__Marital status_5,Marital status,-0.33560310240276114,0.33560310240276114
+first_semester,Enrolled,categorical__Marital status_6,Marital status,0.334595901845933,0.334595901845933
+first_semester,Enrolled,categorical__Application mode_1,Application mode,-0.03076668779864371,0.03076668779864371
+first_semester,Enrolled,categorical__Application mode_2,Application mode,-0.22818674321856594,0.22818674321856594
+first_semester,Enrolled,categorical__Application mode_5,Application mode,0.8484464125158588,0.8484464125158588
+first_semester,Enrolled,categorical__Application mode_7,Application mode,-0.23763088855219971,0.23763088855219971
+first_semester,Enrolled,categorical__Application mode_10,Application mode,-0.7596279541716142,0.7596279541716142
+first_semester,Enrolled,categorical__Application mode_15,Application mode,-0.15197973431821865,0.15197973431821865
+first_semester,Enrolled,categorical__Application mode_16,Application mode,0.20559958674084966,0.20559958674084966
+first_semester,Enrolled,categorical__Application mode_17,Application mode,-0.11800448226093009,0.11800448226093009
+first_semester,Enrolled,categorical__Application mode_18,Application mode,-0.5415524692347636,0.5415524692347636
+first_semester,Enrolled,categorical__Application mode_26,Application mode,-0.002000641216447874,0.002000641216447874
+first_semester,Enrolled,categorical__Application mode_27,Application mode,-0.0010490905654055728,0.0010490905654055728
+first_semester,Enrolled,categorical__Application mode_39,Application mode,-0.058728331441561005,0.058728331441561005
+first_semester,Enrolled,categorical__Application mode_42,Application mode,-0.3396608825345771,0.3396608825345771
+first_semester,Enrolled,categorical__Application mode_43,Application mode,0.32897564994117434,0.32897564994117434
+first_semester,Enrolled,categorical__Application mode_44,Application mode,0.520476786324931,0.520476786324931
+first_semester,Enrolled,categorical__Application mode_51,Application mode,0.0339259259792272,0.0339259259792272
+first_semester,Enrolled,categorical__Application mode_53,Application mode,0.6551253141808054,0.6551253141808054
+first_semester,Enrolled,categorical__Application mode_57,Application mode,-0.17670618471363986,0.17670618471363986
+first_semester,Enrolled,categorical__Course_33,Course,0.440381721042683,0.440381721042683
+first_semester,Enrolled,categorical__Course_171,Course,-0.3617112028575282,0.3617112028575282
+first_semester,Enrolled,categorical__Course_8014,Course,-0.1526532154306445,0.1526532154306445
+first_semester,Enrolled,categorical__Course_9003,Course,-0.2152727805376057,0.2152727805376057
+first_semester,Enrolled,categorical__Course_9070,Course,0.15599570672340357,0.15599570672340357
+first_semester,Enrolled,categorical__Course_9085,Course,-0.011035348801566156,0.011035348801566156
+first_semester,Enrolled,categorical__Course_9119,Course,1.0379471103184565,1.0379471103184565
+first_semester,Enrolled,categorical__Course_9130,Course,-0.5368574818381477,0.5368574818381477
+first_semester,Enrolled,categorical__Course_9147,Course,0.3080388845878701,0.3080388845878701
+first_semester,Enrolled,categorical__Course_9238,Course,-0.42721951461372504,0.42721951461372504
+first_semester,Enrolled,categorical__Course_9254,Course,-0.15864960549079013,0.15864960549079013
+first_semester,Enrolled,categorical__Course_9500,Course,-0.00021154758615365553,0.00021154758615365553
+first_semester,Enrolled,categorical__Course_9556,Course,-0.0743621068624156,0.0743621068624156
+first_semester,Enrolled,categorical__Course_9670,Course,-0.061471432475054606,0.061471432475054606
+first_semester,Enrolled,categorical__Course_9773,Course,-0.2651257688556597,0.2651257688556597
+first_semester,Enrolled,categorical__Course_9853,Course,0.1251699396558287,0.1251699396558287
+first_semester,Enrolled,categorical__Course_9991,Course,0.1436922286773413,0.1436922286773413
+first_semester,Enrolled,categorical__Daytime/evening attendance_0,Daytime/evening attendance,-0.008960986753300815,0.008960986753300815
+first_semester,Enrolled,categorical__Daytime/evening attendance_1,Daytime/evening attendance,-0.04438342759041825,0.04438342759041825
+first_semester,Enrolled,categorical__Previous qualification_1,Previous qualification,0.40934009696963713,0.40934009696963713
+first_semester,Enrolled,categorical__Previous qualification_2,Previous qualification,-0.07798741718453621,0.07798741718453621
+first_semester,Enrolled,categorical__Previous qualification_3,Previous qualification,-0.34277433585923056,0.34277433585923056
+first_semester,Enrolled,categorical__Previous qualification_4,Previous qualification,-0.41470394063080923,0.41470394063080923
+first_semester,Enrolled,categorical__Previous qualification_5,Previous qualification,-0.00642434682178642,0.00642434682178642
+first_semester,Enrolled,categorical__Previous qualification_6,Previous qualification,0.18729585385950517,0.18729585385950517
+first_semester,Enrolled,categorical__Previous qualification_9,Previous qualification,-0.14401080038254538,0.14401080038254538
+first_semester,Enrolled,categorical__Previous qualification_10,Previous qualification,-0.012562616465678984,0.012562616465678984
+first_semester,Enrolled,categorical__Previous qualification_12,Previous qualification,0.28344903521016335,0.28344903521016335
+first_semester,Enrolled,categorical__Previous qualification_14,Previous qualification,-0.005237200863567001,0.005237200863567001
+first_semester,Enrolled,categorical__Previous qualification_15,Previous qualification,-0.02793552010187939,0.02793552010187939
+first_semester,Enrolled,categorical__Previous qualification_19,Previous qualification,-0.1611823530706075,0.1611823530706075
+first_semester,Enrolled,categorical__Previous qualification_38,Previous qualification,0.20964079425973914,0.20964079425973914
+first_semester,Enrolled,categorical__Previous qualification_39,Previous qualification,0.0008914932719785906,0.0008914932719785906
+first_semester,Enrolled,categorical__Previous qualification_40,Previous qualification,0.3458180795315388,0.3458180795315388
+first_semester,Enrolled,categorical__Previous qualification_42,Previous qualification,-0.13169724987960546,0.13169724987960546
+first_semester,Enrolled,categorical__Previous qualification_43,Previous qualification,-0.1652639861860278,0.1652639861860278
+first_semester,Enrolled,categorical__Nacionality_1,Nacionality,-0.10912622279259615,0.10912622279259615
+first_semester,Enrolled,categorical__Nacionality_2,Nacionality,-0.09162464159493212,0.09162464159493212
+first_semester,Enrolled,categorical__Nacionality_6,Nacionality,0.5886174661325158,0.5886174661325158
+first_semester,Enrolled,categorical__Nacionality_11,Nacionality,-0.3005961279991499,0.3005961279991499
+first_semester,Enrolled,categorical__Nacionality_13,Nacionality,-0.07058144497669634,0.07058144497669634
+first_semester,Enrolled,categorical__Nacionality_14,Nacionality,-0.13557233884370448,0.13557233884370448
+first_semester,Enrolled,categorical__Nacionality_21,Nacionality,-0.025967223526921553,0.025967223526921553
+first_semester,Enrolled,categorical__Nacionality_22,Nacionality,-0.07858626324056876,0.07858626324056876
+first_semester,Enrolled,categorical__Nacionality_24,Nacionality,-0.25166812782230974,0.25166812782230974
+first_semester,Enrolled,categorical__Nacionality_25,Nacionality,0.5382013663143466,0.5382013663143466
+first_semester,Enrolled,categorical__Nacionality_26,Nacionality,-0.2871818026984097,0.2871818026984097
+first_semester,Enrolled,categorical__Nacionality_32,Nacionality,0.07084918398428383,0.07084918398428383
+first_semester,Enrolled,categorical__Nacionality_41,Nacionality,-0.3074545496221508,0.3074545496221508
+first_semester,Enrolled,categorical__Nacionality_62,Nacionality,0.020117119418354167,0.020117119418354167
+first_semester,Enrolled,categorical__Nacionality_100,Nacionality,0.43487364126030187,0.43487364126030187
+first_semester,Enrolled,categorical__Nacionality_101,Nacionality,-0.2369432172444467,0.2369432172444467
+first_semester,Enrolled,categorical__Nacionality_103,Nacionality,-0.313702957415756,0.313702957415756
+first_semester,Enrolled,categorical__Nacionality_105,Nacionality,0.36557131025704753,0.36557131025704753
+first_semester,Enrolled,categorical__Nacionality_108,Nacionality,0.13743041606706674,0.13743041606706674
+first_semester,Enrolled,categorical__Mother's qualification_1,Mother's qualification,0.20446360324428373,0.20446360324428373
+first_semester,Enrolled,categorical__Mother's qualification_2,Mother's qualification,0.4746583985777295,0.4746583985777295
+first_semester,Enrolled,categorical__Mother's qualification_3,Mother's qualification,0.3109424366442965,0.3109424366442965
+first_semester,Enrolled,categorical__Mother's qualification_4,Mother's qualification,0.4406096851570556,0.4406096851570556
+first_semester,Enrolled,categorical__Mother's qualification_5,Mother's qualification,0.37764730088394083,0.37764730088394083
+first_semester,Enrolled,categorical__Mother's qualification_6,Mother's qualification,-0.10664368985417298,0.10664368985417298
+first_semester,Enrolled,categorical__Mother's qualification_9,Mother's qualification,-0.5753058625801094,0.5753058625801094
+first_semester,Enrolled,categorical__Mother's qualification_10,Mother's qualification,-0.22032328796286874,0.22032328796286874
+first_semester,Enrolled,categorical__Mother's qualification_11,Mother's qualification,-0.03670814437242555,0.03670814437242555
+first_semester,Enrolled,categorical__Mother's qualification_12,Mother's qualification,-0.25067174258890135,0.25067174258890135
+first_semester,Enrolled,categorical__Mother's qualification_14,Mother's qualification,-0.0036539105701407604,0.0036539105701407604
+first_semester,Enrolled,categorical__Mother's qualification_18,Mother's qualification,-0.09866988633901032,0.09866988633901032
+first_semester,Enrolled,categorical__Mother's qualification_19,Mother's qualification,0.3207131838810488,0.3207131838810488
+first_semester,Enrolled,categorical__Mother's qualification_22,Mother's qualification,-0.006154134362452264,0.006154134362452264
+first_semester,Enrolled,categorical__Mother's qualification_26,Mother's qualification,-0.05816008478696043,0.05816008478696043
+first_semester,Enrolled,categorical__Mother's qualification_29,Mother's qualification,-0.18783113648480282,0.18783113648480282
+first_semester,Enrolled,categorical__Mother's qualification_30,Mother's qualification,-0.034251866848675684,0.034251866848675684
+first_semester,Enrolled,categorical__Mother's qualification_34,Mother's qualification,-0.48518081604254654,0.48518081604254654
+first_semester,Enrolled,categorical__Mother's qualification_35,Mother's qualification,-0.09984113886973629,0.09984113886973629
+first_semester,Enrolled,categorical__Mother's qualification_36,Mother's qualification,-0.39916769585346773,0.39916769585346773
+first_semester,Enrolled,categorical__Mother's qualification_37,Mother's qualification,0.27056495607802583,0.27056495607802583
+first_semester,Enrolled,categorical__Mother's qualification_38,Mother's qualification,0.17894065521583838,0.17894065521583838
+first_semester,Enrolled,categorical__Mother's qualification_39,Mother's qualification,0.0338805897424512,0.0338805897424512
+first_semester,Enrolled,categorical__Mother's qualification_40,Mother's qualification,0.04334014091988733,0.04334014091988733
+first_semester,Enrolled,categorical__Mother's qualification_41,Mother's qualification,-0.5586425003583769,0.5586425003583769
+first_semester,Enrolled,categorical__Mother's qualification_42,Mother's qualification,-0.05336894999139703,0.05336894999139703
+first_semester,Enrolled,categorical__Mother's qualification_43,Mother's qualification,0.6327115734660912,0.6327115734660912
+first_semester,Enrolled,categorical__Mother's qualification_44,Mother's qualification,-0.16724209028831208,0.16724209028831208
+first_semester,Enrolled,categorical__Father's qualification_1,Father's qualification,0.2476245642939012,0.2476245642939012
+first_semester,Enrolled,categorical__Father's qualification_2,Father's qualification,0.6349391545045007,0.6349391545045007
+first_semester,Enrolled,categorical__Father's qualification_3,Father's qualification,0.08690349079000949,0.08690349079000949
+first_semester,Enrolled,categorical__Father's qualification_4,Father's qualification,-0.2815270494844163,0.2815270494844163
+first_semester,Enrolled,categorical__Father's qualification_5,Father's qualification,-0.536327770274844,0.536327770274844
+first_semester,Enrolled,categorical__Father's qualification_6,Father's qualification,-0.03866233664379257,0.03866233664379257
+first_semester,Enrolled,categorical__Father's qualification_9,Father's qualification,-0.2319101551593488,0.2319101551593488
+first_semester,Enrolled,categorical__Father's qualification_10,Father's qualification,-0.1095132355620712,0.1095132355620712
+first_semester,Enrolled,categorical__Father's qualification_11,Father's qualification,-0.3167827136206989,0.3167827136206989
+first_semester,Enrolled,categorical__Father's qualification_12,Father's qualification,-0.01885281044472932,0.01885281044472932
+first_semester,Enrolled,categorical__Father's qualification_14,Father's qualification,-0.20737138488500484,0.20737138488500484
+first_semester,Enrolled,categorical__Father's qualification_18,Father's qualification,-0.09866988633901032,0.09866988633901032
+first_semester,Enrolled,categorical__Father's qualification_19,Father's qualification,0.1949759794143867,0.1949759794143867
+first_semester,Enrolled,categorical__Father's qualification_20,Father's qualification,-0.012398436630305203,0.012398436630305203
+first_semester,Enrolled,categorical__Father's qualification_22,Father's qualification,-0.20041797736752967,0.20041797736752967
+first_semester,Enrolled,categorical__Father's qualification_25,Father's qualification,-0.007439908582404387,0.007439908582404387
+first_semester,Enrolled,categorical__Father's qualification_26,Father's qualification,-0.0022899744499098647,0.0022899744499098647
+first_semester,Enrolled,categorical__Father's qualification_27,Father's qualification,-0.011071969161112418,0.011071969161112418
+first_semester,Enrolled,categorical__Father's qualification_29,Father's qualification,-0.20500721661457674,0.20500721661457674
+first_semester,Enrolled,categorical__Father's qualification_30,Father's qualification,0.5109060049615107,0.5109060049615107
+first_semester,Enrolled,categorical__Father's qualification_31,Father's qualification,-0.11399830339010623,0.11399830339010623
+first_semester,Enrolled,categorical__Father's qualification_34,Father's qualification,0.11665411408588319,0.11665411408588319
+first_semester,Enrolled,categorical__Father's qualification_35,Father's qualification,-0.09984113886973629,0.09984113886973629
+first_semester,Enrolled,categorical__Father's qualification_36,Father's qualification,-0.4098576307698971,0.4098576307698971
+first_semester,Enrolled,categorical__Father's qualification_37,Father's qualification,0.16646886570960306,0.16646886570960306
+first_semester,Enrolled,categorical__Father's qualification_38,Father's qualification,0.206089565406484,0.206089565406484
+first_semester,Enrolled,categorical__Father's qualification_39,Father's qualification,1.1329402972159077,1.1329402972159077
+first_semester,Enrolled,categorical__Father's qualification_40,Father's qualification,-0.34755698932218326,0.34755698932218326
+first_semester,Enrolled,categorical__Father's qualification_41,Father's qualification,0.24494230375814643,0.24494230375814643
+first_semester,Enrolled,categorical__Father's qualification_42,Father's qualification,-0.05286916890405263,0.05286916890405263
+first_semester,Enrolled,categorical__Father's qualification_43,Father's qualification,-0.22581770870500456,0.22581770870500456
+first_semester,Enrolled,categorical__Father's qualification_44,Father's qualification,-0.06760498930332065,0.06760498930332065
+first_semester,Enrolled,categorical__Mother's occupation_0,Mother's occupation,-1.3691371530210834,1.3691371530210834
+first_semester,Enrolled,categorical__Mother's occupation_1,Mother's occupation,-0.2651456892471127,0.2651456892471127
+first_semester,Enrolled,categorical__Mother's occupation_2,Mother's occupation,-0.08480276265465962,0.08480276265465962
+first_semester,Enrolled,categorical__Mother's occupation_3,Mother's occupation,-0.012249703971994035,0.012249703971994035
+first_semester,Enrolled,categorical__Mother's occupation_4,Mother's occupation,-0.20796671071517708,0.20796671071517708
+first_semester,Enrolled,categorical__Mother's occupation_5,Mother's occupation,-0.3331860908104526,0.3331860908104526
+first_semester,Enrolled,categorical__Mother's occupation_6,Mother's occupation,-0.2911441938469856,0.2911441938469856
+first_semester,Enrolled,categorical__Mother's occupation_7,Mother's occupation,-0.21439809628098136,0.21439809628098136
+first_semester,Enrolled,categorical__Mother's occupation_8,Mother's occupation,0.20121869121780345,0.20121869121780345
+first_semester,Enrolled,categorical__Mother's occupation_9,Mother's occupation,-0.20206156323869268,0.20206156323869268
+first_semester,Enrolled,categorical__Mother's occupation_10,Mother's occupation,-0.013799653685512515,0.013799653685512515
+first_semester,Enrolled,categorical__Mother's occupation_90,Mother's occupation,-1.155980432599232,1.155980432599232
+first_semester,Enrolled,categorical__Mother's occupation_99,Mother's occupation,0.33131221997780047,0.33131221997780047
+first_semester,Enrolled,categorical__Mother's occupation_122,Mother's occupation,0.20717664981011044,0.20717664981011044
+first_semester,Enrolled,categorical__Mother's occupation_123,Mother's occupation,-0.12189647079756541,0.12189647079756541
+first_semester,Enrolled,categorical__Mother's occupation_131,Mother's occupation,0.27142681959684556,0.27142681959684556
+first_semester,Enrolled,categorical__Mother's occupation_132,Mother's occupation,0.6242096074556185,0.6242096074556185
+first_semester,Enrolled,categorical__Mother's occupation_134,Mother's occupation,0.5890607538953867,0.5890607538953867
+first_semester,Enrolled,categorical__Mother's occupation_141,Mother's occupation,0.49605675620227424,0.49605675620227424
+first_semester,Enrolled,categorical__Mother's occupation_143,Mother's occupation,0.07646744607446777,0.07646744607446777
+first_semester,Enrolled,categorical__Mother's occupation_144,Mother's occupation,-0.07296615360071516,0.07296615360071516
+first_semester,Enrolled,categorical__Mother's occupation_151,Mother's occupation,0.12124767895790262,0.12124767895790262
+first_semester,Enrolled,categorical__Mother's occupation_152,Mother's occupation,-0.0632076384715702,0.0632076384715702
+first_semester,Enrolled,categorical__Mother's occupation_153,Mother's occupation,-0.16174765143580633,0.16174765143580633
+first_semester,Enrolled,categorical__Mother's occupation_171,Mother's occupation,-0.10714780123215832,0.10714780123215832
+first_semester,Enrolled,categorical__Mother's occupation_173,Mother's occupation,0.12849754730123292,0.12849754730123292
+first_semester,Enrolled,categorical__Mother's occupation_175,Mother's occupation,0.09923520985454899,0.09923520985454899
+first_semester,Enrolled,categorical__Mother's occupation_191,Mother's occupation,0.7232964402962222,0.7232964402962222
+first_semester,Enrolled,categorical__Mother's occupation_192,Mother's occupation,0.7378347264986285,0.7378347264986285
+first_semester,Enrolled,categorical__Mother's occupation_193,Mother's occupation,-0.18191681329619336,0.18191681329619336
+first_semester,Enrolled,categorical__Mother's occupation_194,Mother's occupation,0.19836961742334736,0.19836961742334736
+first_semester,Enrolled,categorical__Father's occupation_0,Father's occupation,-0.7271465869515216,0.7271465869515216
+first_semester,Enrolled,categorical__Father's occupation_1,Father's occupation,-0.3109380424130163,0.3109380424130163
+first_semester,Enrolled,categorical__Father's occupation_2,Father's occupation,0.12349786532671107,0.12349786532671107
+first_semester,Enrolled,categorical__Father's occupation_3,Father's occupation,-0.4626719068516816,0.4626719068516816
+first_semester,Enrolled,categorical__Father's occupation_4,Father's occupation,-0.23107905491413855,0.23107905491413855
+first_semester,Enrolled,categorical__Father's occupation_5,Father's occupation,0.004203723218296803,0.004203723218296803
+first_semester,Enrolled,categorical__Father's occupation_6,Father's occupation,-0.0994517164649253,0.0994517164649253
+first_semester,Enrolled,categorical__Father's occupation_7,Father's occupation,-0.17143539148786352,0.17143539148786352
+first_semester,Enrolled,categorical__Father's occupation_8,Father's occupation,-0.21230188907324002,0.21230188907324002
+first_semester,Enrolled,categorical__Father's occupation_9,Father's occupation,-0.28482778122769475,0.28482778122769475
+first_semester,Enrolled,categorical__Father's occupation_10,Father's occupation,0.0018224127307700363,0.0018224127307700363
+first_semester,Enrolled,categorical__Father's occupation_90,Father's occupation,-0.9823097726859497,0.9823097726859497
+first_semester,Enrolled,categorical__Father's occupation_99,Father's occupation,0.2748508247953904,0.2748508247953904
+first_semester,Enrolled,categorical__Father's occupation_101,Father's occupation,-0.0860657350938637,0.0860657350938637
+first_semester,Enrolled,categorical__Father's occupation_102,Father's occupation,0.27869736243582865,0.27869736243582865
+first_semester,Enrolled,categorical__Father's occupation_103,Father's occupation,-0.3398968551768249,0.3398968551768249
+first_semester,Enrolled,categorical__Father's occupation_112,Father's occupation,0.3077849164257885,0.3077849164257885
+first_semester,Enrolled,categorical__Father's occupation_122,Father's occupation,0.465075516875667,0.465075516875667
+first_semester,Enrolled,categorical__Father's occupation_123,Father's occupation,0.37990505333641783,0.37990505333641783
+first_semester,Enrolled,categorical__Father's occupation_131,Father's occupation,-0.3308833602441188,0.3308833602441188
+first_semester,Enrolled,categorical__Father's occupation_134,Father's occupation,0.45803688962322664,0.45803688962322664
+first_semester,Enrolled,categorical__Father's occupation_135,Father's occupation,0.17658217419816324,0.17658217419816324
+first_semester,Enrolled,categorical__Father's occupation_141,Father's occupation,-0.046466888611094055,0.046466888611094055
+first_semester,Enrolled,categorical__Father's occupation_143,Father's occupation,-0.1864606815852819,0.1864606815852819
+first_semester,Enrolled,categorical__Father's occupation_144,Father's occupation,0.3146402008328202,0.3146402008328202
+first_semester,Enrolled,categorical__Father's occupation_151,Father's occupation,-0.3198121266439384,0.3198121266439384
+first_semester,Enrolled,categorical__Father's occupation_152,Father's occupation,0.31829046884071116,0.31829046884071116
+first_semester,Enrolled,categorical__Father's occupation_153,Father's occupation,-0.10726375408763847,0.10726375408763847
+first_semester,Enrolled,categorical__Father's occupation_154,Father's occupation,-0.47612946772693765,0.47612946772693765
+first_semester,Enrolled,categorical__Father's occupation_161,Father's occupation,0.4083835640120063,0.4083835640120063
+first_semester,Enrolled,categorical__Father's occupation_163,Father's occupation,0.5801006659707939,0.5801006659707939
+first_semester,Enrolled,categorical__Father's occupation_171,Father's occupation,0.277077621339996,0.277077621339996
+first_semester,Enrolled,categorical__Father's occupation_172,Father's occupation,0.0246536431420541,0.0246536431420541
+first_semester,Enrolled,categorical__Father's occupation_175,Father's occupation,0.25453917003209825,0.25453917003209825
+first_semester,Enrolled,categorical__Father's occupation_181,Father's occupation,0.21295054435018174,0.21295054435018174
+first_semester,Enrolled,categorical__Father's occupation_182,Father's occupation,0.22155235991291092,0.22155235991291092
+first_semester,Enrolled,categorical__Father's occupation_183,Father's occupation,0.41847645252143945,0.41847645252143945
+first_semester,Enrolled,categorical__Father's occupation_192,Father's occupation,-0.2251868441299289,0.2251868441299289
+first_semester,Enrolled,categorical__Father's occupation_193,Father's occupation,0.4810376118602044,0.4810376118602044
+first_semester,Enrolled,categorical__Father's occupation_194,Father's occupation,-0.20307108942579236,0.20307108942579236
+first_semester,Enrolled,categorical__Father's occupation_195,Father's occupation,-0.232104511329752,0.232104511329752
+first_semester,Enrolled,categorical__Displaced_0,Displaced,-0.034283279820768404,0.034283279820768404
+first_semester,Enrolled,categorical__Displaced_1,Displaced,-0.019061134522949826,0.019061134522949826
+first_semester,Enrolled,categorical__Educational special needs_0,Educational special needs,-0.029326410654504958,0.029326410654504958
+first_semester,Enrolled,categorical__Educational special needs_1,Educational special needs,-0.0240180036892133,0.0240180036892133
+first_semester,Enrolled,categorical__Gender_0,Gender,-0.004009173478480902,0.004009173478480902
+first_semester,Enrolled,categorical__Gender_1,Gender,-0.04933524086523909,0.04933524086523909
+first_semester,Enrolled,categorical__International_0,International,-0.10912622279259615,0.10912622279259615
+first_semester,Enrolled,categorical__International_1,International,0.05578180844887803,0.05578180844887803
+first_semester,Graduate,numeric__Application order,Application order,0.07106430202190367,0.07106430202190367
+first_semester,Graduate,numeric__Previous qualification (grade),Previous qualification (grade),0.020039001045207724,0.020039001045207724
+first_semester,Graduate,numeric__Admission grade,Admission grade,0.0710752703745358,0.0710752703745358
+first_semester,Graduate,numeric__Age at enrollment,Age at enrollment,-0.09024334838023859,0.09024334838023859
+first_semester,Graduate,numeric__Curricular units 1st sem (credited),Curricular units 1st sem (credited),-0.2757238945419948,0.2757238945419948
+first_semester,Graduate,numeric__Curricular units 1st sem (enrolled),Curricular units 1st sem (enrolled),-0.9921797139099998,0.9921797139099998
+first_semester,Graduate,numeric__Curricular units 1st sem (evaluations),Curricular units 1st sem (evaluations),-0.2612529165780694,0.2612529165780694
+first_semester,Graduate,numeric__Curricular units 1st sem (approved),Curricular units 1st sem (approved),2.163477390409728,2.163477390409728
+first_semester,Graduate,numeric__Curricular units 1st sem (grade),Curricular units 1st sem (grade),0.48348731025184216,0.48348731025184216
+first_semester,Graduate,numeric__Curricular units 1st sem (without evaluations),Curricular units 1st sem (without evaluations),0.1461081832494002,0.1461081832494002
+first_semester,Graduate,categorical__Marital status_1,Marital status,-0.12368636744059672,0.12368636744059672
+first_semester,Graduate,categorical__Marital status_2,Marital status,0.10039569040431441,0.10039569040431441
+first_semester,Graduate,categorical__Marital status_3,Marital status,0.18626844992975067,0.18626844992975067
+first_semester,Graduate,categorical__Marital status_4,Marital status,0.3046400181085024,0.3046400181085024
+first_semester,Graduate,categorical__Marital status_5,Marital status,0.21617567559029688,0.21617567559029688
+first_semester,Graduate,categorical__Marital status_6,Marital status,-0.6082589003556587,0.6082589003556587
+first_semester,Graduate,categorical__Application mode_1,Application mode,0.17101905636181142,0.17101905636181142
+first_semester,Graduate,categorical__Application mode_2,Application mode,0.11718034968889555,0.11718034968889555
+first_semester,Graduate,categorical__Application mode_5,Application mode,-0.4260677670817186,0.4260677670817186
+first_semester,Graduate,categorical__Application mode_7,Application mode,-0.41093223371694704,0.41093223371694704
+first_semester,Graduate,categorical__Application mode_10,Application mode,0.27048884830979647,0.27048884830979647
+first_semester,Graduate,categorical__Application mode_15,Application mode,0.6477995145929053,0.6477995145929053
+first_semester,Graduate,categorical__Application mode_16,Application mode,0.36417030759295044,0.36417030759295044
+first_semester,Graduate,categorical__Application mode_17,Application mode,0.024419559704521126,0.024419559704521126
+first_semester,Graduate,categorical__Application mode_18,Application mode,0.23804840416438955,0.23804840416438955
+first_semester,Graduate,categorical__Application mode_26,Application mode,-0.060321824280045025,0.060321824280045025
+first_semester,Graduate,categorical__Application mode_27,Application mode,-0.3422726329466115,0.3422726329466115
+first_semester,Graduate,categorical__Application mode_39,Application mode,-0.2603658670656304,0.2603658670656304
+first_semester,Graduate,categorical__Application mode_42,Application mode,0.052686857749785314,0.052686857749785314
+first_semester,Graduate,categorical__Application mode_43,Application mode,-0.13971927694889075,0.13971927694889075
+first_semester,Graduate,categorical__Application mode_44,Application mode,-0.1557210130017701,0.1557210130017701
+first_semester,Graduate,categorical__Application mode_51,Application mode,-0.13977740456780238,0.13977740456780238
+first_semester,Graduate,categorical__Application mode_53,Application mode,-0.3752514833882616,0.3752514833882616
+first_semester,Graduate,categorical__Application mode_57,Application mode,0.5001511710692227,0.5001511710692227
+first_semester,Graduate,categorical__Course_33,Course,-1.0057968754710593,1.0057968754710593
+first_semester,Graduate,categorical__Course_171,Course,1.4824259950605094,1.4824259950605094
+first_semester,Graduate,categorical__Course_8014,Course,0.3712966451387865,0.3712966451387865
+first_semester,Graduate,categorical__Course_9003,Course,0.4180109125661382,0.4180109125661382
+first_semester,Graduate,categorical__Course_9070,Course,-0.06400774381829132,0.06400774381829132
+first_semester,Graduate,categorical__Course_9085,Course,0.12026749145178736,0.12026749145178736
+first_semester,Graduate,categorical__Course_9119,Course,-0.93011258345084,0.93011258345084
+first_semester,Graduate,categorical__Course_9130,Course,-0.15498490434193748,0.15498490434193748
+first_semester,Graduate,categorical__Course_9147,Course,-0.005082961092799963,0.005082961092799963
+first_semester,Graduate,categorical__Course_9238,Course,0.7408368143545252,0.7408368143545252
+first_semester,Graduate,categorical__Course_9254,Course,-0.08993698148975379,0.08993698148975379
+first_semester,Graduate,categorical__Course_9500,Course,0.15447234022610126,0.15447234022610126
+first_semester,Graduate,categorical__Course_9556,Course,0.013935886565433998,0.013935886565433998
+first_semester,Graduate,categorical__Course_9670,Course,0.1484155126826171,0.1484155126826171
+first_semester,Graduate,categorical__Course_9773,Course,-0.042647457913551665,0.042647457913551665
+first_semester,Graduate,categorical__Course_9853,Course,-0.8700050938131998,0.8700050938131998
+first_semester,Graduate,categorical__Course_9991,Course,-0.2115524304178612,0.2115524304178612
+first_semester,Graduate,categorical__Daytime/evening attendance_0,Daytime/evening attendance,0.1597442147209265,0.1597442147209265
+first_semester,Graduate,categorical__Daytime/evening attendance_1,Daytime/evening attendance,-0.0842096484843111,0.0842096484843111
+first_semester,Graduate,categorical__Previous qualification_1,Previous qualification,-0.28101576184038385,0.28101576184038385
+first_semester,Graduate,categorical__Previous qualification_2,Previous qualification,-0.7391749848716364,0.7391749848716364
+first_semester,Graduate,categorical__Previous qualification_3,Previous qualification,0.11630382906886068,0.11630382906886068
+first_semester,Graduate,categorical__Previous qualification_4,Previous qualification,-0.003378474658989862,0.003378474658989862
+first_semester,Graduate,categorical__Previous qualification_5,Previous qualification,-0.00041145166246493487,0.00041145166246493487
+first_semester,Graduate,categorical__Previous qualification_6,Previous qualification,0.0627021001402636,0.0627021001402636
+first_semester,Graduate,categorical__Previous qualification_9,Previous qualification,-0.02006801858749264,0.02006801858749264
+first_semester,Graduate,categorical__Previous qualification_10,Previous qualification,0.05024556397397516,0.05024556397397516
+first_semester,Graduate,categorical__Previous qualification_12,Previous qualification,0.13393035203088038,0.13393035203088038
+first_semester,Graduate,categorical__Previous qualification_14,Previous qualification,-0.025804587016249294,0.025804587016249294
+first_semester,Graduate,categorical__Previous qualification_15,Previous qualification,0.307016854890348,0.307016854890348
+first_semester,Graduate,categorical__Previous qualification_19,Previous qualification,2.633117360683804e-05,2.633117360683804e-05
+first_semester,Graduate,categorical__Previous qualification_38,Previous qualification,0.14179057603806536,0.14179057603806536
+first_semester,Graduate,categorical__Previous qualification_39,Previous qualification,-0.22928375638875242,0.22928375638875242
+first_semester,Graduate,categorical__Previous qualification_40,Previous qualification,-0.10622573652042985,0.10622573652042985
+first_semester,Graduate,categorical__Previous qualification_42,Previous qualification,0.15711893710538116,0.15711893710538116
+first_semester,Graduate,categorical__Previous qualification_43,Previous qualification,0.5117627933616304,0.5117627933616304
+first_semester,Graduate,categorical__Nacionality_1,Nacionality,0.09391835801280479,0.09391835801280479
+first_semester,Graduate,categorical__Nacionality_2,Nacionality,0.16561603060183733,0.16561603060183733
+first_semester,Graduate,categorical__Nacionality_6,Nacionality,-0.1626510648241039,0.1626510648241039
+first_semester,Graduate,categorical__Nacionality_11,Nacionality,0.49969517935068797,0.49969517935068797
+first_semester,Graduate,categorical__Nacionality_13,Nacionality,0.08633209097108369,0.08633209097108369
+first_semester,Graduate,categorical__Nacionality_14,Nacionality,0.1695689575734325,0.1695689575734325
+first_semester,Graduate,categorical__Nacionality_21,Nacionality,-0.02419288015675518,0.02419288015675518
+first_semester,Graduate,categorical__Nacionality_22,Nacionality,-0.06829243820795379,0.06829243820795379
+first_semester,Graduate,categorical__Nacionality_24,Nacionality,-0.15513109677976863,0.15513109677976863
+first_semester,Graduate,categorical__Nacionality_25,Nacionality,-0.006926974412718202,0.006926974412718202
+first_semester,Graduate,categorical__Nacionality_26,Nacionality,0.7068197929747773,0.7068197929747773
+first_semester,Graduate,categorical__Nacionality_32,Nacionality,-0.013290319523964185,0.013290319523964185
+first_semester,Graduate,categorical__Nacionality_41,Nacionality,0.16244009360189152,0.16244009360189152
+first_semester,Graduate,categorical__Nacionality_62,Nacionality,0.0158080583022649,0.0158080583022649
+first_semester,Graduate,categorical__Nacionality_100,Nacionality,-0.7470769111655207,0.7470769111655207
+first_semester,Graduate,categorical__Nacionality_101,Nacionality,0.08875747393764469,0.08875747393764469
+first_semester,Graduate,categorical__Nacionality_103,Nacionality,0.2124218606231267,0.2124218606231267
+first_semester,Graduate,categorical__Nacionality_105,Nacionality,-0.8926351537423531,0.8926351537423531
+first_semester,Graduate,categorical__Nacionality_108,Nacionality,-0.05564649089980372,0.05564649089980372
+first_semester,Graduate,categorical__Mother's qualification_1,Mother's qualification,-0.08381979159848951,0.08381979159848951
+first_semester,Graduate,categorical__Mother's qualification_2,Mother's qualification,0.18596381178088794,0.18596381178088794
+first_semester,Graduate,categorical__Mother's qualification_3,Mother's qualification,-0.0871205021567104,0.0871205021567104
+first_semester,Graduate,categorical__Mother's qualification_4,Mother's qualification,0.33189755900881257,0.33189755900881257
+first_semester,Graduate,categorical__Mother's qualification_5,Mother's qualification,-0.25903301358058806,0.25903301358058806
+first_semester,Graduate,categorical__Mother's qualification_6,Mother's qualification,0.43580851369798534,0.43580851369798534
+first_semester,Graduate,categorical__Mother's qualification_9,Mother's qualification,0.01361348211659215,0.01361348211659215
+first_semester,Graduate,categorical__Mother's qualification_10,Mother's qualification,-0.10786349808861115,0.10786349808861115
+first_semester,Graduate,categorical__Mother's qualification_11,Mother's qualification,-0.13675087835029537,0.13675087835029537
+first_semester,Graduate,categorical__Mother's qualification_12,Mother's qualification,-0.06191674458100257,0.06191674458100257
+first_semester,Graduate,categorical__Mother's qualification_14,Mother's qualification,-0.003121660128267044,0.003121660128267044
+first_semester,Graduate,categorical__Mother's qualification_18,Mother's qualification,-0.4277843947942709,0.4277843947942709
+first_semester,Graduate,categorical__Mother's qualification_19,Mother's qualification,-0.07156564396357529,0.07156564396357529
+first_semester,Graduate,categorical__Mother's qualification_22,Mother's qualification,0.021145730335420363,0.021145730335420363
+first_semester,Graduate,categorical__Mother's qualification_26,Mother's qualification,0.2333443317147731,0.2333443317147731
+first_semester,Graduate,categorical__Mother's qualification_29,Mother's qualification,0.4156929431478026,0.4156929431478026
+first_semester,Graduate,categorical__Mother's qualification_30,Mother's qualification,0.11248344480677208,0.11248344480677208
+first_semester,Graduate,categorical__Mother's qualification_34,Mother's qualification,-0.06884604222253318,0.06884604222253318
+first_semester,Graduate,categorical__Mother's qualification_35,Mother's qualification,-0.054587165559230044,0.054587165559230044
+first_semester,Graduate,categorical__Mother's qualification_36,Mother's qualification,0.1462541509514413,0.1462541509514413
+first_semester,Graduate,categorical__Mother's qualification_37,Mother's qualification,-0.1369780795113954,0.1369780795113954
+first_semester,Graduate,categorical__Mother's qualification_38,Mother's qualification,-0.0010277674897747335,0.0010277674897747335
+first_semester,Graduate,categorical__Mother's qualification_39,Mother's qualification,0.32090686798232154,0.32090686798232154
+first_semester,Graduate,categorical__Mother's qualification_40,Mother's qualification,-0.4869690339608269,0.4869690339608269
+first_semester,Graduate,categorical__Mother's qualification_41,Mother's qualification,0.3381546506079296,0.3381546506079296
+first_semester,Graduate,categorical__Mother's qualification_42,Mother's qualification,0.04099038577786451,0.04099038577786451
+first_semester,Graduate,categorical__Mother's qualification_43,Mother's qualification,-0.45205426593296044,0.45205426593296044
+first_semester,Graduate,categorical__Mother's qualification_44,Mother's qualification,-0.08128282377346586,0.08128282377346586
+first_semester,Graduate,categorical__Father's qualification_1,Father's qualification,-0.03989553578380172,0.03989553578380172
+first_semester,Graduate,categorical__Father's qualification_2,Father's qualification,-0.687481547091648,0.687481547091648
+first_semester,Graduate,categorical__Father's qualification_3,Father's qualification,-0.19305053603362984,0.19305053603362984
+first_semester,Graduate,categorical__Father's qualification_4,Father's qualification,-0.012307359501119998,0.012307359501119998
+first_semester,Graduate,categorical__Father's qualification_5,Father's qualification,0.07136929962883491,0.07136929962883491
+first_semester,Graduate,categorical__Father's qualification_6,Father's qualification,-0.04989798471701161,0.04989798471701161
+first_semester,Graduate,categorical__Father's qualification_9,Father's qualification,0.8679398285219764,0.8679398285219764
+first_semester,Graduate,categorical__Father's qualification_10,Father's qualification,-0.14223598845047897,0.14223598845047897
+first_semester,Graduate,categorical__Father's qualification_11,Father's qualification,0.703390980820546,0.703390980820546
+first_semester,Graduate,categorical__Father's qualification_12,Father's qualification,0.12917710207805386,0.12917710207805386
+first_semester,Graduate,categorical__Father's qualification_14,Father's qualification,0.2667022166296824,0.2667022166296824
+first_semester,Graduate,categorical__Father's qualification_18,Father's qualification,-0.4277843947942709,0.4277843947942709
+first_semester,Graduate,categorical__Father's qualification_19,Father's qualification,0.10919192209781045,0.10919192209781045
+first_semester,Graduate,categorical__Father's qualification_20,Father's qualification,-0.016984227271667443,0.016984227271667443
+first_semester,Graduate,categorical__Father's qualification_22,Father's qualification,-0.33714059452206674,0.33714059452206674
+first_semester,Graduate,categorical__Father's qualification_25,Father's qualification,-0.06147238541991041,0.06147238541991041
+first_semester,Graduate,categorical__Father's qualification_26,Father's qualification,-0.0006531207532666337,0.0006531207532666337
+first_semester,Graduate,categorical__Father's qualification_27,Father's qualification,-0.001189728555788965,0.001189728555788965
+first_semester,Graduate,categorical__Father's qualification_29,Father's qualification,-0.191345799480784,0.191345799480784
+first_semester,Graduate,categorical__Father's qualification_30,Father's qualification,0.05887743391229884,0.05887743391229884
+first_semester,Graduate,categorical__Father's qualification_31,Father's qualification,-0.19986954943336432,0.19986954943336432
+first_semester,Graduate,categorical__Father's qualification_34,Father's qualification,-0.20523967906437693,0.20523967906437693
+first_semester,Graduate,categorical__Father's qualification_35,Father's qualification,-0.054587165559230044,0.054587165559230044
+first_semester,Graduate,categorical__Father's qualification_36,Father's qualification,0.5573561383716077,0.5573561383716077
+first_semester,Graduate,categorical__Father's qualification_37,Father's qualification,0.039856644505098494,0.039856644505098494
+first_semester,Graduate,categorical__Father's qualification_38,Father's qualification,0.09940427944431185,0.09940427944431185
+first_semester,Graduate,categorical__Father's qualification_39,Father's qualification,-0.9313295218368783,0.9313295218368783
+first_semester,Graduate,categorical__Father's qualification_40,Father's qualification,-0.1796622481358704,0.1796622481358704
+first_semester,Graduate,categorical__Father's qualification_41,Father's qualification,-0.004801531546387066,0.004801531546387066
+first_semester,Graduate,categorical__Father's qualification_42,Father's qualification,0.2266048761610191,0.2266048761610191
+first_semester,Graduate,categorical__Father's qualification_43,Father's qualification,0.6963663065556938,0.6963663065556938
+first_semester,Graduate,categorical__Father's qualification_44,Father's qualification,-0.013773564538783546,0.013773564538783546
+first_semester,Graduate,categorical__Mother's occupation_0,Mother's occupation,0.38838266594345705,0.38838266594345705
+first_semester,Graduate,categorical__Mother's occupation_1,Mother's occupation,-0.08772899440053374,0.08772899440053374
+first_semester,Graduate,categorical__Mother's occupation_2,Mother's occupation,-0.18728419176126063,0.18728419176126063
+first_semester,Graduate,categorical__Mother's occupation_3,Mother's occupation,-0.18126563879561305,0.18126563879561305
+first_semester,Graduate,categorical__Mother's occupation_4,Mother's occupation,-0.054712969047979884,0.054712969047979884
+first_semester,Graduate,categorical__Mother's occupation_5,Mother's occupation,0.041451337151614226,0.041451337151614226
+first_semester,Graduate,categorical__Mother's occupation_6,Mother's occupation,0.5313732995056604,0.5313732995056604
+first_semester,Graduate,categorical__Mother's occupation_7,Mother's occupation,-0.1158089416104663,0.1158089416104663
+first_semester,Graduate,categorical__Mother's occupation_8,Mother's occupation,-0.8506653845427542,0.8506653845427542
+first_semester,Graduate,categorical__Mother's occupation_9,Mother's occupation,0.013659602932434381,0.013659602932434381
+first_semester,Graduate,categorical__Mother's occupation_10,Mother's occupation,0.2846569213261966,0.2846569213261966
+first_semester,Graduate,categorical__Mother's occupation_90,Mother's occupation,0.8103842470802401,0.8103842470802401
+first_semester,Graduate,categorical__Mother's occupation_99,Mother's occupation,-0.49495811554024444,0.49495811554024444
+first_semester,Graduate,categorical__Mother's occupation_122,Mother's occupation,-0.06025207865550447,0.06025207865550447
+first_semester,Graduate,categorical__Mother's occupation_123,Mother's occupation,-0.22864465800659325,0.22864465800659325
+first_semester,Graduate,categorical__Mother's occupation_131,Mother's occupation,-0.15439514161039597,0.15439514161039597
+first_semester,Graduate,categorical__Mother's occupation_132,Mother's occupation,-0.5556048259350389,0.5556048259350389
+first_semester,Graduate,categorical__Mother's occupation_134,Mother's occupation,-0.008323768156867476,0.008323768156867476
+first_semester,Graduate,categorical__Mother's occupation_141,Mother's occupation,-0.24435880978008265,0.24435880978008265
+first_semester,Graduate,categorical__Mother's occupation_143,Mother's occupation,0.04451514420784174,0.04451514420784174
+first_semester,Graduate,categorical__Mother's occupation_144,Mother's occupation,0.46496587970578496,0.46496587970578496
+first_semester,Graduate,categorical__Mother's occupation_151,Mother's occupation,0.1872861162436399,0.1872861162436399
+first_semester,Graduate,categorical__Mother's occupation_152,Mother's occupation,0.07387703211419383,0.07387703211419383
+first_semester,Graduate,categorical__Mother's occupation_153,Mother's occupation,0.19408689163603018,0.19408689163603018
+first_semester,Graduate,categorical__Mother's occupation_171,Mother's occupation,0.16688348615275253,0.16688348615275253
+first_semester,Graduate,categorical__Mother's occupation_173,Mother's occupation,-0.05579703298965104,0.05579703298965104
+first_semester,Graduate,categorical__Mother's occupation_175,Mother's occupation,0.053381029267746516,0.053381029267746516
+first_semester,Graduate,categorical__Mother's occupation_191,Mother's occupation,0.40372980921448787,0.40372980921448787
+first_semester,Graduate,categorical__Mother's occupation_192,Mother's occupation,-0.27241438001714924,0.27241438001714924
+first_semester,Graduate,categorical__Mother's occupation_193,Mother's occupation,0.0953404287596959,0.0953404287596959
+first_semester,Graduate,categorical__Mother's occupation_194,Mother's occupation,-0.12622439415503614,0.12622439415503614
+first_semester,Graduate,categorical__Father's occupation_0,Father's occupation,0.43559994389275164,0.43559994389275164
+first_semester,Graduate,categorical__Father's occupation_1,Father's occupation,0.10662805889095635,0.10662805889095635
+first_semester,Graduate,categorical__Father's occupation_2,Father's occupation,-0.006683359429238554,0.006683359429238554
+first_semester,Graduate,categorical__Father's occupation_3,Father's occupation,0.18600043473197322,0.18600043473197322
+first_semester,Graduate,categorical__Father's occupation_4,Father's occupation,-0.22454520855534238,0.22454520855534238
+first_semester,Graduate,categorical__Father's occupation_5,Father's occupation,-0.1330338051981474,0.1330338051981474
+first_semester,Graduate,categorical__Father's occupation_6,Father's occupation,0.10518026544131352,0.10518026544131352
+first_semester,Graduate,categorical__Father's occupation_7,Father's occupation,-0.019551422921877334,0.019551422921877334
+first_semester,Graduate,categorical__Father's occupation_8,Father's occupation,-0.005909961522889254,0.005909961522889254
+first_semester,Graduate,categorical__Father's occupation_9,Father's occupation,-0.0531787990096336,0.0531787990096336
+first_semester,Graduate,categorical__Father's occupation_10,Father's occupation,-0.19752498627850743,0.19752498627850743
+first_semester,Graduate,categorical__Father's occupation_90,Father's occupation,0.04786544902216851,0.04786544902216851
+first_semester,Graduate,categorical__Father's occupation_99,Father's occupation,-0.21013795187883738,0.21013795187883738
+first_semester,Graduate,categorical__Father's occupation_101,Father's occupation,0.10320806326078409,0.10320806326078409
+first_semester,Graduate,categorical__Father's occupation_102,Father's occupation,-0.17132043351956308,0.17132043351956308
+first_semester,Graduate,categorical__Father's occupation_103,Father's occupation,-0.04576102753793285,0.04576102753793285
+first_semester,Graduate,categorical__Father's occupation_112,Father's occupation,-0.23441489337626936,0.23441489337626936
+first_semester,Graduate,categorical__Father's occupation_122,Father's occupation,-0.34398500802078175,0.34398500802078175
+first_semester,Graduate,categorical__Father's occupation_123,Father's occupation,-0.047587357022660134,0.047587357022660134
+first_semester,Graduate,categorical__Father's occupation_131,Father's occupation,0.40670766590554647,0.40670766590554647
+first_semester,Graduate,categorical__Father's occupation_134,Father's occupation,-0.0012865761140843368,0.0012865761140843368
+first_semester,Graduate,categorical__Father's occupation_135,Father's occupation,-0.10131929379507132,0.10131929379507132
+first_semester,Graduate,categorical__Father's occupation_141,Father's occupation,0.0667529592923246,0.0667529592923246
+first_semester,Graduate,categorical__Father's occupation_143,Father's occupation,0.20191948909159765,0.20191948909159765
+first_semester,Graduate,categorical__Father's occupation_144,Father's occupation,-0.14710799551870155,0.14710799551870155
+first_semester,Graduate,categorical__Father's occupation_151,Father's occupation,0.4372657265381683,0.4372657265381683
+first_semester,Graduate,categorical__Father's occupation_152,Father's occupation,-0.21724830152717448,0.21724830152717448
+first_semester,Graduate,categorical__Father's occupation_153,Father's occupation,0.12578198623612802,0.12578198623612802
+first_semester,Graduate,categorical__Father's occupation_154,Father's occupation,0.49566853095549995,0.49566853095549995
+first_semester,Graduate,categorical__Father's occupation_161,Father's occupation,-0.1984795536301808,0.1984795536301808
+first_semester,Graduate,categorical__Father's occupation_163,Father's occupation,-0.28595903319874977,0.28595903319874977
+first_semester,Graduate,categorical__Father's occupation_171,Father's occupation,-0.12150931320381664,0.12150931320381664
+first_semester,Graduate,categorical__Father's occupation_172,Father's occupation,0.10737637764417424,0.10737637764417424
+first_semester,Graduate,categorical__Father's occupation_175,Father's occupation,-0.1781215796887822,0.1781215796887822
+first_semester,Graduate,categorical__Father's occupation_181,Father's occupation,-0.08731663967024503,0.08731663967024503
+first_semester,Graduate,categorical__Father's occupation_182,Father's occupation,-0.11545261064048873,0.11545261064048873
+first_semester,Graduate,categorical__Father's occupation_183,Father's occupation,-0.3091322197608862,0.3091322197608862
+first_semester,Graduate,categorical__Father's occupation_192,Father's occupation,0.39869357190156746,0.39869357190156746
+first_semester,Graduate,categorical__Father's occupation_193,Father's occupation,-0.0734169859835085,0.0734169859835085
+first_semester,Graduate,categorical__Father's occupation_194,Father's occupation,0.13395229398798392,0.13395229398798392
+first_semester,Graduate,categorical__Father's occupation_195,Father's occupation,0.24691806644704656,0.24691806644704656
+first_semester,Graduate,categorical__Displaced_0,Displaced,0.08952331615795353,0.08952331615795353
+first_semester,Graduate,categorical__Displaced_1,Displaced,-0.013988749921341328,0.013988749921341328
+first_semester,Graduate,categorical__Educational special needs_0,Educational special needs,0.07885851599220857,0.07885851599220857
+first_semester,Graduate,categorical__Educational special needs_1,Educational special needs,-0.0033239497555953615,0.0033239497555953615
+first_semester,Graduate,categorical__Gender_0,Gender,0.17200555386409871,0.17200555386409871
+first_semester,Graduate,categorical__Gender_1,Gender,-0.09647098762748642,0.09647098762748642
+first_semester,Graduate,categorical__International_0,International,0.09391835801280479,0.09391835801280479
+first_semester,Graduate,categorical__International_1,International,-0.018383791776187493,0.018383791776187493

@@ -2,24 +2,20 @@ label,precision,recall,f1-score,support,owner,scenario,model,split
 Dropout,1.0,1.0,1.0,1137.0,Person B,enrollment_only,Random Forest,train
 Enrolled,1.0,1.0,1.0,635.0,Person B,enrollment_only,Random Forest,train
 Graduate,1.0,1.0,1.0,1767.0,Person B,enrollment_only,Random Forest,train
-accuracy,1.0,1.0,1.0,1.0,Person B,enrollment_only,Random Forest,train
 macro avg,1.0,1.0,1.0,3539.0,Person B,enrollment_only,Random Forest,train
 weighted avg,1.0,1.0,1.0,3539.0,Person B,enrollment_only,Random Forest,train
 Dropout,0.525,0.5176056338028169,0.5212765957446809,284.0,Person B,enrollment_only,Random Forest,test
 Enrolled,0.26229508196721313,0.10062893081761007,0.14545454545454545,159.0,Person B,enrollment_only,Random Forest,test
 Graduate,0.6121323529411765,0.753393665158371,0.6754563894523327,442.0,Person B,enrollment_only,Random Forest,test
-accuracy,0.56045197740113,0.56045197740113,0.56045197740113,0.56045197740113,Person B,enrollment_only,Random Forest,test
 macro avg,0.46647581163612983,0.457209409926266,0.44739584355051965,885.0,Person B,enrollment_only,Random Forest,test
 weighted avg,0.5213191164212281,0.56045197740113,0.5307588136233821,885.0,Person B,enrollment_only,Random Forest,test
 Dropout,1.0,1.0,1.0,1137.0,Person B,first_semester,Random Forest,train
 Enrolled,1.0,1.0,1.0,635.0,Person B,first_semester,Random Forest,train
 Graduate,1.0,1.0,1.0,1767.0,Person B,first_semester,Random Forest,train
-accuracy,1.0,1.0,1.0,1.0,Person B,first_semester,Random Forest,train
 macro avg,1.0,1.0,1.0,3539.0,Person B,first_semester,Random Forest,train
 weighted avg,1.0,1.0,1.0,3539.0,Person B,first_semester,Random Forest,train
 Dropout,0.6988847583643123,0.6619718309859155,0.6799276672694394,284.0,Person B,first_semester,Random Forest,test
 Enrolled,0.42696629213483145,0.2389937106918239,0.3064516129032258,159.0,Person B,first_semester,Random Forest,test
 Graduate,0.7533206831119544,0.8981900452488688,0.8194014447884417,442.0,Person B,first_semester,Random Forest,test
-accuracy,0.703954802259887,0.703954802259887,0.703954802259887,0.703954802259887,Person B,first_semester,Random Forest,test
 macro avg,0.626390577870366,0.599718528975536,0.601926908320369,885.0,Person B,first_semester,Random Forest,test
 weighted avg,0.6772188178083466,0.703954802259887,0.6824866695509887,885.0,Person B,first_semester,Random Forest,test
