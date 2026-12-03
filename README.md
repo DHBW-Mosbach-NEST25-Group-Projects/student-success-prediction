@@ -13,10 +13,10 @@ Forest at two permitted prediction moments. Both use the same persisted,
 stratified 80/20 split (`random_state=42`), Pipeline-based preprocessing and
 five-fold training-only CV. The test set is reserved for final scoring.
 
-| Inputs | Logistic Regression macro-F1 | Random Forest macro-F1 |
-|---|---:|---:|
-| Enrollment only | 0.455 | 0.447 |
-| Enrollment + first-semester inputs | 0.604 | 0.602 |
+| Inputs                             | Logistic Regression macro-F1 | Random Forest macro-F1 |
+| ---------------------------------- | ---------------------------: | ---------------------: |
+| Enrollment only                    |                        0.455 |                  0.447 |
+| Enrollment + first-semester inputs |                        0.604 |                  0.602 |
 
 On the held-out students, first-semester information improves macro-F1 by about
 0.15 for both model families. The model-family differences are much smaller and
@@ -115,17 +115,19 @@ Training performs two small grid searches and may take several minutes. It uses 
 
 ## Streamlit demo (Person C)
 
-Run the one-page app locally:
+Run the four-tab research demo locally (Overview, Model Comparison, Errors & Limitations, Student Predictor):
 
 ```bash
 streamlit run app/streamlit_app.py
 ```
 
-Verify serialized-model parity with held-out Random Forest predictions:
+Verify that all four exported pipelines reproduce every held-out prediction (885 rows each):
 
 ```bash
 python app/verify_prediction_parity.py
 ```
+
+See [app/README.md](app/README.md) for the validation-probability script, tests and the 90-second demo script.
 
 Public app URL (requires final signed-out acceptance check):
 `https://student-success-prediction-pf9xviki5gtemagbvcwbapp.streamlit.app/`
