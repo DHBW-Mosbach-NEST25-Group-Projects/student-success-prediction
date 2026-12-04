@@ -64,7 +64,7 @@ selected.columns = ["Depth", "Minimum leaf size", "Candidate features", "Validat
 display(selected.round(3))
 
 # %% [markdown]
-# ## 2. How do depth and random feature selection affect generalization?
+# ## 2. How do depth, minimum leaf size and feature sampling affect generalization?
 #
 # Deeper trees can make more specific partitions of the training observations.
 # With half the features available per split, removing the depth limit after depth 10
@@ -99,22 +99,25 @@ ax.legend()
 plt.show()
 
 # %%
-leaf_five = search.loc[
-    search["Depth"].eq("Unlimited")
-    & search["max_features"].eq("0.5")
-    & search["min_samples_leaf"].eq(5)
-].iloc[0]
-print(
-    "With unlimited depth and half the candidate features, increasing the minimum leaf size from 1 to 5 "
-    f"changes training macro-F1 from {half.loc['Unlimited', 'mean_train_score']:.3f} "
-    f"to {leaf_five['mean_train_score']:.3f} and validation macro-F1 "
-    f"from {half.loc['Unlimited', 'mean_test_score']:.3f} to {leaf_five['mean_test_score']:.3f}."
-)
+leaf_rows = pd.concat(searches, names=["Scenario"]).reset_index(level="Scenario")
+leaf_rows = leaf_rows.loc[leaf_rows["Depth"].eq("Unlimited") & leaf_rows["max_features"].eq("0.5")]
+leaf_scores = leaf_rows.set_index(["Scenario", "min_samples_leaf"])[
+    ["mean_train_score", "mean_test_score"]
+].rename(columns={
+    "mean_train_score": "Training macro-F1", "mean_test_score": "Validation macro-F1"
+})
+display(leaf_scores.assign(
+    Gap=leaf_scores["Training macro-F1"] - leaf_scores["Validation macro-F1"]
+).round(3))
 
 # %% [markdown]
 # Requiring five observations per leaf blocks terminal partitions supported by only
-# a few training observations. That restriction substantially reduces training fit,
-# while mean validation macro-F1 changes only slightly.
+# a few training observations. It narrows the gap in both scenarios mainly by
+# reducing training fit. Mean validation macro-F1 also falls, by 0.015 for enrollment
+# and 0.005 for first semester. Depth 10 gives up just 0.004 validation macro-F1
+# with first-semester inputs, a small return for allowing deeper trees. That gain
+# was enough for the project’s specified selection rule. These folds provide
+# little evidence that either restriction improves validation in the selected setting.
 
 # %%
 feature_scores = leaf_one.pivot(index="Depth", columns="max_features", values="mean_test_score")

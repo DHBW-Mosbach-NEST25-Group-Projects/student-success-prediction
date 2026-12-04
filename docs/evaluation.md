@@ -14,12 +14,13 @@ and 885 held-out records for every model/scenario. Preprocessing is fit inside a
 sklearn Pipeline: category-coded integers are one-hot encoded; numeric values are
 imputed and standardized for Logistic Regression. Five shuffled stratified folds
 on **training records only** provide Logistic Regression generalization estimates,
-Random Forest tuning and the predefined feature-subset comparison. The held-out
-set was used once for final comparison, never for selection.
+Random Forest tuning and the predefined feature-subset comparison. The frozen
+holdout supports final comparison and descriptive analysis of existing errors.
+All new fits and cutoff selection use training rows only.
 
-Macro-F1 is the primary metric because the three classes are imbalanced. We also
-report accuracy, weighted-F1, per-class precision/recall/F1, confusion matrices
-and Dropout precision/recall. The persisted split metadata includes a
+Macro-F1 remains the selection metric. It gives each class equal weight by
+averaging its F1, the harmonic mean of precision and recall. Accuracy counts
+all correct predictions and can be driven by the largest class. The persisted split metadata includes a
 row-order-sensitive dataset fingerprint to prevent accidental row/split mismatch.
 
 ## Required majority benchmark
@@ -35,27 +36,205 @@ for both scenarios.
 The benchmark is recorded separately in `results/majority_class_metrics.csv`; it
 does not replace any of the four main model configurations.
 
-## Held-out comparison
+## Generalization across the two prediction moments
 
-| Inputs | Model | Accuracy | Macro-F1 | Dropout precision | Dropout recall |
-|---|---|---:|---:|---:|---:|
-| Enrollment | Logistic Regression | 0.575 | 0.455 | 0.560 | 0.489 |
-| Enrollment | Random Forest | 0.560 | 0.447 | 0.525 | 0.518 |
-| First semester | Logistic Regression | 0.714 | 0.604 | 0.719 | 0.722 |
-| First semester | Random Forest | 0.704 | 0.602 | 0.699 | 0.662 |
+| Inputs | Model | Accuracy (train / CV / test) | Macro-F1 (train / CV / test) |
+|---|---|---|---|
+| Enrollment | Logistic Regression | .639 / .599 / .575 | .545 / .492 / .455 |
+| Enrollment | Random Forest | 1.000 / .576 / .560 | 1.000 / .459 / .447 |
+| First semester | Logistic Regression | .749 / .712 / .714 | .667 / .615 / .604 |
+| First semester | Random Forest | 1.000 / .718 / .704 | 1.000 / .620 / .602 |
 
 First-semester information increases held-out macro-F1 by 0.149 for Logistic
 Regression and 0.155 for Random Forest. The differences between model families
-are much smaller (0.008 enrollment and 0.002 first semester); they do not
-establish that one family is superior. The selected forests' CV scores (0.459 and
-0.620) were used for selection, so they can be optimistic. Logistic Regression's
-fixed-config CV macro-F1 was 0.492 and 0.615.
+are much smaller (0.007 enrollment and 0.002 first semester); they do not
+establish that one family is superior. The forests fit the training rows
+perfectly at both moments, yet Logistic Regression has slightly higher test
+accuracy at both. The large train–CV gaps indicate overfitting. Selection on
+the same CV folds can make the Random Forest CV scores optimistic.
 
-The recurring weakness is `Enrolled`: held-out recall is 0.101 for enrollment
-Logistic Regression, 0.201 for first-semester Logistic Regression, and 0.239 for
-the first-semester forest. These are descriptive error patterns, not explanations
-of why a student remains enrolled or proof that an intervention would change an
-outcome.
+### Depth, minimum leaf size and ensembles
+
+With half the candidate features per split and minimum leaf size one, raising
+first-semester depth from 5 to 10 improves validation macro-F1 from .572 to .616.
+The shallow forest has weaker training and validation scores, consistent with
+underfitting in this comparison. Removing the depth limit after 10 improves
+training macro-F1 from .888 to 1.000 and validation macro-F1 from .616 to .620.
+Depth 10 gives up little validation performance for simpler trees. Unlimited
+depth wins three of five folds, enough for the specified mean macro-F1 rule
+but weak evidence of a practically meaningful advantage. Increasing the
+minimum leaf size from one to five in the unlimited forests narrows the gap
+by reducing training fit. It also lowers validation macro-F1 from .459 to .444
+at enrollment and from .620 to .615 after semester one. The smaller gap
+shows how much training fit the leaf-size limit removes. Improvement on
+unseen students would require a higher validation score.
+
+Additional academic features give the models information about progress.
+Between depth and leaf limits, regularization controls how fine a partition
+each tree can fit. Ensembling averages probabilities from diverse trees
+and can make predictions less sensitive to individual trees. On the existing
+one-fold stabilization experiment, validation macro-F1 rises from .534 with
+one tree to .598 with 20, while disagreement with the full forest drops from
+28.6% to 8.2% and reaches 4.0% at 50 trees. The academic-path experiment shows
+how candidate sampling and depth affect exposure to the new features. With
+14 candidates per split, 72.3% of paths use an academic feature by depth five,
+compared with 97.3% through the terminal leaves of unlimited trees. Score gaps,
+fold variability and variation across prefixes of this fixed forest summarize
+observed performance or sensitivity. They do not estimate mathematical bias or variance.
+See the [depth and leaf experiment](../notebooks/03_person_b_random_forest.ipynb),
+[academic paths](../figures/random_forest/visual_experiments/academic_feature_paths.svg)
+and [ensemble stabilization](../figures/random_forest/visual_experiments/ensemble_stabilization.svg).
+
+### Learning curves
+
+Within each of the five training-only folds, the four saved pipelines are
+cloned and refit on the same nested stratified subsets of 350, 700, 1,400,
+2,100 and 2,800 students. Each fit learns its own preprocessing. Validation
+students stay fixed within each fold. The forest configurations retain the settings
+previously selected using these folds. The learning curves vary the number of
+students at a fixed configuration. The depth and ensemble curves vary tree
+constraints or the number of trees voting.
+
+| Model | Inputs | Validation accuracy, 350 → 2,800 | Train–validation gap, 350 → 2,800 |
+|---|---|---|---|
+| Logistic Regression | Enrollment | 55.0% → 60.0% | 19.5 → 4.5 pp |
+| Logistic Regression | First semester | 67.7% → 71.1% | 15.9 → 4.1 pp |
+| Random Forest | Enrollment | 55.4% → 57.8% | 44.6 → 42.2 pp |
+| Random Forest | First semester | 68.4% → 71.2% | 31.6 → 28.8 pp |
+
+Validation improves from the smallest to the largest subset in all four
+configurations. The final increment of 700 students moves mean validation
+accuracy by 0.7 and 0.5 percentage points for the enrollment models and by
+about 0.1 point in either direction for the first-semester models. The
+enrollment curves leave room for modest gains from more records. The
+first-semester curves provide little evidence of further gains near the
+largest tested size. Both first-semester models already outperform both
+enrollment models at 350 versus 2,800 training students. The comparison
+points to the available information as a larger constraint over the sizes
+tested. Logistic Regression’s gaps shrink substantially with data. The
+forests’ near-perfect training fit and persistent gaps show that capacity
+to fit the training data was already ample. These curves cannot establish
+what would happen at much larger sizes or in later cohorts.
+See the [learning curves](../figures/random_forest/visual_experiments/learning_curves.svg)
+and [fold-level accuracy](../results/learning_curve_accuracy.csv).
+
+## Dropout ranking for hypothetical student support
+
+The multiclass model assigns whichever of the three class scores is highest.
+The support rule instead flags a student whenever their Dropout score reaches
+a cutoff. For example, on the first-semester Logistic Regression OOF scores,
+Dropout wins the multiclass comparison for 1,117 students. A cutoff of .50
+flags 932. Flagging an eventual Dropout is a true positive (TP), and missing
+one is a false negative (FN). Flagging an eventual Enrolled or Graduate
+student is a false positive (FP), and leaving one unflagged is a true negative
+(TN). Precision is TP/(TP+FP), the share of flagged students who eventually
+drop out. Recall is TP/(TP+FN), the share of eventual dropouts flagged.
+The false-positive rate is FP/(FP+TN) and
+specificity is TN/(FP+TN). They sum to one.
+
+Precision–recall and ROC use the demo’s rounded out-of-fold (OOF) scores for all 3,539 training
+students, including 1,137 recorded dropouts (32.1%). Precision–recall shows
+yield at different levels of coverage, with prevalence as the reference
+for an uninformative ranking. ROC shows recall against the false-positive
+rate. ROC-AUC measures the probability of ranking a random dropout above
+a random non-dropout, counting ties as half a win. With semester-one inputs,
+ROC-AUC rises from .747 to .874 for Logistic Regression and .720 to .865 for
+Random Forest. The curves show improved separation over a wide range of
+thresholds, including both examples below.
+See the [precision–recall and ROC curves](../figures/random_forest/visual_experiments/dropout_threshold_tradeoffs.svg).
+
+| Illustrative objective | Model | Inputs | Cutoff (score ≥) | Flagged | TP | FP | Precision | Recall |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| At least 80% recall | Logistic Regression | Enrollment | .22435 | 2,045 | 910 | 1,135 | 44.5% | 80.0% |
+| | Logistic Regression | First semester | .29165 | 1,422 | 911 | 511 | 64.1% | 80.1% |
+| | Random Forest | Enrollment | .22000 | 2,162 | 914 | 1,248 | 42.3% | 80.4% |
+| | Random Forest | First semester | .28000 | 1,414 | 913 | 501 | 64.6% | 80.3% |
+| At most 25% flagged | Logistic Regression | Enrollment | .45237 | 884 | 537 | 347 | 60.7% | 47.2% |
+| | Logistic Regression | First semester | .52395 | 884 | 708 | 176 | 80.1% | 62.3% |
+| | Random Forest | Enrollment | .48000 | 863 | 481 | 382 | 55.7% | 42.3% |
+| | Random Forest | First semester | .53000 | 869 | 690 | 179 | 79.4% | 60.7% |
+
+For recall we take the highest cutoff meeting the target. For capacity we
+take the lowest cutoff flagging at most 884 students. Equal scores enter
+together, so the forest leaves 21 and 15 slots unused. At roughly 80% recall
+Logistic Regression flags 623 fewer students with first-semester inputs,
+including 624 fewer false positives. At capacity the same model flags 171
+more eventual dropouts; the forest flags 209 more.
+
+For example, the first-semester forest at the recall target has 913 TP, 224
+FN, 501 FP and 1,901 TN. Its false-positive rate is 20.9% and specificity
+79.1%. These are educational scenarios. The same pooled OOF scores choose
+and describe the cutoffs, so the numbers describe these slices of the data.
+They do not estimate how a deployed cutoff will perform. Dropout dates and
+reachability at semester end are unavailable, and the data cannot establish
+whether outreach would help.
+
+## What changed for individual students?
+
+The held-out confusion matrices have actual classes on rows and predicted
+classes on columns. Dividing the diagonal count by its row total gives recall.
+Dividing it by its column total gives precision. The Graduate-only benchmark
+recognizes all 442 Graduates and misses all 284 Dropouts and 159 Enrolled
+students. Its 49.9% accuracy illustrates why class-specific scores matter.
+
+| Model | Inputs | Dropout P / R | Enrolled P / R | Graduate P / R |
+|---|---|---|---|---|
+| Logistic Regression | Enrollment | .560 / .489 | .314 / .101 | .604 / .801 |
+| Logistic Regression | First semester | .719 / .722 | .444 / .201 | .748 / .894 |
+| Random Forest | Enrollment | .525 / .518 | .262 / .101 | .612 / .753 |
+| Random Forest | First semester | .699 / .662 | .427 / .239 | .753 / .898 |
+
+Both precision and recall improve for all three classes in both model families.
+With first-semester inputs, Graduate recall approaches 90%, while Enrolled recall
+remains below 24%. The first-semester confusion matrices show that both model
+families send more actual Enrolled students to Graduate (76 for Logistic Regression
+and 66 for Random Forest) than to Dropout (51 and 55).
+See the saved confusion matrices for [Logistic Regression](../results/logistic_regression_confusion_matrices.csv)
+and [Random Forest](../results/random_forest_confusion_matrices.csv).
+
+Pairing predictions by student reveals gains and losses hidden by accuracy.
+
+| Actual class | Logistic Regression gained / lost | Random Forest gained / lost |
+|---|---:|---:|
+| Dropout | 88 / 22 | 71 / 30 |
+| Enrolled | 21 / 5 | 31 / 9 |
+| Graduate | 59 / 18 | 80 / 16 |
+| Total | 168 / 45 | 182 / 55 |
+
+The net gains are 123 and 127 correct predictions. Those counts explain
+the change in accuracy. Macro-F1 additionally depends on which labels were
+predicted. Despite similar first-semester macro-F1, only Logistic Regression
+was correct for 66 students and only Random Forest for 57. Among actual
+Dropouts these counts were 31 and 14, while among Enrolled students they
+were 18 and 24. See the [paired correctness figure](../figures/random_forest/visual_experiments/student_correctness_transitions.svg).
+
+### Why is Enrolled difficult?
+
+The Enrolled error distributions build on Person A’s EDA and the demo’s
+group medians by showing the spread within each prediction group. For this
+exploratory comparison, the largest saved out-of-fold score assigns each
+training student a class. Tied scores use the first class in pipeline order.
+The 635 actual Enrolled students are assigned to Dropout, Enrolled and
+Graduate in groups of 192, 159 and 284 for Logistic Regression and 198, 151
+and 286 for Random Forest. In both models the groups have median approved
+unit counts of 3, 4 and 6, compared with 2 for actual Dropouts and 6 for
+actual Graduates. See the [EDA notebook](../notebooks/01_person_a_eda.ipynb)
+and [Enrolled error distributions](../figures/random_forest/visual_experiments/enrolled_error_distributions.svg).
+
+Grade zero coincides with zero approvals in this dataset. Among students
+with approvals, median grades for Enrolled students predicted Graduate are
+12.50 and 12.57, closer to the actual Graduate median of 13.06 than the other
+Enrolled groups. Grades still overlap substantially. The Enrolled students
+predicted Dropout and those predicted Enrolled have median grades between
+11.67 and 12.00 in this conditional comparison.
+
+This pattern is consistent with the models learning associations between
+early academic progress and recorded outcomes, with similar early profiles
+sometimes leading to different labels. Enrolled describes students still
+enrolled at the normal course duration, so later progress could matter.
+The class is the smallest, and the distributions also show overlap.
+Grouping by predictions made from these features is descriptive. It cannot
+isolate what caused the errors or how much the smaller class contributed.
 
 ## Predefined Logistic Regression feature subsets
 
@@ -103,8 +282,19 @@ PYTHONPATH=src python src/majority_class_benchmark.py
 PYTHONPATH=src python src/regenerate_evaluation_reports.py
 PYTHONPATH=src python src/compare_feature_subset.py
 PYTHONPATH=src python src/analyze_logistic_coefficients.py
+jupytext --to ipynb notebooks/03_person_b_random_forest.py
+jupytext --sync notebooks/04_person_b_visual_experiments.py
+jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=300 \
+  notebooks/03_person_b_random_forest.ipynb notebooks/04_person_b_visual_experiments.ipynb
 PYTHONPATH=src python -m pytest -q
+python app/verify_prediction_parity.py
 ```
+
+The visual notebook reads the committed OOF scores, holdout predictions and
+selection results. It writes the five-fold learning accuracy CSV and exports
+figures as PNG and SVG. Rebuild the OOF input when the saved pipelines change
+with `python app/build_validation_probabilities.py`. The new comparisons
+use fixed configurations and fit only within the frozen training set.
 
 The report-regeneration and coefficient commands load persisted pipelines; they do
 not refit or tune the four principal models. `src/train_logistic_regression.py`

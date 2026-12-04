@@ -90,7 +90,7 @@ PYTHONPATH=src python src/analyze_logistic_coefficients.py
 | [data/](data/README.md)                                    | Data source, feature timing, and processed dataset |
 | [src/](src/README.md)                                      | Preprocessing, training, and evaluation code       |
 | [app/](app/README.md)                                      | Streamlit demo and model integration               |
-| [docs/evaluation.md](docs/evaluation.md)                   | Comparison design, metrics, and results template   |
+| [docs/evaluation.md](docs/evaluation.md)                   | Evaluation protocol, experiments, and findings     |
 | [docs/team-and-submission.md](docs/team-and-submission.md) | Ownership, rubric, and submission checklist        |
 
 ## Limitations and responsible use
@@ -112,6 +112,12 @@ jupyter nbconvert --to notebook --execute --inplace notebooks/03_person_b_random
 ```
 
 Training performs two small grid searches and may take several minutes. It uses the committed processed data and split. See `docs/HANDOFF_PERSON_B.md` for artifacts and inference.
+
+The evaluation uses the saved pipelines and predictions to compare dropout
+outreach thresholds, training-size learning curves and student-level errors.
+See the [evaluation notebook](notebooks/04_person_b_visual_experiments.ipynb)
+and [evaluation documentation](docs/evaluation.md) for reproduction commands
+and interpretation.
 
 ## Streamlit demo (Person C)
 
