@@ -478,12 +478,14 @@ relationships and the relative ranking of the model families remain uncertain.
 
 Use the [experiment catalog](experiment-catalog.md) to find the figures and data.
 
-- **Main presentation.** Start with prediction timing, outcome overlap and
-  the controlled feature-subset refits. Explain how the forest combines trees
-  before showing depth, held-out results and learning curves. Follow the
-  held-out confusion matrix with the weighting comparison and its precision
-  and recall trade-offs. Use the fixed-recall Dropout scenario to show how a
-  decision cutoff uses fitted scores. [Slide order and rehearsal timings](../presentation/README.md#rehearsal)
+- **Main presentation.** Establish the recorded outcomes, then compare what
+  can be predicted at enrollment and with first-semester results. Explain how
+  the forest combines trees before showing depth, held-out results and
+  learning curves. The held-out confusion matrix motivates the exploratory
+  weighting experiment for Enrolled. The fixed-recall Dropout comparison
+  illustrates a separate use of fitted scores. The live demo ends with an
+  example of how semester information changes one student's prediction.
+  [Slide order and rehearsal timings](../presentation/README.md#rehearsal)
 - **Supporting material.** Review individual feature subsets, decision regions,
   ensemble stabilization, the full depth grid, learning-curve fold variability
   and grouped permutation importance for follow-up questions. Full weighting

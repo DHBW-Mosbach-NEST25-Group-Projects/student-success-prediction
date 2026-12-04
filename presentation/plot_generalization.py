@@ -73,12 +73,13 @@ def plot_learning():
             ax.annotate(f"{endpoint:.1%}", (size, endpoint), xytext=(0, offset),
                         textcoords="offset points", ha="center", color=color, weight="bold")
 
-        ax.set(title=model, xlim=(130, 3020), ylim=(0.505, 1.037),
+        ax.set(title=model, xlabel="Training students per fold",
+               xlim=(130, 3020), ylim=(0.505, 1.037),
                xticks=[350, 700, 1400, 2100, 2800],
                xticklabels=["350", "700", "1,400", "2,100", "2,800"])
         ax.yaxis.set_major_formatter(PercentFormatter(1))
 
-    axes[0].set_ylabel("Mean accuracy across five CV folds")
+    axes[0].set_ylabel("Mean accuracy across five folds")
     axes[1].text(0.5, 0.88, "Both training curves overlap at 100%",
                  transform=axes[1].transAxes, ha="center", color="#4d6265", fontsize=10)
     fig.legend(handles=[
