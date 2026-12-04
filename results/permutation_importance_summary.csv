@@ -1,0 +1,47 @@
+model,scenario,split,metric,target_type,target,columns,mean_importance,sd_across_fold_means,folds,repeats_per_fold
+Random Forest,enrollment_only,training_cv_validation,macro_f1,feature,Marital status,Marital status,-0.0012869524232553154,0.0027356318139337343,5,10
+Random Forest,enrollment_only,training_cv_validation,macro_f1,feature,Application mode,Application mode,0.011615041851661208,0.0048005835109553975,5,10
+Random Forest,enrollment_only,training_cv_validation,macro_f1,feature,Application order,Application order,-0.002593553348196057,0.005131552430392133,5,10
+Random Forest,enrollment_only,training_cv_validation,macro_f1,feature,Course,Course,0.03518919583776515,0.012199521104890093,5,10
+Random Forest,enrollment_only,training_cv_validation,macro_f1,feature,Daytime/evening attendance,Daytime/evening attendance,0.0009220094134290314,0.0021886340957328354,5,10
+Random Forest,enrollment_only,training_cv_validation,macro_f1,feature,Previous qualification,Previous qualification,-0.0017641326833611735,0.004885025621015399,5,10
+Random Forest,enrollment_only,training_cv_validation,macro_f1,feature,Previous qualification (grade),Previous qualification (grade),0.002719310639396697,0.007803148504894799,5,10
+Random Forest,enrollment_only,training_cv_validation,macro_f1,feature,Nacionality,Nacionality,-0.00016424728617228765,0.0006757337500459699,5,10
+Random Forest,enrollment_only,training_cv_validation,macro_f1,feature,Mother's qualification,Mother's qualification,-0.0020572641974580842,0.009912692379551535,5,10
+Random Forest,enrollment_only,training_cv_validation,macro_f1,feature,Father's qualification,Father's qualification,-0.005190507825116761,0.009232119022077163,5,10
+Random Forest,enrollment_only,training_cv_validation,macro_f1,feature,Mother's occupation,Mother's occupation,0.001578867758992336,0.013202271148990514,5,10
+Random Forest,enrollment_only,training_cv_validation,macro_f1,feature,Father's occupation,Father's occupation,-0.0074464610775255655,0.011418389669590278,5,10
+Random Forest,enrollment_only,training_cv_validation,macro_f1,feature,Admission grade,Admission grade,0.005318491608923422,0.008634392834390572,5,10
+Random Forest,enrollment_only,training_cv_validation,macro_f1,feature,Displaced,Displaced,0.0023225164428279407,0.004624325824227873,5,10
+Random Forest,enrollment_only,training_cv_validation,macro_f1,feature,Educational special needs,Educational special needs,-7.395990688788156e-05,0.00030418031537149956,5,10
+Random Forest,enrollment_only,training_cv_validation,macro_f1,feature,Gender,Gender,0.019322741972059607,0.0056210961290878,5,10
+Random Forest,enrollment_only,training_cv_validation,macro_f1,feature,Age at enrollment,Age at enrollment,0.04479568182968267,0.009371634892849603,5,10
+Random Forest,enrollment_only,training_cv_validation,macro_f1,feature,International,International,0.00034136202437099145,0.0007447321606098816,5,10
+Random Forest,enrollment_only,training_cv_validation,macro_f1,group,Enrollment inputs,Marital status | Application mode | Application order | Course | Daytime/evening attendance | Previous qualification | Previous qualification (grade) | Nacionality | Mother's qualification | Father's qualification | Mother's occupation | Father's occupation | Admission grade | Displaced | Educational special needs | Gender | Age at enrollment | International,0.13400448430849562,0.018209029707551738,5,10
+Random Forest,first_semester,training_cv_validation,macro_f1,feature,Marital status,Marital status,-0.0018186123799221333,0.003195072295162389,5,10
+Random Forest,first_semester,training_cv_validation,macro_f1,feature,Application mode,Application mode,0.0005998920576759196,0.009156016439546293,5,10
+Random Forest,first_semester,training_cv_validation,macro_f1,feature,Application order,Application order,-0.0008574356565146581,0.002577532924235953,5,10
+Random Forest,first_semester,training_cv_validation,macro_f1,feature,Course,Course,0.023221695708869,0.010848454115659571,5,10
+Random Forest,first_semester,training_cv_validation,macro_f1,feature,Daytime/evening attendance,Daytime/evening attendance,-8.635246662909219e-06,0.002312557231377239,5,10
+Random Forest,first_semester,training_cv_validation,macro_f1,feature,Previous qualification,Previous qualification,0.00047865472278048706,0.005523547220427752,5,10
+Random Forest,first_semester,training_cv_validation,macro_f1,feature,Previous qualification (grade),Previous qualification (grade),0.00287391572832123,0.008082843292167003,5,10
+Random Forest,first_semester,training_cv_validation,macro_f1,feature,Nacionality,Nacionality,0.0004275627333292808,0.0006520564434984689,5,10
+Random Forest,first_semester,training_cv_validation,macro_f1,feature,Mother's qualification,Mother's qualification,0.003108711454529887,0.0036591456824997,5,10
+Random Forest,first_semester,training_cv_validation,macro_f1,feature,Father's qualification,Father's qualification,0.0023495488252982108,0.006574156687391821,5,10
+Random Forest,first_semester,training_cv_validation,macro_f1,feature,Mother's occupation,Mother's occupation,0.0010126224485198887,0.005658379482525061,5,10
+Random Forest,first_semester,training_cv_validation,macro_f1,feature,Father's occupation,Father's occupation,-0.0009993103194358133,0.007948725713507436,5,10
+Random Forest,first_semester,training_cv_validation,macro_f1,feature,Admission grade,Admission grade,0.0031669381436606934,0.006864781132114597,5,10
+Random Forest,first_semester,training_cv_validation,macro_f1,feature,Displaced,Displaced,0.0009975282577337132,0.005984922713605714,5,10
+Random Forest,first_semester,training_cv_validation,macro_f1,feature,Educational special needs,Educational special needs,-0.00013456911830968423,0.0003057485383420257,5,10
+Random Forest,first_semester,training_cv_validation,macro_f1,feature,Gender,Gender,0.012446362311300248,0.0031703147241473892,5,10
+Random Forest,first_semester,training_cv_validation,macro_f1,feature,Age at enrollment,Age at enrollment,0.016410330781649385,0.014216364014982944,5,10
+Random Forest,first_semester,training_cv_validation,macro_f1,feature,International,International,0.00037432077865447557,0.001222629096179538,5,10
+Random Forest,first_semester,training_cv_validation,macro_f1,feature,Curricular units 1st sem (credited),Curricular units 1st sem (credited),-0.0006779206102420042,0.0054354422192580505,5,10
+Random Forest,first_semester,training_cv_validation,macro_f1,feature,Curricular units 1st sem (enrolled),Curricular units 1st sem (enrolled),0.026373113039526237,0.009659126969776768,5,10
+Random Forest,first_semester,training_cv_validation,macro_f1,feature,Curricular units 1st sem (evaluations),Curricular units 1st sem (evaluations),0.01728271240440737,0.009835879287071444,5,10
+Random Forest,first_semester,training_cv_validation,macro_f1,feature,Curricular units 1st sem (approved),Curricular units 1st sem (approved),0.20158099078260155,0.02680436324062668,5,10
+Random Forest,first_semester,training_cv_validation,macro_f1,feature,Curricular units 1st sem (grade),Curricular units 1st sem (grade),0.018733921868854114,0.00961330919959978,5,10
+Random Forest,first_semester,training_cv_validation,macro_f1,feature,Curricular units 1st sem (without evaluations),Curricular units 1st sem (without evaluations),0.0006280508808456542,0.0023639915004414827,5,10
+Random Forest,first_semester,training_cv_validation,macro_f1,group,Enrollment inputs,Marital status | Application mode | Application order | Course | Daytime/evening attendance | Previous qualification | Previous qualification (grade) | Nacionality | Mother's qualification | Father's qualification | Mother's occupation | Father's occupation | Admission grade | Displaced | Educational special needs | Gender | Age at enrollment | International,0.05631636112454987,0.024173399733583765,5,10
+Random Forest,first_semester,training_cv_validation,macro_f1,group,All first-semester inputs,Curricular units 1st sem (credited) | Curricular units 1st sem (enrolled) | Curricular units 1st sem (evaluations) | Curricular units 1st sem (approved) | Curricular units 1st sem (grade) | Curricular units 1st sem (without evaluations),0.26164688322562335,0.025263756430894863,5,10
+Random Forest,first_semester,training_cv_validation,macro_f1,group,Approved units and grade,Curricular units 1st sem (approved) | Curricular units 1st sem (grade),0.25660905224070873,0.025272965058194055,5,10

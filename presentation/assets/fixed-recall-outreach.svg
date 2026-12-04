@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="756pt" height="262.8pt" viewBox="0 0 756 262.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.9.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 262.8
+L 756 262.8
+L 756 0
+L 0 0
+z
+" style="fill: #fafafa"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 130.55274 210.232718
+L 752.99976 210.232718
+L 752.99976 3.00024
+L 130.55274 3.00024
+z
+" style="fill: #fafafa"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 130.55274 210.232718
+L 130.55274 3.00024
+" clip-path="url(#pfcf3db0b84)" style="fill: none; stroke: #e5e5e5; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2"/>
+     <g id="text_1">
+      <text style="fill: #23373b; font: 14px 'DejaVu Sans'; text-anchor: middle" x="130.55274" y="224.37053" transform="rotate(-0 130.55274 224.37053)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 322.0749 210.232718
+L 322.0749 3.00024
+" clip-path="url(#pfcf3db0b84)" style="fill: none; stroke: #e5e5e5; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4"/>
+     <g id="text_2">
+      <text style="fill: #23373b; font: 14px 'DejaVu Sans'; text-anchor: middle" x="322.0749" y="224.37053" transform="rotate(-0 322.0749 224.37053)">1,000</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 513.59706 210.232718
+L 513.59706 3.00024
+" clip-path="url(#pfcf3db0b84)" style="fill: none; stroke: #e5e5e5; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6"/>
+     <g id="text_3">
+      <text style="fill: #23373b; font: 14px 'DejaVu Sans'; text-anchor: middle" x="513.59706" y="224.37053" transform="rotate(-0 513.59706 224.37053)">2,000</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_7"/>
+     <g id="text_4">
+      <text style="fill: #23373b; font: 16px 'DejaVu Sans'" transform="translate(35.56274 83.514886)">Enrollment</text>
+      <text style="fill: #23373b; font: 16px 'DejaVu Sans'" transform="translate(3.00024 101.431386)">Threshold 0.22</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_8"/>
+     <g id="text_5">
+      <text style="fill: #23373b; font: 16px 'DejaVu Sans'" transform="translate(9.15524 172.83923)">First semester</text>
+      <text style="fill: #23373b; font: 16px 'DejaVu Sans'" transform="translate(3.00024 190.75573)">Threshold 0.28</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 130.55274 61.954307
+L 305.603994 61.954307
+L 305.603994 108.402966
+L 130.55274 108.402966
+z
+" clip-path="url(#pfcf3db0b84)" style="fill: #a33f49"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 305.603994 61.954307
+L 544.62365 61.954307
+L 544.62365 108.402966
+L 305.603994 108.402966
+z
+" clip-path="url(#pfcf3db0b84)" style="fill: #53636c"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 130.55274 151.278651
+L 305.412472 151.278651
+L 305.412472 197.727309
+L 130.55274 197.727309
+z
+" clip-path="url(#pfcf3db0b84)" style="fill: #a33f49"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 305.412472 151.278651
+L 401.365074 151.278651
+L 401.365074 197.727309
+L 305.412472 197.727309
+z
+" clip-path="url(#pfcf3db0b84)" style="fill: #53636c"/>
+   </g>
+   <g id="text_6">
+    <text style="fill: #ffffff; font: 700 19px 'DejaVu Sans'; text-anchor: middle" x="218.078367" y="90.421449" transform="rotate(-0 218.078367 90.421449)">914</text>
+   </g>
+   <g id="text_7">
+    <text style="fill: #ffffff; font: 700 19px 'DejaVu Sans'; text-anchor: middle" x="425.113822" y="90.421449" transform="rotate(-0 425.113822 90.421449)">1,248</text>
+   </g>
+   <g id="text_8">
+    <text style="fill: #23373b; font: 17px 'DejaVu Sans'; text-anchor: middle" x="597.86681" y="89.869574" transform="rotate(-0 597.86681 89.869574)">42.3%</text>
+   </g>
+   <g id="text_9">
+    <text style="fill: #23373b; font: 17px 'DejaVu Sans'; text-anchor: middle" x="705.11922" y="89.869574" transform="rotate(-0 705.11922 89.869574)">80.4%</text>
+   </g>
+   <g id="text_10">
+    <text style="fill: #ffffff; font: 700 19px 'DejaVu Sans'; text-anchor: middle" x="217.982606" y="179.745792" transform="rotate(-0 217.982606 179.745792)">913</text>
+   </g>
+   <g id="text_11">
+    <text style="fill: #ffffff; font: 700 19px 'DejaVu Sans'; text-anchor: middle" x="353.388773" y="179.745792" transform="rotate(-0 353.388773 179.745792)">501</text>
+   </g>
+   <g id="text_12">
+    <text style="fill: #23373b; font: 17px 'DejaVu Sans'; text-anchor: middle" x="597.86681" y="179.193917" transform="rotate(-0 597.86681 179.193917)">64.6%</text>
+   </g>
+   <g id="text_13">
+    <text style="fill: #23373b; font: 17px 'DejaVu Sans'; text-anchor: middle" x="705.11922" y="179.193917" transform="rotate(-0 705.11922 179.193917)">80.3%</text>
+   </g>
+   <g id="text_14">
+    <text style="fill: #23373b; font: 700 16px 'DejaVu Sans'; text-anchor: middle" x="597.86681" y="28.853082" transform="rotate(-0 597.86681 28.853082)">Precision</text>
+   </g>
+   <g id="text_15">
+    <text style="fill: #23373b; font: 700 16px 'DejaVu Sans'; text-anchor: middle" x="705.11922" y="28.853082" transform="rotate(-0 705.11922 28.853082)">Recall</text>
+   </g>
+  </g>
+  <g id="legend_1">
+   <g id="patch_7">
+    <path d="M 135.021094 246.180469
+L 165.021094 246.180469
+L 165.021094 235.680469
+L 135.021094 235.680469
+z
+" style="fill: #a33f49"/>
+   </g>
+   <g id="text_16">
+    <text style="fill: #23373b; font: 15px 'DejaVu Sans'; text-anchor: start" x="177.021094" y="246.180469" transform="rotate(-0 177.021094 246.180469)">Eventual dropouts flagged</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 405.2625 246.180469
+L 435.2625 246.180469
+L 435.2625 235.680469
+L 405.2625 235.680469
+z
+" style="fill: #53636c"/>
+   </g>
+   <g id="text_17">
+    <text style="fill: #23373b; font: 15px 'DejaVu Sans'; text-anchor: start" x="447.2625" y="246.180469" transform="rotate(-0 447.2625 246.180469)">Other students flagged</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pfcf3db0b84">
+   <rect x="130.55274" y="3.00024" width="622.44702" height="207.232477"/>
+  </clipPath>
+ </defs>
+</svg>

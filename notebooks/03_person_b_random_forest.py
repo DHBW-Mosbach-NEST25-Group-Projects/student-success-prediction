@@ -42,8 +42,10 @@ from student_success.data import get_features_and_target, load_dataset
 from student_success.features import get_feature_columns
 from student_success.random_forest import build_pipeline
 from student_success.split import SEED, load_split_indices
+from student_success.visualization import export_figure
 
 results = root / "results"
+figure_dir = root / "figures/random_forest/visual_experiments"
 scenarios = {"enrollment_only": "Enrollment", "first_semester": "First semester"}
 searches = {
     scenario: pd.read_csv(results / f"random_forest_search_{scenario}.csv").rename(
@@ -64,7 +66,7 @@ selected.columns = ["Depth", "Minimum leaf size", "Candidate features", "Validat
 display(selected.round(3))
 
 # %% [markdown]
-# ## 2. How do depth and random feature selection affect generalization?
+# ## 2. How do depth, minimum leaf size and feature sampling affect generalization?
 #
 # Deeper trees can make more specific partitions of the training observations.
 # With half the features available per split, removing the depth limit after depth 10
@@ -99,22 +101,25 @@ ax.legend()
 plt.show()
 
 # %%
-leaf_five = search.loc[
-    search["Depth"].eq("Unlimited")
-    & search["max_features"].eq("0.5")
-    & search["min_samples_leaf"].eq(5)
-].iloc[0]
-print(
-    "With unlimited depth and half the candidate features, increasing the minimum leaf size from 1 to 5 "
-    f"changes training macro-F1 from {half.loc['Unlimited', 'mean_train_score']:.3f} "
-    f"to {leaf_five['mean_train_score']:.3f} and validation macro-F1 "
-    f"from {half.loc['Unlimited', 'mean_test_score']:.3f} to {leaf_five['mean_test_score']:.3f}."
-)
+leaf_rows = pd.concat(searches, names=["Scenario"]).reset_index(level="Scenario")
+leaf_rows = leaf_rows.loc[leaf_rows["Depth"].eq("Unlimited") & leaf_rows["max_features"].eq("0.5")]
+leaf_scores = leaf_rows.set_index(["Scenario", "min_samples_leaf"])[
+    ["mean_train_score", "mean_test_score"]
+].rename(columns={
+    "mean_train_score": "Training macro-F1", "mean_test_score": "Validation macro-F1"
+})
+display(leaf_scores.assign(
+    Gap=leaf_scores["Training macro-F1"] - leaf_scores["Validation macro-F1"]
+).round(3))
 
 # %% [markdown]
 # Requiring five observations per leaf blocks terminal partitions supported by only
-# a few training observations. That restriction substantially reduces training fit,
-# while mean validation macro-F1 changes only slightly.
+# a few training observations. It narrows the gap in both scenarios mainly by
+# reducing training fit. Mean validation macro-F1 also falls, by 0.015 for enrollment
+# and 0.005 for first semester. Depth 10 gives up just 0.004 validation macro-F1
+# with first-semester inputs, a small return for allowing deeper trees. That gain
+# was enough for the project’s specified selection rule. These folds provide
+# little evidence that either restriction improves validation in the selected setting.
 
 # %%
 feature_scores = leaf_one.pivot(index="Depth", columns="max_features", values="mean_test_score")
@@ -159,15 +164,40 @@ for max_depth, label in [(10, "10"), (None, "Unlimited")]:
         build_pipeline(X_train, tree), X_train, y_train,
         cv=cv, scoring="f1_macro", return_train_score=True,
     )
-    ensemble_rows.extend([
-        (label, "Decision Tree", scores["train_score"].mean(), scores["test_score"].mean()),
-        (label, "Random Forest", *depth_scores.loc[label]),
-    ])
+    for fold in range(cv.get_n_splits()):
+        for model, train_score, validation_score in [
+            ("Decision Tree", scores["train_score"][fold], scores["test_score"][fold]),
+            ("Random Forest", half.loc[label, f"split{fold}_train_score"],
+             half.loc[label, f"split{fold}_test_score"]),
+        ]:
+            ensemble_rows.append({
+                "model": model, "max_depth": label.lower(), "fold": fold + 1,
+                "training_macro_f1": train_score, "validation_macro_f1": validation_score,
+            })
 
-ensemble_scores = pd.DataFrame(
-    ensemble_rows, columns=["Depth", "Model", "Training macro-F1", "Validation macro-F1"]
+ensemble_folds = pd.DataFrame(ensemble_rows).assign(
+    scenario="first_semester", split="training_cv_validation",
+    min_samples_leaf=1, max_features=0.5, seed=SEED,
 )
-display(ensemble_scores.set_index(["Depth", "Model"]).round(3))
+ensemble_folds.to_csv(results / "tree_vs_forest_flexible_cv.csv", index=False)
+ensemble_scores = ensemble_folds.groupby(["max_depth", "model"])[
+    ["training_macro_f1", "validation_macro_f1"]
+].mean()
+display(ensemble_scores.round(3))
+
+fig, axes = plt.subplots(1, 2, figsize=(9, 4), sharey=True, layout="constrained")
+for ax, phase in zip(axes, ("training", "validation")):
+    metric = f"{phase}_macro_f1"
+    for model, color in [("Decision Tree", "#6a45a0"), ("Random Forest", "#007267")]:
+        values = ensemble_scores.xs(model, level="model")[metric].loc[["10", "unlimited"]]
+        ax.plot(["10", "Unlimited"], values, marker="o", color=color, label=model)
+    ax.set(title=phase.capitalize(), xlabel="Maximum depth", ylim=(0.50, 1.03))
+    ax.yaxis.grid(True, color="0.9")
+axes[0].set_ylabel("Mean macro-F1 across five folds")
+axes[1].legend(frameon=False)
+fig.suptitle("Averaging trees improves validation scores in the flexible comparison")
+export_figure(fig, figure_dir, "tree_vs_forest")
+plt.show()
 
 # %% [markdown]
 # The forest leads by about 0.058 validation macro-F1 at depth 10 and 0.069

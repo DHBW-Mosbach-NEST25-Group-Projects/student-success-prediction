@@ -1,14 +1,16 @@
 """Compare predefined first-semester Logistic Regression input sets on training folds."""
 
-from pathlib import Path
+import argparse
 
+import matplotlib.pyplot as plt
 import pandas as pd
 from sklearn.model_selection import StratifiedKFold, cross_val_score
 
 from student_success.data import load_dataset
 from student_success.features import get_feature_columns
-from student_success.logistic_regression import CV_FOLDS, PROCESSED_DIR, RESULTS_DIR, SEED, build_logistic_regression_pipeline
+from student_success.logistic_regression import CV_FOLDS, FIGURES_DIR, PROCESSED_DIR, RESULTS_DIR, SEED, build_logistic_regression_pipeline
 from student_success.split import load_split_indices
+from student_success.visualization import export_figure
 
 
 def run_subset_comparison() -> pd.DataFrame:
@@ -59,5 +61,24 @@ def run_subset_comparison() -> pd.DataFrame:
     return summary
 
 
+def plot_subset_comparison(summary: pd.DataFrame) -> None:
+    fig, ax = plt.subplots(figsize=(8, 3.8), layout="constrained")
+    ax.errorbar(summary["mean"], summary["subset"], xerr=summary["std"],
+                fmt="o", color="#6a45a0", capsize=3)
+    ax.invert_yaxis()
+    ax.set(title="Approved units and grade recover most of the gain",
+           xlabel="Validation macro-F1 · Mean ± one SD across five folds")
+    ax.xaxis.grid(True, color="0.9")
+    export_figure(fig, FIGURES_DIR, "feature_subset_comparison")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
-    print(run_subset_comparison().to_string(index=False, float_format=lambda value: f"{value:.3f}"))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--plot-only", action="store_true", help="Render the figure from the saved summary.")
+    if parser.parse_args().plot_only:
+        summary = pd.read_csv(RESULTS_DIR / "logistic_regression_feature_subset_summary.csv")
+    else:
+        summary = run_subset_comparison()
+    print(summary.to_string(index=False, float_format=lambda value: f"{value:.3f}"))
+    plot_subset_comparison(summary)

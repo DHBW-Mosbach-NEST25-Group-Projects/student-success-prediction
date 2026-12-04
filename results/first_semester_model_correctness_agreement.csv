@@ -1,0 +1,4 @@
+actual,both_correct,logistic_regression_only_correct,random_forest_only_correct,both_incorrect,scenario,split
+Dropout,174,31,14,65,first_semester,test
+Enrolled,14,18,24,103,first_semester,test
+Graduate,378,17,19,28,first_semester,test

@@ -1,0 +1,5 @@
+max_depth,max_features,candidate_features,student_tree_paths,academic_root_share,academic_share_by_decision_5,academic_share_by_terminal_leaf,macro_f1,model,scenario,split,fold,n_estimators,min_samples_leaf,seed
+5,sqrt,14,70800,0.23,0.7234887005649717,0.7234887005649717,0.4777525490611756,Random Forest,first_semester,training_cv_validation,1,100,1,42
+5,0.5,109,70800,0.8,1.0,1.0,0.5700124787123827,Random Forest,first_semester,training_cv_validation,1,100,1,42
+unlimited,sqrt,14,70800,0.23,0.7398446327683615,0.9727683615819209,0.5826986209222434,Random Forest,first_semester,training_cv_validation,1,100,1,42
+unlimited,0.5,109,70800,0.8,1.0,1.0,0.5966692147133142,Random Forest,first_semester,training_cv_validation,1,100,1,42

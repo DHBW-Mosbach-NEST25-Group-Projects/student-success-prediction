@@ -1,0 +1,13 @@
+actual,feature,students,q25,median,q75,zero_count,split,scenario
+Dropout,Admission grade,1137,114.8,123.3,133.0,0,train,enrollment_only
+Dropout,Age at enrollment,1137,19.0,23.0,31.0,0,train,enrollment_only
+Dropout,Curricular units 1st sem (approved),1137,0.0,2.0,4.0,460,train,first_semester
+Dropout,Curricular units 1st sem (grade),1137,0.0,10.833333333333334,12.166666666666666,460,train,first_semester
+Enrolled,Admission grade,635,117.0,123.9,133.25,0,train,enrollment_only
+Enrolled,Age at enrollment,635,19.0,20.0,23.0,0,train,enrollment_only
+Enrolled,Curricular units 1st sem (approved),635,3.0,5.0,6.0,57,train,first_semester
+Enrolled,Curricular units 1st sem (grade),635,11.0,12.0,12.859,57,train,first_semester
+Graduate,Admission grade,1767,119.7,127.3,136.3,0,train,enrollment_only
+Graduate,Age at enrollment,1767,18.0,19.0,21.0,0,train,enrollment_only
+Graduate,Curricular units 1st sem (approved),1767,5.0,6.0,7.0,65,train,first_semester
+Graduate,Curricular units 1st sem (grade),1767,12.136607142857143,13.0,13.857142857142858,65,train,first_semester

@@ -1,0 +1,4 @@
+actual,count,share,split
+Dropout,1137,0.3212771969482905,train
+Enrolled,635,0.17942921729302064,train
+Graduate,1767,0.4992935857586889,train

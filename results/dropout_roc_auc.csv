@@ -1,0 +1,5 @@
+model,scenario,split,positive_class,students,actual_positives,roc_auc
+Logistic Regression,enrollment_only,training_oof,Dropout,3539,1137,0.7469618179514725
+Logistic Regression,first_semester,training_oof,Dropout,3539,1137,0.8743378978379934
+Random Forest,enrollment_only,training_oof,Dropout,3539,1137,0.7195015587274457
+Random Forest,first_semester,training_oof,Dropout,3539,1137,0.8652731489516577
