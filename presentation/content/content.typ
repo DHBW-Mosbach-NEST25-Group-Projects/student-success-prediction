@@ -5,7 +5,7 @@
 #let visuals = "/figures/random_forest/visual_experiments/"
 
 #let title = [Student Success Prediction]
-#let subtitle = [Can we predict who will graduate, drop out or stay enrolled?]
+#let subtitle = [How much do first-semester results improve student outcome predictions?]
 #let institution = [DHBW Data Science group project]
 
 #title-slide(
@@ -26,7 +26,7 @@
 #align(center)[How much more accurately can we predict if we wait?]
 
 #speaker-note[
-  *Sahil · 0:15–0:40 (0:25)*
+  *Sahil · 0:15–0:35 (0:20)*
 
   _[Trace the timeline.]_ An earlier prediction could help advisers decide whom to check in with. Waiting gives us grades and units passed, with less lead time.
 
@@ -61,7 +61,7 @@
 )
 
 #speaker-note[
-  *Sahil · 0:40–1:15 (0:35)*
+  *Sahil · 0:35–1:05 (0:30)*
 
   We found no missing entries or duplicate rows. Zero units passed is a valid result, so we kept it.
 
@@ -86,7 +86,7 @@
 )
 
 #speaker-note[
-  *Sahil · 1:15–1:35 (0:20)*
+  *Sahil · 1:05–1:25 (0:20)*
 
   _[Point to the medians, then the overlapping boxes.]_ Eventual dropouts tended to pass fewer units. Around five or six, there's a lot of overlap between students who graduated and those who stayed enrolled.
 ]
@@ -109,9 +109,11 @@ Logistic Regression · Mean validation macro-F1
 Five-fold cross-validation · Same settings for each refit
 
 #speaker-note[
-  *Sahil · 1:35–2:10 (0:35)*
+  *Sahil · 1:25–2:10 (0:45)*
 
-  _[Trace the two gains.]_ We refit Logistic Regression on the same folds with different inputs. Adding units passed and average grade gave us about four fifths of the improvement we got from all six semester measures.
+  We one-hot encode program codes as yes-or-no indicators so there's no implied order. Logistic Regression learns a weighted sum of inputs for each outcome and picks the highest score.
+
+  _[Trace the two gains.]_ We refit it on the same folds. Units passed and average grade gave us about four fifths of the gain from all six semester measures.
 
   Fabian will show how we tested the models on new students.
 ]
@@ -189,18 +191,18 @@ Same students in each split for both models and both sets of inputs
   _[Trace depth 10 to unlimited.]_ We chose unlimited depth because it had the highest mean validation macro-F1 in the search. It barely beat depth ten on validation despite fitting the training set much better.
 ]
 
-== How much do semester results improve accuracy?
+== First-semester results add about 14 percentage points of accuracy
 
 #align(center, image(visuals + "held_out_accuracy_comparison.svg", width: 98%, alt: "Held-out accuracy rises from 57.5% to 71.4% for Logistic Regression, and from 56.0% to 70.4% for Random Forest."))
 #align(center)[#text(size: 0.85em)[*Macro-F1 also rises by about 0.15 for both models*]]
 
 #speaker-note[
-  *Fabian · 3:45–4:15 (0:30)*
+  *Fabian · 3:45–4:10 (0:25)*
 
   _[Point to the gain within each pair.]_ On the test set, semester results added about fourteen points of accuracy for both models. That's much more than the difference between models at either prediction time.
 ]
 
-== Can more students make up for fewer inputs?
+== Better information can matter more than more training data
 
 #align(center, image("../assets/learning-curves.svg", width: 100%, alt: "Mean training and validation accuracy at five sample sizes for Logistic Regression and Random Forest. The highlighted first-semester validation points at 350 training students exceed the highlighted enrollment points at 2,800 in both panels. The training–validation gap narrows for Logistic Regression but stays large for Random Forest."))
 #align(center)[#text(size: 0.85em)[
@@ -208,9 +210,11 @@ Same students in each split for both models and both sets of inputs
 ]]
 
 #speaker-note[
-  *Fabian · 4:15–4:50 (0:35)*
+  *Fabian · 4:10–4:50 (0:40)*
 
-  _[Compare the ringed dots.]_ With the model settings fixed, semester results gave higher validation accuracy with just 350 students than enrollment data gave with 2,800, for both models.
+  _[Compare the ringed dots.]_ With settings fixed, both models scored higher on validation with semester results from 350 students than with enrollment data from 2,800.
+
+  _[Trace the training and validation curves in each panel.]_ With more students, training and validation accuracy move much closer for Logistic Regression. The forest keeps near-perfect training accuracy and a large validation gap.
 
   Mohamed will show which outcomes are still hard to predict.
 ]
@@ -230,7 +234,7 @@ Same students in each split for both models and both sets of inputs
 #align(center)[#text(size: 0.85em)[First-semester Random Forest · 885 held-out students]]
 
 #speaker-note[
-  *Mohamed · 4:50–5:15 (0:25)*
+  *Mohamed · 4:50–5:10 (0:20)*
 
   _[Follow the Enrolled row.]_ Recall is the share of a group we identify. The forest finds only about one in four Enrolled students. Its most common mistake is calling them Graduate.
 ]
@@ -242,7 +246,7 @@ Same students in each split for both models and both sets of inputs
 #align(center)[#text(size: 0.84em)[First-semester inputs · Exploratory five-fold cross-validation]]
 
 #speaker-note[
-  *Mohamed · 5:15–5:45 (0:30)*
+  *Mohamed · 5:10–5:35 (0:25)*
 
   We tested both models to see if giving rarer classes more weight helps them recognize Enrolled students. Those examples count more in the Logistic Regression loss and in how the forest chooses splits.
 
@@ -263,17 +267,17 @@ First-semester Logistic Regression · Exploratory five-fold cross-validation
   [Enrolled recall], [25.0%], [50.6%],
   [Enrolled precision], [48.2%], [37.9%],
   [Accuracy], [71.2%], [68.2%],
-  [Macro-F1], [0.615], [0.635],
+  [Macro-F1], [0.615], [*0.635*],
 )
 
 #text(size: 0.85em)[*Enrolled ROC-AUC* (ranking): 0.763 → 0.757]
 
 #speaker-note[
-  *Mohamed · 5:45–6:15 (0:30)*
+  *Mohamed · 5:35–6:15 (0:40)*
 
-  _[Read recall and precision together.]_ The weighted model predicts Enrolled more often. It catches more Enrolled students and gives that label to more students from other groups. It got no better at ranking actual Enrolled students above others.
+  _[Read recall and precision together.]_ Weighting catches more Enrolled students and mislabels more students from other groups as Enrolled. Ranking barely changes and accuracy falls.
 
-  Accuracy fell overall. Macro-F1 rose because it gives Enrolled equal weight.
+  Balanced Logistic Regression led all four configurations on macro-F1 at 0.635 in this later exploratory comparison. It's a credible alternative. The holdout used the unweighted models, including the forest we'll demo. A new choice needs independent evaluation, for example on a fresh cohort.
 ]
 
 == At similar Dropout recall, how many students get flagged?
@@ -299,8 +303,9 @@ First-semester Logistic Regression · Exploratory five-fold cross-validation
 ]
 
 #text(size: 0.91em)[
-  *First-semester results improved predictions for both models.* \
-  Identifying students who stayed enrolled remained difficult.
+  *First-semester results gave the largest gains in our comparisons.* \
+  More complex models can still struggle on new students. \
+  Class weights and thresholds affect who gets correctly identified.
 ]
 
 #text(size: 0.8em)[
@@ -323,7 +328,7 @@ First-semester Logistic Regression · Exploratory five-fold cross-validation
 
   Here's one example of how the prediction can change. This student was still enrolled at the end of the normal program duration. With enrollment data, the forest picks Graduate with a score of 69 percent. With semester results, including four of seven units passed, it picks Enrolled at 50 percent. These percentages are uncalibrated scores.
 
-  The overall gain comes from the test set, where both models improved after seeing semester results. Enrolled remained the hardest outcome to identify. Thanks.
+  Semester results gave us the biggest gain. More complexity didn't guarantee better predictions on new students. Class weights and thresholds changed who we identified correctly. Enrolled remained hardest to identify. Thanks.
 
   *Buffer · 8:20–8:50 (0:30)* \
   *Q&A · 8:50–12:00 (3:10)*

@@ -31,34 +31,36 @@ The notes PDF contains one page per slide in deck order. The regular slide PDF k
 
 | Speaker | Slides | Time | Spoken words | Question |
 | --- | --- | --- | ---: | --- |
-| Sahil | 1–5 | 0:00–2:10 | 174 | What can we predict at enrollment and after the first semester? |
-| Fabian | 6–10 | 2:10–4:50 | 202 | How well do the models predict outcomes for unseen students? |
-| Mohamed | 11–15 | 4:50–8:20 | 259 | Which students are hardest to identify, and what changes when we adjust training or the decision rule? |
+| Sahil | 1–5 | 0:00–2:10 | 196 | What can we predict at enrollment and after the first semester? |
+| Fabian | 6–10 | 2:10–4:50 | 223 | How well do the models predict outcomes for unseen students? |
+| Mohamed | 11–15 | 4:50–8:20 | 285 | Which students are hardest to identify, and what changes when we adjust training or the decision rule? |
 | Team | — | 8:20–8:50 | — | Presentation buffer |
 | Team | — | 8:50–12:00 | — | Individual Q&A, pending confirmation |
 
 | Slide | Main message | Duration |
 | ---: | --- | ---: |
 | 1 | The three outcomes at the end of the normal program duration | 0:15 |
-| 2 | Predict at enrollment or after the first semester? | 0:25 |
-| 3 | Accuracy alone can be misleading | 0:35 |
+| 2 | Predict at enrollment or after the first semester? | 0:20 |
+| 3 | Accuracy alone can be misleading | 0:30 |
 | 4 | How much do passed units tell us? | 0:20 |
-| 5 | Two semester measures give most of the predictive gain | 0:35 |
+| 5 | Two semester measures give most of the predictive gain | 0:45 |
 | 6 | How we trained and tested the models | 0:30 |
 | 7 | How a Random Forest makes a prediction | 0:30 |
 | 8 | How deep should the trees grow? | 0:35 |
-| 9 | How much do semester results improve accuracy? | 0:30 |
-| 10 | Can more students make up for fewer inputs? | 0:35 |
-| 11 | Which students does the forest miss? | 0:25 |
-| 12 | Does giving smaller classes more weight help? | 0:30 |
-| 13 | Higher Enrolled recall comes with trade-offs | 0:30 |
+| 9 | First-semester results add about 14 percentage points of accuracy | 0:25 |
+| 10 | Better information can matter more than more training data | 0:40 |
+| 11 | Which students does the forest miss? | 0:20 |
+| 12 | Does giving smaller classes more weight help? | 0:25 |
+| 13 | Higher Enrolled recall comes with trade-offs | 0:40 |
 | 14 | At similar Dropout recall, how many students get flagged? | 0:40 |
 | 15 | Conclusion and live demonstration | 1:25 |
 
-The notes contain 635 spoken words, excluding timings and bracketed
+The notes contain 704 spoken words, excluding timings and bracketed
 cues. The plan allows 6:55 through slide 14 and 1:25 for the demo and
 conclusion. Budget 35 seconds on slide 15 for switching to and running the
 preloaded app, then about 30 seconds for the example and 20 seconds to close.
+The example is the fastest segment at about 110 words per minute. Each
+slide before the demo averages at most 108 words per minute.
 Rehearse aloud with both handoffs and time the switch to the app and back to
 the fallback slide. Allow time to read the learning-curve endpoints on slide
 10 and the metric trade-offs on slide 13. Confirm the lecturer's Q&A timing
