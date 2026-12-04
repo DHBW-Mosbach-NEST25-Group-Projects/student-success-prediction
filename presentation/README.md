@@ -31,12 +31,17 @@ The notes PDF contains one page per slide in deck order. The regular slide PDF k
 
 | Speaker | Slides | Time | Focus |
 | --- | --- | --- | --- |
-| Sahil | 1–5 | 0:00–2:40 | Prediction timing, data, metric and feature comparison |
-| Fabian | 6–9 | 2:40–5:45 | Fair evaluation, tree depth, held-out accuracy and learning curves |
-| Mohamed | 10–12 | 5:45–8:50 | Class errors, dropout thresholds and live demo |
+| Sahil | 1–5 | 0:00–2:40 | Prediction timing, preprocessing, class imbalance, EDA and Logistic Regression feature subsets |
+| Fabian | 6–9 | 2:40–5:20 | Shared evaluation, tree depth, held-out results, feature reliance and learning curves |
+| Mohamed | 10–13 | 5:20–8:50 | Held-out errors, class weighting, Dropout outreach cutoffs and live demo |
 | Team | — | 8:50–12:00 | Individual Q&A |
 
-Rehearse both handoffs and allow 1:25 for the demo and conclusion. Verify the
+The 13-slide plan allows 7:25 for the talk through slide 12 and 1:25 for
+the demo and conclusion. The notes contain about 880 spoken words. At roughly
+125–135 words per minute, the 800 words before the demo leave about a minute
+for figures, pauses and handoffs. Budget the first 35 seconds of the demo
+for switching and running the preloaded app. Check these estimates aloud
+in rehearsal, including both handoffs. Verify the
 public app in a signed-out window before the session. Preload **Student Predictor**
 and select **Compare prediction cutoffs**, **Random Forest** and **Held-out student
 #591 – recorded Enrolled**. Leave the recorded inputs in place and click
@@ -51,9 +56,27 @@ outputs from the speaker notes and move to the conclusion.
 
 ## Figure reproduction and viva
 
-From the repository root, run `python presentation/plot_fixed_recall.py` to
-regenerate the slide's stacked bars from the saved training out-of-fold scores.
+From the repository root, regenerate the class-weighting recall chart from
+the exported CV summary and the outreach bars from the saved out-of-fold
+scores with the project Python environment.
 
-- Sahil can revisit the [EDA](../notebooks/01_person_a_eda.ipynb) and the [Logistic Regression feature subsets](../docs/evaluation.md#predefined-logistic-regression-feature-subsets).
-- Fabian can revisit the [single Decision Tree and Random Forest comparison](../notebooks/04_person_b_visual_experiments.ipynb), [ensemble stabilization, academic-feature paths and leaf-size experiments](../docs/evaluation.md#depth-minimum-leaf-size-and-ensembles), and the [held-out macro-F1 figure](../figures/random_forest/visual_experiments/held_out_model_comparison.svg).
-- Mohamed can revisit the [precision–recall and ROC curves and fixed-capacity comparison](../docs/evaluation.md#dropout-ranking-for-hypothetical-student-support), [paired correctness transitions](../docs/evaluation.md#what-changed-for-individual-students) and [Enrolled error distributions](../docs/evaluation.md#early-academic-profiles-in-enrolled-errors).
+```sh
+python presentation/plot_class_weighting.py
+python presentation/plot_fixed_recall.py
+```
+
+Use the [experiment catalog](../docs/experiment-catalog.md) to trace figures
+and claims to their CSVs and methods.
+
+- **Sahil** can review preprocessing, the overlap in academic progress and what the feature-subset refits measure. [EDA notebook](../notebooks/01_person_a_eda.ipynb) · [Logistic Regression feature subsets](../docs/experiment-catalog.md#data-exploration-and-feature-information)
+- **Fabian** can review the single Decision Tree comparison, ensemble stabilization, academic-feature paths and full permutation analysis. Jointly shuffling approved units and grade costs 0.257 validation macro-F1, versus 0.220 for the individual losses added together. Correlated inputs can substitute for each other, and shuffling can create unrealistic combinations with other fields. [Complexity and ensembles](../docs/experiment-catalog.md#model-complexity-and-ensemble-learning) · [Academic paths and permutation](../docs/experiment-catalog.md#feature-reliance-and-interpretability) · [Permutation results](../docs/evaluation.md#random-forest-permutation-importance)
+- **Mohamed** can review the complete weighting results, full Dropout precision–recall and ROC curves, fixed-capacity outreach, paired correctness transitions and Enrolled error distributions. Nearly pure leaves could help explain the forest's small recall response because reweighting alone leaves a pure leaf's class proportions unchanged at fixed membership. The experiment did not measure leaf purity or split changes. [Class errors, weighting and cutoffs](../docs/experiment-catalog.md#class-errors-training-objectives-and-decision-rules) · [Complete weighting results](../docs/evaluation.md#class-weighting)
+
+For model-selection questions, recall that Logistic Regression settings were
+fixed and Random Forest settings were selected by mean validation macro-F1.
+The original configurations were then scored on the frozen holdout, and the
+forest pipelines supply the demo through the project's export handoff. Balanced
+Logistic Regression's 0.635 is the highest mean first-semester macro-F1 in the
+later exploratory weighting CV. Use nested CV for a new selection procedure
+or lock a chosen pipeline before assessing it on a fresh cohort.
+[Selection protocol](../docs/evaluation.md#what-the-weighting-results-mean-for-model-selection) · [Random Forest handoff](../docs/HANDOFF_PERSON_B.md)

@@ -478,18 +478,16 @@ relationships and the relative ranking of the model families remain uncertain.
 
 Use the [experiment catalog](experiment-catalog.md) to find the figures and data.
 
-- **Main presentation.** Lead with the held-out timing comparison, the
-  illustrative Dropout outreach workload, and the low Enrolled recall. If
-  there is room for one explanation of the timing result, use the grouped
-  permutation result (.134 to .056 for enrollment inputs). It shows how
-  reliance changes when semester-one information becomes available.
-- **Supporting material.** Keep the learning curves and depth comparison
-  for sample-size and overfitting questions, and the class results and PR/ROC
-  curves for error and cutoff questions. Use the approved-units and grade
-  example to explain why grouped permutation losses can exceed the sum of
-  individual losses. Keep the weighting figure for questions about the
-  different model responses, recall versus ranking, and accuracy versus
-  macro-F1.
+- **Main presentation.** Use the depth and learning curves to distinguish
+  model flexibility from training sample size. Pair the held-out timing
+  comparison with the grouped permutation result in the speaker notes.
+  Follow the low held-out Enrolled recall with the training-only weighting
+  comparison, then use the illustrative Dropout workload to explain what
+  changes when a cutoff is applied to fitted scores.
+- **Supporting material.** Use the approved-units and grade example to explain
+  why grouped permutation losses can exceed the sum of individual losses.
+  Keep the full weighting results, PR and ROC curves, and fixed-capacity
+  scenario for follow-up questions. See the [presentation guide](../presentation/README.md#figure-reproduction-and-viva).
 - **Streamlit integration.** Prioritize held-out class metrics and confusion
   matrices alongside the illustrative Dropout workload scenarios. Grouped
   importance can provide aggregate context for the two prediction moments.
