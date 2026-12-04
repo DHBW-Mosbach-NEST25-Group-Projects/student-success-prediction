@@ -12,6 +12,11 @@ from src.student_success import CLASS_LABELS, TARGET_COLUMN
 from src.student_success.data import DEFAULT_DATA_PATH, load_dataset
 from src.student_success.split import load_split_indices
 
+if __package__:
+    from .plot_style import PLOT_STYLE, save_slide_svg
+else:
+    from plot_style import PLOT_STYLE, save_slide_svg
+
 PRESENTATION = Path(__file__).resolve().parent
 OUTCOME_COLORS = {"Dropout": "#b65055", "Enrolled": "#b76838", "Graduate": "#3e8664"}
 UNITS_PASSED = "Curricular units 1st sem (approved)"
@@ -82,9 +87,9 @@ def main():
         (plot_approved_units, "approved-units"),
         (plot_forest_confusion, "forest-confusion"),
     ]:
-        with plt.rc_context({"font.size": 13, "svg.fonttype": "none", "svg.hashsalt": name}):
+        with plt.rc_context({**PLOT_STYLE, "font.size": 13}):
             fig = plot()
-            fig.savefig(PRESENTATION / "assets" / f"{name}.svg", metadata={"Date": None})
+            save_slide_svg(fig, PRESENTATION / "assets" / f"{name}.svg")
             plt.close(fig)
 
 

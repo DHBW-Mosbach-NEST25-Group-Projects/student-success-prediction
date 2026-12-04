@@ -1,11 +1,14 @@
 # Student Success Prediction slides
 
-The deck uses the defaults from [Touying Metropolis](https://touying-typ.github.io/docs/themes/metropolis).
+The deck uses [Touying Metropolis](https://touying-typ.github.io/docs/themes/metropolis)
+with DejaVu Sans for the slides, speaker notes and chart labels. Install the
+regular, bold and oblique variants as system fonts so Typst can find and embed them.
+Check availability with `typst fonts --variants`.
 
 - `main.typ` sets the deck metadata and includes the slide content.
 - `content/content.typ` contains the slides in order. Add a slide with a new `== Slide title` heading followed by its content.
 - `layouts/metropolis.typ` imports the pinned Touying package and applies the theme.
-- `assets/` holds the generated slide charts. The deck also reads the shared held-out accuracy chart directly from `figures/`.
+- `assets/` holds all seven generated slide charts.
 
 From inside `presentation/`, run:
 
@@ -13,7 +16,7 @@ From inside `presentation/`, run:
 typst compile --root .. main.typ student-success-slides.pdf
 ```
 
-The PDF is written to `presentation/student-success-slides.pdf`. The `--root ..` flag lets Typst read the shared figures in the repository's `figures/` directory.
+The PDF is written to `presentation/student-success-slides.pdf`. The `--root ..` flag sets the repository root for compilation.
 
 Replace `compile` with `watch` to rebuild the same PDF while editing. Typst needs network access to download the package on the first build if it is absent from the local cache.
 
@@ -32,7 +35,7 @@ The notes PDF contains one page per slide in deck order. The regular slide PDF k
 | Speaker | Slides | Time | Spoken words | Question |
 | --- | --- | --- | ---: | --- |
 | Sahil | 1–5 | 0:00–2:10 | 196 | What can we predict at enrollment and after the first semester? |
-| Fabian | 6–10 | 2:10–4:50 | 223 | How well do the models predict outcomes for unseen students? |
+| Fabian | 6–10 | 2:10–4:50 | 224 | How well do the models predict outcomes for unseen students? |
 | Mohamed | 11–15 | 4:50–8:20 | 285 | Which students are hardest to identify, and what changes when we adjust training or the decision rule? |
 | Team | — | 8:20–8:50 | — | Presentation buffer |
 | Team | — | 8:50–12:00 | — | Individual Q&A, pending confirmation |
@@ -43,7 +46,7 @@ The notes PDF contains one page per slide in deck order. The regular slide PDF k
 | 2 | Predict at enrollment or after the first semester? | 0:20 |
 | 3 | Accuracy alone can be misleading | 0:30 |
 | 4 | How much do passed units tell us? | 0:20 |
-| 5 | Two semester measures give most of the predictive gain | 0:45 |
+| 5 | Two semester measures recover about 80% of the gain | 0:45 |
 | 6 | How we trained and tested the models | 0:30 |
 | 7 | How a Random Forest makes a prediction | 0:30 |
 | 8 | How deep should the trees grow? | 0:35 |
@@ -52,10 +55,10 @@ The notes PDF contains one page per slide in deck order. The regular slide PDF k
 | 11 | Which students does the forest miss? | 0:20 |
 | 12 | Does giving smaller classes more weight help? | 0:25 |
 | 13 | Higher Enrolled recall comes with trade-offs | 0:40 |
-| 14 | At similar Dropout recall, how many students get flagged? | 0:40 |
+| 14 | About 60% fewer false positives at similar Dropout recall | 0:40 |
 | 15 | Conclusion and live demonstration | 1:25 |
 
-The notes contain 704 spoken words, excluding timings and bracketed
+The notes contain 705 spoken words, excluding timings and bracketed
 cues. The plan allows 6:55 through slide 14 and 1:25 for the demo and
 conclusion. Budget 35 seconds on slide 15 for switching to and running the
 preloaded app, then about 30 seconds for the example and 20 seconds to close.
@@ -87,20 +90,20 @@ From the repository root, use the existing `.venv` with the dependencies in
 .venv/bin/python -m presentation.regenerate_assets
 ```
 
-The command writes six SVGs directly to `presentation/assets/` using the
+The command writes seven SVGs directly to `presentation/assets/` using the
 checked-in data, frozen split and result exports. It runs without a display and
 requires no notebooks, model fits or downloads. Rebuild the PDFs with the Typst
-commands above. Make DejaVu Sans available to Typst for the SVG chart labels.
+commands above.
 
 | Slides | Graphic | Source and generation |
 | ---: | --- | --- |
 | 4 | `approved-units.svg` | Matplotlib box plot from `data/processed/student_success.csv` and the frozen split. As in the EDA notebook, the boxes span the first through third quartiles, whiskers reach the outermost observations within 1.5 IQR, and outlier markers are omitted. |
 | 8 | `depth-comparison.svg` | Matplotlib from `results/random_forest_search_first_semester.csv`. |
+| 9 | `held-out-accuracy.svg` | Slide version from the test rows of `results/model_comparison.csv`. The standalone, titled chart remains in `figures/`. |
 | 10 | `learning-curves.svg` | Matplotlib from five-fold averages computed from `results/learning_curve_accuracy.csv`. |
 | 11 | `forest-confusion.svg` | Matplotlib vector cells from `results/random_forest_confusion_matrices.csv`. Percentages and color intensity are normalized within each actual outcome. |
 | 12 | `class-weighting-recall.svg` | Matplotlib from `results/class_weighting_summary.csv`. |
 | 14 | `fixed-recall-outreach.svg` | Matplotlib from saved forest scores in `results/validation_oof_probabilities.csv`. |
-| 9 | Shared `held_out_accuracy_comparison.svg` | Matplotlib export from [the visual experiments notebook](../notebooks/04_person_b_visual_experiments.ipynb), using `results/model_comparison.csv`. The deck uses the checked-in notebook figure. |
 | 2, 3, 5–7, 13, 15 | Timeline, bars, workflows and tables | Native Typst in `content/content.typ` and `layouts/metropolis.typ`. Numerical summaries draw on the training outcome distribution, feature-subset results, frozen split and class-weighting results. |
 
 The deck's external graphics are vector SVGs. Typst renders its native diagrams

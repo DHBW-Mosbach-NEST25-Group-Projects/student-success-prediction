@@ -3,32 +3,32 @@
 
 #let title-slide = metropolis-title-slide.with(config: config-common(freeze-slide-counter: false))
 
-#let diagram-step(body) = block(
+#let diagram-step(inset: 10pt, height: auto, body) = block(
   width: 100%,
+  height: height,
   fill: rgb("#e7f2ef"),
-  inset: 10pt,
+  inset: inset,
   radius: 3pt,
-  align(center, body),
+  align(center + horizon, body),
 )
 
 #let diagram-arrow(body) = text(fill: rgb("#164c42"), weight: "bold", body)
 
-#let feature-timeline(enrollment, semester) = align(center, block(width: 92%, [
-  #let accent = rgb("#eb811b")
+#let feature-timeline(enrollment, semester) = align(center, block(width: 100%, [
   #grid(
     columns: (1fr, 1fr),
-    column-gutter: 1.5em,
-    row-gutter: 0.45em,
-    text(weight: "bold", fill: rgb("#6a45a0"), enrollment.at(0)),
-    text(weight: "bold", fill: rgb("#007267"), semester.at(0)),
+    column-gutter: 1.4em,
+    row-gutter: 0.85em,
+    text(size: 1.1em, weight: "bold", fill: rgb("#6a45a0"), enrollment.at(0)),
+    text(size: 1.1em, weight: "bold", fill: rgb("#00685d"), semester.at(0)),
     grid.cell(colspan: 2, grid(
       columns: (1fr, auto),
       align: horizon,
-      line(length: 100%, stroke: 1.5pt + accent),
-      text(fill: accent, weight: "bold")[›],
+      line(length: 100%, stroke: 1.5pt + rgb("#23373b")),
+      text(fill: rgb("#23373b"), weight: "bold")[›],
     )),
-    enrollment.at(1),
-    semester.at(1),
+    diagram-step(inset: (x: 10pt, y: 17pt), enrollment.at(1)),
+    diagram-step(inset: (x: 10pt, y: 17pt), semester.at(1)),
   )
 ]))
 
@@ -38,13 +38,15 @@
 
 #let deck(title: [], subtitle: [], institution: [], body) = {
   let notes-only = sys.inputs.at("notes", default: "false") == "true"
+  set text(font: "DejaVu Sans")
   show: metropolis-theme.with(
     footer-right: slide-number,
     config-common(
+      show-strong-with-alert: false,
       show-only-notes: notes-only,
       notes-fn: notes.with(
         header: self => pad(x: 32pt, y: 16pt, {
-          set text(fill: self.colors.neutral-lightest)
+          set text(size: 18pt, fill: self.colors.neutral-lightest)
           grid(
             columns: (1fr, auto),
             column-gutter: 12pt,
@@ -57,7 +59,7 @@
           )
         }),
         note-setting: note => pad(x: 48pt, {
-          set text(size: 20pt)
+          set text(size: 18pt)
           set par(leading: 0.5em, spacing: 0.8em)
           note
         }),
