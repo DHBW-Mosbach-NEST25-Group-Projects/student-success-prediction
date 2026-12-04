@@ -1,5 +1,45 @@
 # Evaluation protocol and results
 
+## Principal findings
+
+The project asks how much better we can predict a student's recorded outcome
+after the first semester than at enrollment. For the two model families tested,
+the later information improves overall accuracy and the ranking of eventual
+dropouts. The strength of that improvement depends on which outcome we want to
+identify.
+
+- **Additional information.** Held-out accuracy rises from 57.5% to 71.4% for
+  Logistic Regression (+13.9 percentage points) and from 56.0% to 70.4% for
+  Random Forest (+14.4 points). This measures the gain from adding first-semester
+  features on the same 885 students. Macro-F1, which gives each class equal
+  weight, also rises by about 0.15. Both comparisons use one internal holdout.
+  [Held-out accuracy figure](../figures/random_forest/visual_experiments/held_out_accuracy_comparison.svg)
+- **Information versus number of students.** In cross-validation, both
+  first-semester models fitted on 350 students reach 67.7–68.4% accuracy.
+  Both enrollment-only models fitted on 2,800 reach 57.8–60.0%. The learning
+  curves show that adding student records with the same enrollment fields did
+  less to improve prediction within these tested sizes and configurations.
+  [Learning curves](#learning-curves)
+- **Complexity and generalization.** Random Forest classifies every training
+  student correctly, yet Logistic Regression scores slightly higher on both
+  holdout comparisons. The forest has the capacity to fit the training rows,
+  but the train–validation gaps show how much of that fit fails to generalize.
+  The small holdout differences leave the relative ranking of the model families
+  uncertain. [Generalization results](#generalization-across-the-two-prediction-moments)
+- **Practical workload.** At about 80% dropout recall, first-semester inputs
+  reduce false positives from 1,135 to 511 for Logistic Regression (55%) and
+  from 1,248 to 501 for Random Forest (60%). Better discrimination translates
+  into fewer contacts at similar recall. Cutoffs were chosen and assessed on the
+  same out-of-fold predictions, so these counts illustrate the trade-off
+  retrospectively. [Support scenarios](#dropout-ranking-for-hypothetical-student-support)
+- **Limits by outcome.** Even after the first semester, held-out Enrolled recall
+  reaches only 20.1% and 23.9%. Overall gains can mask a class the models still
+  miss. Early academic profiles overlap across groups, but the error analysis
+  cannot determine why individual students were misclassified.
+  [Class and error analysis](#what-changed-for-individual-students)
+
+The sections below give the evaluation protocol and supporting investigations.
+
 ## Design
 
 The project predicts the retrospective recorded outcome `Dropout`, `Enrolled` or
@@ -69,9 +109,9 @@ at enrollment and from .620 to .615 after semester one. The smaller gap
 shows how much training fit the leaf-size limit removes. Improvement on
 unseen students would require a higher validation score.
 
-Additional academic features give the models information about progress.
-Between depth and leaf limits, regularization controls how fine a partition
-each tree can fit. Ensembling averages probabilities from diverse trees
+The academic features supply new measurements of student progress. Depth and
+leaf limits control how finely a tree can partition its inputs. Ensembling
+averages probabilities from diverse trees
 and can make predictions less sensitive to individual trees. On the existing
 one-fold stabilization experiment, validation macro-F1 rises from .534 with
 one tree to .598 with 20, while disagreement with the full forest drops from
@@ -102,19 +142,19 @@ constraints or the number of trees voting.
 | Random Forest | Enrollment | 55.4% → 57.8% | 44.6 → 42.2 pp |
 | Random Forest | First semester | 68.4% → 71.2% | 31.6 → 28.8 pp |
 
+The bands show one sample standard deviation above and below each mean
+validation score across the five folds. They describe the spread of these
+scores. Confidence intervals and mathematical estimator variance would require
+different analyses.
+
 Validation improves from the smallest to the largest subset in all four
 configurations. The final increment of 700 students moves mean validation
 accuracy by 0.7 and 0.5 percentage points for the enrollment models and by
-about 0.1 point in either direction for the first-semester models. The
-enrollment curves leave room for modest gains from more records. The
-first-semester curves provide little evidence of further gains near the
-largest tested size. Both first-semester models already outperform both
-enrollment models at 350 versus 2,800 training students. The comparison
-points to the available information as a larger constraint over the sizes
-tested. Logistic Regression’s gaps shrink substantially with data. The
-forests’ near-perfect training fit and persistent gaps show that capacity
-to fit the training data was already ample. These curves cannot establish
-what would happen at much larger sizes or in later cohorts.
+about 0.1 point in either direction for the first-semester models. Logistic
+Regression’s train–validation gaps shrink substantially as it sees more students.
+The forests’ near-perfect training fit and persistent gaps show that capacity
+to fit the training data was already ample. These curves cannot establish what
+would happen at much larger sizes or in later cohorts.
 See the [learning curves](../figures/random_forest/visual_experiments/learning_curves.svg)
 and [fold-level accuracy](../results/learning_curve_accuracy.csv).
 
@@ -141,7 +181,10 @@ a random non-dropout, counting ties as half a win. With semester-one inputs,
 ROC-AUC rises from .747 to .874 for Logistic Regression and .720 to .865 for
 Random Forest. The curves show improved separation over a wide range of
 thresholds, including both examples below.
-See the [precision–recall and ROC curves](../figures/random_forest/visual_experiments/dropout_threshold_tradeoffs.svg).
+The curves summarize discrimination across thresholds. The outreach comparison
+shows how many students are flagged at each selected threshold.
+See the [precision–recall and ROC curves](../figures/random_forest/visual_experiments/dropout_threshold_tradeoffs.svg)
+and [outreach comparison](../figures/random_forest/visual_experiments/dropout_support_scenarios.svg).
 
 | Illustrative objective | Model | Inputs | Cutoff (score ≥) | Flagged | TP | FP | Precision | Recall |
 |---|---|---|---:|---:|---:|---:|---:|---:|
@@ -208,7 +251,7 @@ was correct for 66 students and only Random Forest for 57. Among actual
 Dropouts these counts were 31 and 14, while among Enrolled students they
 were 18 and 24. See the [paired correctness figure](../figures/random_forest/visual_experiments/student_correctness_transitions.svg).
 
-### Why is Enrolled difficult?
+### Early academic profiles in Enrolled errors
 
 The Enrolled error distributions build on Person A’s EDA and the demo’s
 group medians by showing the spread within each prediction group. For this
@@ -275,6 +318,24 @@ result establishes that approving an additional unit causes graduation. Large
 one-hot coefficients can represent small categories, so the plots should not be
 used to rank demographic groups or infer sensitive-attribute effects.
 
+## Presentation and viva preparation
+
+- **Main presentation.** Start with [held-out accuracy](../figures/random_forest/visual_experiments/held_out_accuracy_comparison.svg)
+  to answer the research question. Use the learning curves to show what adding
+  students changed in each model, then the outreach comparison to show how the
+  ranking changes workload and yield. State the Enrolled recall figures
+  alongside overall performance.
+- **Backup slides.** Keep the [macro-F1 comparison](../figures/random_forest/visual_experiments/held_out_model_comparison.svg)
+  and class results for metric and error questions, the PR and ROC curves for
+  cutoff questions, and the [depth comparison](../figures/random_forest/visual_experiments/complexity_and_generalization.svg)
+  for questions about overfitting. Use the Enrolled distributions to show overlap
+  across profiles.
+- **Individual viva.** Be ready to explain the frozen holdout and training-only
+  folds, the leaf-size experiment where the gap and validation score both fell,
+  and the difference between ranking, choosing a cutoff and evaluating an
+  intervention. The feature-subset and ensemble experiments provide examples
+  for questions about feature information and averaging predictions.
+
 ## Reproduction
 
 ```bash
@@ -290,11 +351,11 @@ PYTHONPATH=src python -m pytest -q
 python app/verify_prediction_parity.py
 ```
 
-The visual notebook reads the committed OOF scores, holdout predictions and
-selection results. It writes the five-fold learning accuracy CSV and exports
-figures as PNG and SVG. Rebuild the OOF input when the saved pipelines change
-with `python app/build_validation_probabilities.py`. The new comparisons
-use fixed configurations and fit only within the frozen training set.
+The visual notebook reads the committed OOF scores, holdout predictions,
+selection results and five-fold learning accuracy CSV. It exports figures as
+PNG and SVG. Set `refit_learning_curves = True` in the learning-curve cell only
+to rebuild that CSV using the original training-only refits. Rebuild the OOF
+input when the saved pipelines change with `python app/build_validation_probabilities.py`.
 
 The report-regeneration and coefficient commands load persisted pipelines; they do
 not refit or tune the four principal models. `src/train_logistic_regression.py`

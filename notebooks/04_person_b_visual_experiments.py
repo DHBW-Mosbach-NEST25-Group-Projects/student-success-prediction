@@ -24,6 +24,7 @@
 
 # %%
 import sys
+from itertools import product
 from pathlib import Path
 
 import joblib
@@ -408,6 +409,10 @@ display(pd.DataFrame(path_summary).round(3))
 predictions = pd.read_csv(results / "held_out_predictions.csv")
 scenarios = ["enrollment_only", "first_semester"]
 models = ["Logistic Regression", "Random Forest"]
+scenario_styles = {
+    "enrollment_only": ("Enrollment", "#6a45a0"),
+    "first_semester": ("First semester", "#007267"),
+}
 transitions = {}
 transitions_by_class = []
 first_semester_correct = {}
@@ -553,6 +558,12 @@ plt.show()
 display(pd.DataFrame(profiles).set_index(["Model", "Group"]).round(2))
 
 # %% [markdown]
+# First-semester Enrolled recall remains below 24% on the holdout. In the
+# separate OOF analysis, the approval counts shift across prediction groups,
+# while grades overlap even among students with approvals. These groups describe
+# errors made by models that use both inputs. They cannot establish why a
+# student was misclassified.
+#
 # ## F. How do training fit, validation and holdout performance compare?
 #
 # These figures read the saved holdout comparison and five-fold training-only
@@ -589,6 +600,28 @@ ax.set_title("Additional information matters more than model choice", fontsize=1
 export_figure(fig, "held_out_model_comparison")
 plt.show()
 
+heldout_accuracy = comparisons.loc[comparisons["split"].eq("test")].pivot(
+    index="model", columns="scenario", values="accuracy"
+).loc[models, scenarios]
+accuracy_gain = heldout_accuracy.diff(axis=1).iloc[:, 1]
+
+fig, ax = plt.subplots(figsize=(9.5, 3.9), layout="constrained")
+for offset, (scenario, (label, color)) in zip([-0.16, 0.16], scenario_styles.items()):
+    values = heldout_accuracy[scenario]
+    bars = ax.barh(positions + offset, values, height=0.28, color=color, label=label)
+    ax.bar_label(bars, labels=[f"{value:.1%}" for value in values], padding=5, fontsize=11)
+for position, gain in zip(positions, accuracy_gain):
+    ax.text(0.91, position, f"+{100 * gain:.1f} pp", ha="center", va="center",
+            color="#007267", fontweight="bold")
+ax.set(xlabel="Share of 885 held-out students classified correctly",
+       xlim=(0, 1), ylim=(1.42, -0.42), yticks=positions, yticklabels=models,
+       xticks=np.linspace(0, 1, 6))
+ax.xaxis.set_major_formatter(PercentFormatter(1))
+fig.legend(*ax.get_legend_handles_labels(), loc="outside lower center", ncols=2, frameon=False)
+ax.set_title("First-semester inputs raise accuracy by about 14 percentage points", pad=12)
+export_figure(fig, "held_out_accuracy_comparison")
+plt.show()
+
 complexity = forest_search.loc[
     forest_search["param_classifier__min_samples_leaf"].eq(1)
     & forest_search["param_classifier__max_features"].eq("0.5")
@@ -621,31 +654,32 @@ export_figure(fig, "complexity_and_generalization")
 plt.show()
 
 # %% [markdown]
-# Logistic Regression scores slightly higher in both held-out scenarios.
-# The paired gaps are descriptive. The comparison does not estimate uncertainty
-# or establish a general ranking of model families.
+# Accuracy rises by 13.9 and 14.4 percentage points with first-semester inputs.
+# Logistic Regression leads by only 1.5 and 1.0 points at the two moments on this
+# holdout, despite the forests fitting every training label correctly. Macro-F1
+# gives each class equal weight and shows a similar improvement with the new
+# features. One holdout provides a descriptive comparison of these configurations.
 #
-# The depth plot shows stronger training fit with a larger generalization gap.
-# Mean validation macro-F1 still increases slightly from 10 to unlimited.
+# The depth plot shows stronger training fit with a larger generalization gap,
+# a sign of overfitting. Mean validation macro-F1 still increases slightly from
+# depth 10 to unlimited. A smaller gap alone gives no evidence that limiting
+# depth improves predictions on unseen students.
 #
 # ## G. How does accuracy change as the amount of training data grows?
 #
-# Refit clones of the four saved pipelines. All configurations use the same
+# The committed CSV records refits of the four saved pipelines using the same
 # five validation folds and the same nested, approximately class-stratified fit
-# subsets within each fold. The validation fold stays fixed as the fit subset
-# grows. Each clone fits its own preprocessing on its current subset.
+# subsets within each fold. Validation students stayed fixed as the fit subset
+# grew. Each clone fitted its own preprocessing on its current subset.
+# Enable refitting below only to rebuild the underlying fold scores.
 
 # %%
-pipelines = {
-    (name, scenario): joblib.load(
-        root / "artifacts" / f"{name.lower().replace(' ', '_')}_{scenario}.joblib"
-    )
-    for name in models for scenario in scenarios
-}
+refit_learning_curves = False
+learning_csv = results / "learning_curve_accuracy.csv"
 training_sizes = [350, 700, 1400, 2100, 2800]
 
 
-def learning_fold(fold, fit_positions, val_positions):
+def learning_fold(fold, fit_positions, val_positions, pipelines):
     records = []
     fit_ids = train_rows[fit_positions]
     val_ids = train_rows[val_positions]
@@ -665,36 +699,50 @@ def learning_fold(fold, fit_positions, val_positions):
     return records
 
 
-with threadpool_limits(limits=1), joblib.Parallel(n_jobs=4, prefer="threads") as parallel:
-    fold_records = parallel(
-        joblib.delayed(learning_fold)(fold, fit_positions, val_positions)
-        for fold, (fit_positions, val_positions) in enumerate(cv.split(X_train, y_train), start=1)
-    )
-learning_scores = pd.DataFrame(record for records in fold_records for record in records)
-learning_scores = learning_scores.sort_values(["model", "scenario", "fit_students", "fold"])
-learning_scores.to_csv(results / "learning_curve_accuracy.csv", index=False, float_format="%.8f")
-learning_means = learning_scores.groupby(["model", "scenario", "fit_students"])[
-    ["training_accuracy", "validation_accuracy"]
-].mean()
-display(learning_means.round(3))
+if refit_learning_curves:
+    pipelines = {
+        (name, scenario): joblib.load(
+            root / "artifacts" / f"{name.lower().replace(' ', '_')}_{scenario}.joblib"
+        )
+        for name, scenario in product(models, scenarios)
+    }
+    with threadpool_limits(limits=1), joblib.Parallel(n_jobs=4, prefer="threads") as parallel:
+        fold_records = parallel(
+            joblib.delayed(learning_fold)(fold, fit_positions, val_positions, pipelines)
+            for fold, (fit_positions, val_positions) in enumerate(cv.split(X_train, y_train), start=1)
+        )
+    learning_scores = pd.DataFrame(record for records in fold_records for record in records)
+    learning_scores = learning_scores.sort_values(["model", "scenario", "fit_students", "fold"])
+    learning_scores.to_csv(learning_csv, index=False, float_format="%.8f")
 
-scenario_styles = {
-    "enrollment_only": ("Enrollment", "#6a45a0"),
-    "first_semester": ("First semester", "#007267"),
-}
-fig, axes = plt.subplots(1, 2, figsize=(10, 4.3), sharey=True, layout="constrained")
+learning_scores = pd.read_csv(learning_csv)
+learning_summary = learning_scores.groupby(["model", "scenario", "fit_students"]).agg(
+    training_mean=("training_accuracy", "mean"),
+    validation_mean=("validation_accuracy", "mean"),
+    validation_sd=("validation_accuracy", "std"),
+)
+display(learning_summary.round(3))
+
+fig, axes = plt.subplots(1, 2, figsize=(10.5, 4.8), sharey=True, layout="constrained")
 for ax, name in zip(axes, models):
     for scenario, (label, color) in scenario_styles.items():
-        scores = learning_means.loc[name, scenario]
-        ax.plot(scores.index, scores["training_accuracy"], "o--", color=color, label=f"{label} train")
-        ax.plot(scores.index, scores["validation_accuracy"], "s-", color=color, label=f"{label} validation")
-    ax.set(title=name, xlabel="Students used to fit each fold", xticks=training_sizes, ylim=(0.45, 1.025))
+        scores = learning_summary.loc[name, scenario]
+        mean = scores["validation_mean"]
+        sd = scores["validation_sd"]
+        ax.fill_between(scores.index, mean - sd, mean + sd, color=color, alpha=0.14)
+        ax.plot(scores.index, scores["training_mean"], "o--", color=color, alpha=0.65,
+                markersize=4, label=f"{label} training")
+        ax.plot(scores.index, mean, "s-", color=color, linewidth=2.2, markersize=5,
+                label=f"{label} validation")
+    ax.set(title=name, xlabel="Training students per fold", xticks=training_sizes,
+           xticklabels=[f"{size:,}" for size in training_sizes], ylim=(0.49, 1.025))
 axes[0].set_ylabel("Mean accuracy across five folds")
 axes[0].yaxis.set_major_formatter(PercentFormatter(1))
-axes[1].text(0.5, 0.9, "Both training curves overlap at ≈100%",
+axes[1].text(0.5, 0.88, "Both training curves overlap near 100%",
              transform=axes[1].transAxes, ha="center", color="0.35", fontsize=10)
-fig.legend(*axes[0].get_legend_handles_labels(), loc="outside lower center", ncols=2, frameon=False)
-fig.suptitle("Learning curves for fixed model configurations")
+fig.legend(*axes[0].get_legend_handles_labels(), loc="outside lower center", ncols=2,
+           title="Shading shows ±1 validation standard deviation across folds", frameon=False)
+fig.suptitle("Training on 350 students with first-semester inputs beats 2,800 at enrollment")
 export_figure(fig, "learning_curves")
 plt.show()
 
@@ -704,7 +752,9 @@ plt.show()
 # more training students narrows the Logistic Regression gap considerably.
 # The forest still fits nearly perfectly while its validation accuracy rises
 # modestly. The first-semester validation scores are nearly flat over the final
-# 700 students. The size experiment keeps the tree settings and count fixed.
+# 700 students. This compares the two feature sets over the tested sizes with
+# fixed pipelines. The shaded bands describe the spread of the five validation
+# scores. They are neither confidence intervals nor estimates of estimator variance.
 #
 # ## H. How many eventual dropouts can a support team flag?
 #
@@ -730,7 +780,7 @@ capacity = len(train_rows) // 4
 operating_points = []
 auc_scores = []
 fig, (ax_pr, ax_roc) = plt.subplots(1, 2, figsize=(10.5, 5), layout="constrained")
-for name, scenario in pipelines:
+for name, scenario in product(models, scenarios):
     scores = validation.loc[validation["model"].eq(name) & validation["scenario"].eq(scenario)]
     is_dropout = scores["actual"].eq("Dropout")
     dropout_score = scores["p_Dropout"]
@@ -785,12 +835,44 @@ plt.show()
 
 print(f"{positives:,} actual dropouts among {len(train_rows):,} students. Capacity: {capacity} contacts.")
 display(pd.DataFrame(auc_scores).pivot(index="Model", columns="Inputs", values="ROC-AUC").round(3))
-display(pd.DataFrame(operating_points).set_index(["Model", "Inputs", "Objective"]).round(5))
+operating_table = pd.DataFrame(operating_points)
+display(operating_table.set_index(["Model", "Inputs", "Objective"]).round(5))
+
+fig, axes = plt.subplots(1, 2, figsize=(13.2, 4.5), sharex=True, sharey=True, layout="constrained")
+rows = [0, 0.75, 1.9, 2.65]
+timing_labels = ["Enrollment", "First semester"] * len(models)
+for ax, (objective, points), title in zip(
+    axes, operating_table.groupby("Objective", sort=False),
+    ["Fewer contacts at about 80% recall", "More dropouts found within 25% capacity"],
+):
+    tp_bars = ax.barh(rows, points["TP"], height=0.54, color="#007267", label="Eventual dropouts flagged")
+    fp_bars = ax.barh(rows, points["FP"], left=points["TP"], height=0.54,
+                      color="#5e4b85", label="Other students flagged")
+    for bars in (tp_bars, fp_bars):
+        ax.bar_label(bars, label_type="center", fmt="{:,.0f}", color="white", fontsize=10)
+    ax.set(title=title, xlabel="Students flagged", xlim=(0, 2300), ylim=(3.05, -0.4),
+           xticks=[0, 500, 1000, 1500, 2000], xticklabels=["0", "500", "1,000", "1,500", "2,000"])
+    ax.xaxis.grid(True, color="0.9")
+    ax.set_axisbelow(True)
+axes[0].set_yticks(rows, [f"{name} · {timing}" for name, timing in
+                         zip(np.repeat(models, len(scenarios)), timing_labels)], fontsize=10)
+axes[1].axvline(capacity, color="0.25", linestyle="--", linewidth=1.2)
+axes[1].text(capacity + 65, 1.32, f"{capacity:,} contact limit",
+             color="0.25", va="center", fontsize=10)
+fig.suptitle("First-semester scores improve both hypothetical outreach scenarios")
+fig.legend(*axes[0].get_legend_handles_labels(), loc="outside lower center", ncols=2,
+           title=f"Illustrative out-of-fold results for {len(train_rows):,} students. "
+                 "Cutoffs were chosen and evaluated on these same scores.",
+           frameon=False, fontsize=11)
+export_figure(fig, "dropout_support_scenarios")
+plt.show()
 
 # %% [markdown]
-# The curves show a better Dropout ranking with first-semester inputs. At
-# similar recall near 80%, the first-semester scores flag over 600 fewer
-# non-dropouts in either model. Under the contact ceiling they flag 171 more
+# ROC-AUC summarizes how well each model ranks eventual dropouts ahead of other
+# students. The bar chart shows the workload and yield at two particular
+# cutoffs. At similar recall near 80%, first-semester scores flag 55% fewer
+# non-dropouts for Logistic Regression and 60% fewer for Random Forest. Under
+# the contact ceiling they flag 171 more
 # eventual dropouts for Logistic Regression and 209 more for Random Forest.
 # The rounded forest scores leave 21 and 15 slots unused because accepting
 # the next tied group would exceed the cap. The data cannot tell us whether
