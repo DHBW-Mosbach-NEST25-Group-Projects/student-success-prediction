@@ -16,7 +16,7 @@ Each owner commits their own work, documents their contributions in GitHub and t
 - [ ] Live deployment (15 marks). Public link opens in a signed-out session and returns predictions.
 - [x] Ownership and viva (15 marks). Contributors, responsibilities and speaker roles are documented in GitHub and slides; individual rehearsal remains required.
 - [x] GitHub contains clean code, the preprocessed dataset, a structured README and reproducible commands.
-- [x] Deck source contains 11 main slides (within the 15-slide maximum); final timing rehearsal remains required.
+- [x] Deck source contains 12 main slides (within the 15-slide maximum). Final timing rehearsal remains required.
 
 **Outstanding final checks:** Person C must verify signed-out deployment; the team
 must confirm whether the 12-minute session includes Q&A, rehearse against that

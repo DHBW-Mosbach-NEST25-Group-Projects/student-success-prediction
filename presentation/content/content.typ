@@ -15,48 +15,46 @@
   institution: text(size: 19pt, institution),
 )
 #speaker-note[
-  *Sahil · 0:00–0:12 (0:12)*
+  *Sahil · 0:00–0:10 (0:10)*
 
-  Hi, I'm Sahil. Fabian, Mohamed and I asked what we gain by waiting a semester to predict student outcomes.
+  How much better can we predict student outcomes with first-semester information than with enrollment information alone?
 ]
 
-== What changes after semester one?
+== Earlier prediction or better information?
 
-How much better can we predict recorded degree outcomes if we wait for first-semester results?
-
-#align(center, image("../assets/feature-timing.svg", width: 95%, alt: "Enrollment and semester-one prediction cutoffs."))
+#align(center, image("../assets/feature-timing.svg", width: 95%, alt: "Enrollment and semester-one prediction cutoffs. Later information is excluded."))
 #grid(columns: (1fr, 1fr), gutter: 1.2em,
-  [*18 inputs* \ Program, admission grade, age \ Potentially earlier support],
-  [*24 inputs* \ Adds six measures of academic progress \ More evidence, potentially less time to act],
+  [*18 inputs* \ Program, admission grade, age \ Earliest prediction],
+  [*24 inputs* \ Adds six measures of academic progress \ More information at a later cutoff],
 )
 
 #speaker-note[
-  *Sahil · 0:12–0:52 (0:40)*
+  *Sahil · 0:10–0:45 (0:35)*
 
-  At enrollment, advisers could reach out sooner. After a semester we have grades and passed units, but potentially less time to help. We can compare prediction performance. Without individual withdrawal dates, we can't tell who would still be reachable.
-
-  Using grades from after the cutoff would leak future information. We also dropped fields with unclear timing, like fee status.
+  _[Trace the two cutoffs.]_ At enrollment we have things like the program and admission grade. A semester later we can see grades and units passed. That gives the model more evidence, but waiting may leave less time to offer support. We don't know who would still be reachable. We excluded second-semester results and fields with unclear timing, like fee status. Otherwise we could leak information we wouldn't have at prediction time.
 ]
 
-== The smallest class still counts equally
+== Accuracy alone can be misleading
 
 #grid(columns: (3fr, 2fr), gutter: 1em, align: horizon,
   image("/figures/eda/01_outcome_distribution.png", width: 100%, alt: "Training outcomes: 1,137 Dropout, 635 Enrolled, 1,767 Graduate."),
   [
-    *4,424 students* from one higher education institution, labeled at the end of the normal program duration.
+    *4,424 students* from one higher education institution.
 
-    *Macro-F1* averages the three class F1 scores equally. Each class F1 balances precision and recall.
+    *49.9% held-out accuracy* by predicting Graduate for everyone.
+
+    *Macro-F1* gives all three outcomes equal weight.
 
     #text(size: 0.65em)[#link("https://doi.org/10.24432/C5MC89")[Realinho et al. (2021), UCI], CC BY 4.0.]
   ],
 )
 
 #speaker-note[
-  *Sahil · 0:52–1:37 (0:45)*
+  *Sahil · 0:45–1:25 (0:40)*
 
-  We got the data from UCI, cleaned up the column names and checked for missing values and duplicates. We found neither. We kept real zeros, like zero units passed.
+  UCI records whether each student dropped out, graduated or was still enrolled at the normal program duration. We checked for missing values and duplicates and kept meaningful zeros, like zero units passed.
 
-  _[Point to the training counts.]_ Calling everyone Graduate would get about half the labels right while missing two whole groups. Macro-F1 gives each outcome an equal vote, so missing the smaller Enrolled group matters when we compare models.
+  _[Point to the class counts.]_ Graduate is the largest group. Predicting it for everyone gets about half the held-out labels right and misses both other groups entirely. F1 balances how often a class prediction is right with how many actual members it catches. Macro-F1 averages those three scores equally.
 ]
 
 == Passed units show a signal, with overlap
@@ -73,9 +71,11 @@ How much better can we predict recorded degree outcomes if we wait for first-sem
 )
 
 #speaker-note[
-  *Sahil · 1:37–2:12 (0:35)*
+  *Sahil · 1:25–2:00 (0:35)*
 
-  _[Point to the medians, then the overlapping boxes.]_ Students who dropped out typically passed fewer units. Around five or six units, you can find both Enrolled and Graduate students, so one cutoff would mix those groups. We picked two measures up front: units for how much a student passed, and grade for how well they did.
+  _[Point to the medians and the overlapping boxes.]_ In the training data, students who dropped out typically passed fewer units. Around five or six units, we find both Enrolled and Graduate students. That overlap gives us a reason to watch for confusion between those groups later.
+
+  We picked two measures to test together. Passed units tell us how much a student completed. Average grade tells us how well they did.
 ]
 
 == Two measures recover about 80% of the CV gain
@@ -93,17 +93,17 @@ Fixed Logistic Regression · Mean validation macro-F1
   diagram-step([*0.615* \ Add remaining four measures]),
 )
 
-Five-fold cross-validation · Rotate which group is scored, then average the scores
+Five-fold cross-validation on training students
 
 #speaker-note[
-  *Sahil · 2:12–3:02 (0:50)*
+  *Sahil · 2:00–2:40 (0:40)*
 
-  Logistic Regression gives each outcome a weighted sum. The highest score wins, with a linear boundary where top scores tie. One-hot encoding gives each program a flag so its code can't imply an order.
+  Logistic Regression learns a weighted score for each outcome and picks the highest. We kept its settings and the five groups of students fixed, so the input set was the thing we changed. In each round we fit on four groups and score the fifth.
 
-  We fit on four groups and score the fifth, rotating through the same five groups for each input set. _[Trace the gains.]_ The first jump tells us what the pair adds together. Fabian, how did we check how well the models generalize?
+  _[Trace the two gains.]_ The pair recovers about 80 percent of the full validation gain in this comparison. That share depends on what we added together and what was already in the model. Fabian, how did we check how well these models generalize?
 ]
 
-== Same students, two stages of evaluation
+== How do we ensure a fair comparison?
 
 One stratified split · Same students for both models and both input sets
 
@@ -127,125 +127,130 @@ One stratified split · Same students for both models and both input sets
 Within each CV round, fit preprocessing and the model on the four training folds.
 
 #speaker-note[
-  *Fabian · 3:02–3:45 (0:43)*
+  *Fabian · 2:40–3:20 (0:40)*
 
-  _[Trace both rows.]_ We match students so one model can't get an easier group. Stratifying keeps the class proportions similar.
+  _[Trace the two rows.]_ Using the same students gives every configuration the same test. Stratifying keeps rare outcomes represented in similar proportions. We compare features and tune the forest by rotating the validation fold inside the development set.
 
-  Scaling makes the Logistic Regression penalty comparable across numeric inputs. Each fit learns the scales from its training rows, so validation rows can't influence them. CV guides our choices. After refitting, the holdout checks the final pipelines on students we haven't used.
+  Each fit learns its preprocessing there too. For example, scaling uses averages from the four fit folds, so the fifth group's measurements can't influence the fit. After picking the settings, we refit on all development students and score once on the frozen holdout.
 ]
 
-== Random Forest · More depth widens the gap
+== Deeper trees improve training fit much more
 
-#align(center, image(visuals + "complexity_and_generalization.svg", width: 71%, alt: "Random Forest depth sweep. With the minimum leaf size and candidate feature fraction fixed, training macro-F1 reaches 1.000 at unlimited depth and validation improves by 0.004 over depth 10."))
-#align(center)[#text(size: 0.8em)[
-  *Selected* · 100 trees fixed before search · Unlimited depth · Min. leaf size 1 · 50% of encoded features per split
+#align(center, image(visuals + "complexity_and_generalization.svg", width: 79%, alt: "First-semester Random Forest depth sweep. At depth 10, training macro-F1 is 0.888 and validation is 0.616. With unlimited depth, training rises to 1.000 and validation to 0.620."))
+#align(center)[#text(size: 0.77em)[
+  *Selected by mean validation macro-F1* · 100 trees · Unlimited depth
 ]]
 
 #speaker-note[
-  *Fabian · 3:45–4:41 (0:56)*
+  *Fabian · 3:20–4:15 (0:55)*
 
-  A tree might split at two passed units, then split again on admission grade. Scaling preserves those splits. More depth makes finer partitions. That can reduce bias from oversimplifying, but a tree can also overfit by learning noise.
+  A tree splits students into groups, say by units passed, then splits those groups again. Each tree trains on a sample drawn with replacement and considers random candidate features at every split. That gives us different trees. The forest averages their class probabilities and picks the highest.
 
-  _[Point to the two curves.]_ For this forest, the gap grows, but validation still edges up. We chose the settings with the best mean validation score. A smaller gap can still come with worse predictions. Now let's keep the trees deep and average more of them.
+  _[Trace depth 10 to unlimited.]_ Deeper trees can capture finer patterns, including noise. That's the bias–variance trade-off. Flexibility helps capture structure, and averaging makes the forest less sensitive to individual trees. Here the training score climbs to one, while validation gains just 0.004. We picked unlimited depth for its highest mean validation score. Depth ten had a smaller gap and slightly worse validation performance.
 ]
 
-== More trees stabilize predictions
+== First-semester inputs add about 14 percentage points
 
-#align(center, image(visuals + "ensemble_stabilization.svg", width: 98%, alt: "On one validation fold, mean macro-F1 levels off around 0.60, while mean label disagreement with the full forest drops from 8.2 percent at 20 trees to 4.0 percent at 50 trees."))
-#align(center)[One validation fold · 100 random orderings of the same fitted forest]
+#align(center, image(visuals + "held_out_accuracy_comparison.svg", width: 98%, alt: "Held-out accuracy rises from 57.5% to 71.4% for Logistic Regression, and from 56.0% to 70.4% for Random Forest."))
+#align(center)[#text(size: 0.85em)[Graduate-only benchmark · *49.9% accuracy*]]
 
 #speaker-note[
-  *Fabian · 4:41–5:37 (0:56)*
+  *Fabian · 4:15–5:00 (0:45)*
 
-  Bootstrap samples draw students with replacement. Each split also gets random candidate features. Those choices diversify the trees, so averaging their class probabilities reduces the influence of any one tree. That's the variance side of the trade-off. We keep flexible trees and average out some variability.
+  _[Point to each pair of bars.]_ On the same 885 held-out students, both models gain about fourteen percentage points when we add first-semester information. Macro-F1 goes up by about 0.15 for both, so we see the same pattern when we give the classes equal weight.
 
-  _[Point left, then right.]_ We shuffled the same fitted trees and averaged progressively more. From twenty to fifty, macro-F1 is almost flat, while disagreement with the full forest roughly halves. At a hundred it must reach zero. Neither plot directly estimates variance across independently sampled training datasets.
+  Switching algorithms changes how the model combines inputs. Adding semester results gives it direct evidence of academic progress. The gain from that extra information is much larger here. The small differences between the algorithms leave their relative ranking uncertain.
 ]
 
-== Semester-one data adds about 0.15 macro-F1
+== First-semester inputs win with one eighth of the data
 
-#align(center, image(visuals + "held_out_model_comparison.svg", width: 94%, alt: "Held-out macro-F1 rises from 0.455 to 0.604 for Logistic Regression, and from 0.447 to 0.602 for Random Forest."))
-#align(center)[#text(size: 0.87em)[
-  *First-semester CV macro-F1* · Logistic Regression 0.615 · Random Forest 0.620
-]]
+#align(center, image(visuals + "learning_curves.svg", width: 99%, alt: "Five-fold accuracy by training size. Both first-semester models at 350 training students beat both enrollment models at 2,800. The Logistic Regression training–validation gap shrinks as training size increases, while a large gap persists for Random Forest."))
 
 #speaker-note[
-  *Fabian · 5:37–6:32 (0:55)*
+  *Fabian · 5:00–5:45 (0:45)*
 
-  _[Pause on the paired bars.]_ Switching algorithms changes how the inputs are combined. Adding features changes what the model can see. Grades and passes may help because they show academic performance more directly than the enrollment fields. The gains were substantial for both models. Their tiny differences also reflect choices like tuning only the forest.
+  A learning curve keeps the model settings fixed and changes how many students it learns from. Compare the solid green lines at 350 with the solid purple lines at 2,800. Both first-semester models score higher, even with one eighth as many training students.
 
-  The brief called for a Random Forest export. CV favored the first-semester forest, and its small lead over Logistic Regression may be optimistic because we tuned on those same folds. Mohamed, what do those similar test scores hide?
+  More data closes much of the Logistic Regression gap. The forest still fits training almost perfectly, with much lower validation accuracy. The bands show one standard deviation either side of the mean validation score across folds. These comparisons cover the sizes we tested. Mohamed, which students are still being missed?
 ]
 
-== Similar macro-F1, different errors
+== 70% accuracy still hides important errors
 
-#grid(columns: (1.17fr, 1fr), gutter: 0.8em, align: horizon,
+#grid(columns: (1.32fr, 1fr), gutter: 1em, align: horizon,
+  image("../assets/forest-confusion.svg", width: 100%, alt: "Rows are actual outcomes and columns are predicted outcomes. 38 of 159 Enrolled students are correctly identified. Of 284 Dropout students, 188 are correctly identified and 96 are missed."),
   [
-    #image("../assets/forest-confusion.svg", width: 100%, alt: "Held-out first-semester Random Forest confusion matrix. Of 159 Enrolled students, 38 were predicted Enrolled, 66 Graduate, and 55 Dropout. Of 284 Dropout students, 188 were correctly identified.")
-    #align(center)[#text(size: 0.8em)[Semester-one forest · *66 Enrolled → Graduate*]]
-  ],
-  [
-    *Held-out dropout metrics*
+    *38 of 159 Enrolled identified* \
+    24% Enrolled recall
 
-    #text(size: 0.8em)[
-      #table(
-        columns: (1.55fr, auto, auto),
-        inset: (x: 7pt, y: 5pt),
-        table.header([*Inputs · Model*], [*Precision*], [*Recall*]),
-        [Enrollment · LR], [0.560], [0.489],
-        [Enrollment · RF], [0.525], [0.518],
-        [Semester one · LR], [0.719], [*0.722*],
-        [Semester one · RF], [0.699], [*0.662*],
-      )
-      LR = Logistic Regression · RF = Random Forest
-    ]
+    *96 of 284 Dropouts missed* \
+    66% Dropout recall
   ],
 )
+#align(center)[#text(size: 0.85em)[First-semester Random Forest · 885 held-out students]]
 
 #speaker-note[
-  *Mohamed · 6:32–7:22 (0:50)*
+  *Mohamed · 5:45–6:30 (0:45)*
 
-  _[Point to the Enrolled row.]_ The forest got just 38 out of 159 right and most often mistook them for Graduates. The overlap in passed units could help explain that confusion. The matrix alone can't tell us.
+  _[Point across the Enrolled row.]_ Read the actual outcomes across each row. Only 38 of 159 Enrolled students are on the diagonal. That's recall: the share of the actual group we identify. The forest most often mistakes Enrolled students for Graduates. That fits the overlap in passed units Sahil showed. We can't tell from this matrix what caused individual errors.
 
-  _[Point to the last two recall values.]_ At semester one, Logistic Regression caught 17 more of the 284 Dropout students when each model picked its top class. That's higher recall. Its precision was also slightly higher, so a greater share of its flags were correct. Whether acting on those flags would actually help is a separate question.
+  _[Point to the Dropout row.]_ The forest also misses 96 eventual dropouts. Could we catch more of them, and how many of the students we flag would actually drop out? That second share is precision.
 ]
 
-== Thank you & Live demo
+== Better information means 60% fewer false alarms
+
+#align(center)[#text(size: 0.86em)[Random Forest · Illustrative 80% dropout recall target]]
+#align(center, image("../assets/fixed-recall-outreach.svg", width: 99%, alt: "Enrollment: 914 eventual dropouts and 1,248 other students flagged, 42.3% precision and 80.4% recall. First semester: 913 eventual dropouts and 501 other students flagged, 64.6% precision and 80.3% recall."))
+#align(center)[#text(size: 0.75em)[
+  Exploratory out-of-fold scores · 3,539 training students \
+  Cutoffs chosen and evaluated on the same pooled scores
+]]
+
+#speaker-note[
+  *Mohamed · 6:30–7:25 (0:55)*
+
+  So far the highest of three scores has picked the class. For outreach, we can flag anyone whose Dropout score crosses a cutoff. Lower it and we catch more eventual dropouts, but we can flag more other students too.
+
+  _[Compare the green segments, then the purple ones.]_ At roughly 80 percent recall, the green counts barely change. With semester results, the forest separates the groups better and flags about 60 percent fewer other students.
+
+  Each training student was scored by a fit that left them out. We used those same pooled scores to choose the cutoffs and count the flags. That's exploratory. We still don't know who could be reached or whether outreach would help.
+]
+
+== Live demonstration and conclusion
 
 #block(width: 100%, fill: rgb("#e7f2ef"), inset: 9pt, radius: 3pt)[
-  #text(size: 1.15em, fill: rgb("#164c42"))[*Live demo · Open Streamlit*] \
-  #text(size: 0.8em, link(demo-url)) \
-  #text(size: 0.8em)[Predict the Enrolled example, then change approved units from 1 to 4 and predict again.]
+  #text(size: 1.1em, fill: rgb("#164c42"))[*#link(demo-url)[Open the Streamlit app]*] \
+  #text(size: 0.85em)[Student Predictor · Compare prediction cutoffs · Random Forest · Student \#591]
 ]
 
-#text(size: 0.88em)[
-  *What we learned* \
-  Semester-one inputs helped much more than switching models. \
-  Deeper trees fit finer patterns. Averaging more trees stabilized predictions. \
-  Similar macro-F1 scores hid differences in who was missed.
+#text(size: 0.86em)[
+  *First-semester inputs gave the largest gain in our comparisons.* \
+  Deeper trees mainly improved training fit. More students helped less than better inputs. \
+  Better scores reduced false alarms at similar recall. Some outcomes remained hard to predict.
 ]
 
-#table(
-  columns: (1fr, 3fr),
-  [*Sahil*], [Data preparation, EDA, Logistic Regression and feature-subset analysis],
-  [*Fabian*], [Frozen split, metrics, tuning, model comparison and pipeline export],
-  [*Mohamed*], [Streamlit integration, deployment, prediction checks and error analysis],
-)
-
-#text(size: 0.8em)[*GitHub* #link(repo-url)]
+#text(size: 0.8em)[
+  #table(
+    columns: (0.85fr, 4fr),
+    inset: (x: 7pt, y: 4pt),
+    [*Sahil*], [Data preparation, EDA, Logistic Regression and feature-subset analysis],
+    [*Fabian*], [Frozen split, metrics, tuning, model comparison and pipeline export],
+    [*Mohamed*], [Streamlit integration, deployment, prediction checks and error analysis],
+  )
+  #link(repo-url)[GitHub repository]
+]
 
 #speaker-note[
-  *Mohamed · 7:22–8:50 (1:28)*
+  *Mohamed · 7:25–8:50 (1:25)*
 
-  Semester results helped more than switching models. Deeper trees fit finer patterns. Averaging made predictions steadier. Similar scores still hid who got missed.
+  _[0:00–0:35 · Switch to the preloaded Student Predictor. Use Compare prediction cutoffs, Random Forest and held-out student \#591. Keep inputs as recorded. Click Predict outcome.]_
 
-  _[Open Streamlit and load Enrolled. Submit and point to the result.]_ \
-  The app runs the saved forest pipeline on raw inputs. Enrolled is this example's recorded outcome.
+  This student's recorded outcome is Enrolled. The left pipeline sees enrollment data and picks Graduate at 69 percent. The right pipeline also sees semester results, including four of seven units passed, and picks Enrolled at 50 percent.
 
-  Now I'll change approved units from one to four. \
-  _[Submit again. Expected: Enrolled leads at 86% before the edit and Graduate at 49% after.]_
+  _[If the app stalls, return here and say the two outputs aloud. Allow roughly 30 seconds for the example and 20 seconds to close.]_
 
-  Different tree paths flipped the prediction. These scores are uncalibrated. This shows one model response. The holdout measures performance. We can't infer what the change would do to a real student. Thanks. We're happy to take questions.
+  We chose one example to show how the saved models respond. The scores are uncalibrated. The holdout gives us the overall comparison.
+
+  Semester results gave us the biggest gains. Deeper trees mostly helped on training data, and more enrollment records helped less than better inputs here. Better scores can reduce false alarms, but we still miss students. Thanks.
 
   *Q&A · 8:50–12:00 (3:10)*
 ]
