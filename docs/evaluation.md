@@ -478,16 +478,17 @@ relationships and the relative ranking of the model families remain uncertain.
 
 Use the [experiment catalog](experiment-catalog.md) to find the figures and data.
 
-- **Main presentation.** Use the depth and learning curves to distinguish
-  model flexibility from training sample size. Pair the held-out timing
-  comparison with the grouped permutation result in the speaker notes.
-  Follow the low held-out Enrolled recall with the training-only weighting
-  comparison, then use the illustrative Dropout workload to explain what
-  changes when a cutoff is applied to fitted scores.
-- **Supporting material.** Use the approved-units and grade example to explain
-  why grouped permutation losses can exceed the sum of individual losses.
-  Keep the full weighting results, PR and ROC curves, and fixed-capacity
-  scenario for follow-up questions. See the [presentation guide](../presentation/README.md#figure-reproduction-and-viva).
+- **Main presentation.** Start with prediction timing, outcome overlap and
+  the controlled feature-subset refits. Explain how the forest combines trees
+  before showing depth, held-out results and learning curves. Follow the
+  held-out confusion matrix with the weighting comparison and its precision
+  and recall trade-offs. Use the fixed-recall Dropout scenario to show how a
+  decision cutoff uses fitted scores. [Slide order and rehearsal timings](../presentation/README.md#rehearsal)
+- **Supporting material.** Review individual feature subsets, decision regions,
+  ensemble stabilization, the full depth grid, learning-curve fold variability
+  and grouped permutation importance for follow-up questions. Full weighting
+  results, leaf-purity hypotheses, PR and ROC curves, the fixed-capacity
+  scenario and paired errors are also available. [Presentation guide](../presentation/README.md#figure-reproduction-and-viva)
 - **Streamlit integration.** Prioritize held-out class metrics and confusion
   matrices alongside the illustrative Dropout workload scenarios. Grouped
   importance can provide aggregate context for the two prediction moments.

@@ -92,6 +92,7 @@ PYTHONPATH=src python src/analyze_logistic_coefficients.py
 | [data/](data/README.md)                                    | Data source, feature timing, and processed dataset |
 | [src/](src/README.md)                                      | Preprocessing, training, and evaluation code       |
 | [app/](app/README.md)                                      | Streamlit demo and model integration               |
+| [presentation/](presentation/README.md)                    | 15-slide deck, speaker notes and rehearsal plan    |
 | [docs/evaluation.md](docs/evaluation.md)                   | Evaluation protocol, experiments, and findings     |
 | [docs/team-and-submission.md](docs/team-and-submission.md) | Ownership, rubric, and submission checklist        |
 

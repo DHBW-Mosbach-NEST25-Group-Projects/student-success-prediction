@@ -29,20 +29,41 @@ The notes PDF contains one page per slide in deck order. The regular slide PDF k
 
 ## Rehearsal
 
-| Speaker | Slides | Time | Focus |
-| --- | --- | --- | --- |
-| Sahil | 1–5 | 0:00–2:40 | Prediction timing, preprocessing, class imbalance, EDA and Logistic Regression feature subsets |
-| Fabian | 6–9 | 2:40–5:20 | Shared evaluation, tree depth, held-out results, feature reliance and learning curves |
-| Mohamed | 10–13 | 5:20–8:50 | Held-out errors, class weighting, Dropout outreach cutoffs and live demo |
-| Team | — | 8:50–12:00 | Individual Q&A |
+| Speaker | Slides | Time | Spoken words | Question |
+| --- | --- | --- | ---: | --- |
+| Sahil | 1–5 | 0:00–2:10 | 172 | What information helps us predict student outcomes? |
+| Fabian | 6–10 | 2:10–4:50 | 206 | How effectively can the models learn from that information? |
+| Mohamed | 11–15 | 4:50–8:20 | 271 | What changes which students the models identify? |
+| Team | — | 8:20–8:50 | — | Presentation buffer |
+| Team | — | 8:50–12:00 | — | Individual Q&A, pending confirmation |
 
-The 13-slide plan allows 7:25 for the talk through slide 12 and 1:25 for
-the demo and conclusion. The notes contain about 880 spoken words. At roughly
-125–135 words per minute, the 800 words before the demo leave about a minute
-for figures, pauses and handoffs. Budget the first 35 seconds of the demo
-for switching and running the preloaded app. Check these estimates aloud
-in rehearsal, including both handoffs. Verify the
-public app in a signed-out window before the session. Preload **Student Predictor**
+| Slide | Main message | Duration |
+| ---: | --- | ---: |
+| 1 | Research question | 0:10 |
+| 2 | Waiting gives us more information | 0:25 |
+| 3 | Accuracy alone can be misleading | 0:35 |
+| 4 | Passed units show a signal, with overlap | 0:25 |
+| 5 | Two measures recover about 80% of the CV gain | 0:35 |
+| 6 | A shared split makes comparisons fairer | 0:30 |
+| 7 | Random Forest averages predictions from diverse trees | 0:30 |
+| 8 | Deeper trees mainly improve training fit | 0:35 |
+| 9 | First-semester inputs add about 14 accuracy points | 0:30 |
+| 10 | First-semester inputs win with fewer training students | 0:35 |
+| 11 | 70% accuracy hides missed students | 0:25 |
+| 12 | Class weighting affects the two models differently | 0:30 |
+| 13 | Higher Enrolled recall comes with trade-offs | 0:30 |
+| 14 | First-semester inputs cut false alarms by about 60% | 0:40 |
+| 15 | Conclusion and live demonstration | 1:25 |
+
+The notes contain about 649 spoken words, excluding timings and bracketed
+cues. The plan allows 6:55 through slide 14 and 1:25 for the demo and
+conclusion. Budget 35 seconds on slide 15 for switching to and running the
+preloaded app, then about 30 seconds for the example and 20 seconds to close.
+Rehearse aloud with both handoffs and allow time to read the learning-curve
+endpoints on slide 10 and the metric trade-offs on slide 13. Confirm the
+lecturer's Q&A timing and check the public app in a signed-out window.
+
+Preload **Student Predictor**
 and select **Compare prediction cutoffs**, **Random Forest** and **Held-out student
 #591 – recorded Enrolled**. Leave the recorded inputs in place and click
 **Predict outcome**. With the saved pipelines, enrollment predicts **Graduate
@@ -56,11 +77,12 @@ outputs from the speaker notes and move to the conclusion.
 
 ## Figure reproduction and viva
 
-From the repository root, regenerate the class-weighting recall chart from
-the exported CV summary and the outreach bars from the saved out-of-fold
-scores with the project Python environment.
+From the repository root, use the project Python environment to regenerate
+the presentation versions of the depth and learning curves, the class-weighting
+recall chart and the fixed-recall outreach bars from the exported results.
 
 ```sh
+python presentation/plot_generalization.py
 python presentation/plot_class_weighting.py
 python presentation/plot_fixed_recall.py
 ```
@@ -69,7 +91,7 @@ Use the [experiment catalog](../docs/experiment-catalog.md) to trace figures
 and claims to their CSVs and methods.
 
 - **Sahil** can review preprocessing, the overlap in academic progress and what the feature-subset refits measure. [EDA notebook](../notebooks/01_person_a_eda.ipynb) · [Logistic Regression feature subsets](../docs/experiment-catalog.md#data-exploration-and-feature-information)
-- **Fabian** can review the single Decision Tree comparison, ensemble stabilization, academic-feature paths and full permutation analysis. Jointly shuffling approved units and grade costs 0.257 validation macro-F1, versus 0.220 for the individual losses added together. Correlated inputs can substitute for each other, and shuffling can create unrealistic combinations with other fields. [Complexity and ensembles](../docs/experiment-catalog.md#model-complexity-and-ensemble-learning) · [Academic paths and permutation](../docs/experiment-catalog.md#feature-reliance-and-interpretability) · [Permutation results](../docs/evaluation.md#random-forest-permutation-importance)
+- **Fabian** can review the full depth and leaf-size grid, learning-curve variability, the single Decision Tree comparison, decision regions, ensemble stabilization and permutation importance. A generalization gap compares observed scores. Estimator variance concerns how predictions vary when the training sample changes. In the permutation analysis, correlated features can substitute for each other, and shuffling can create unrealistic combinations with other fields. [Complexity and ensembles](../docs/experiment-catalog.md#model-complexity-and-ensemble-learning) · [Learning curves and fold variability](../docs/evaluation.md#learning-curves) · [Permutation results](../docs/evaluation.md#random-forest-permutation-importance)
 - **Mohamed** can review the complete weighting results, full Dropout precision–recall and ROC curves, fixed-capacity outreach, paired correctness transitions and Enrolled error distributions. Nearly pure leaves could help explain the forest's small recall response because reweighting alone leaves a pure leaf's class proportions unchanged at fixed membership. The experiment did not measure leaf purity or split changes. [Class errors, weighting and cutoffs](../docs/experiment-catalog.md#class-errors-training-objectives-and-decision-rules) · [Complete weighting results](../docs/evaluation.md#class-weighting)
 
 For model-selection questions, recall that Logistic Regression settings were
