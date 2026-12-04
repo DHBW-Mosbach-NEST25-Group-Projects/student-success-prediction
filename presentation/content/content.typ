@@ -330,7 +330,8 @@ First-semester Logistic Regression · Exploratory five-fold cross-validation
 ]
 
 #block(width: 100%, fill: rgb("#e7f2ef"), inset: 9pt, radius: 3pt)[
-  #text(fill: rgb("#164c42"))[*#link(demo-url)[Live demo → See one student's prediction at both times]*]
+  #text(fill: rgb("#164c42"))[*Live demo → See one student's prediction at both times*] \
+  #text(size: 0.8em, link(demo-url))
 ]
 
 #text(size: 0.8em)[
@@ -343,7 +344,7 @@ First-semester Logistic Regression · Exploratory five-fold cross-validation
     [*Fabian*], [Train–test split, metrics, forest tuning, model comparison and model export],
     [*Mohamed*], [Streamlit integration, deployment, prediction checks and error analysis],
   )
-  #link(repo-url)[GitHub repository]
+  *GitHub* #link(repo-url)
 ]
 
 #speaker-note[
