@@ -1,0 +1,21 @@
+model,max_depth,fold,training_macro_f1,validation_macro_f1,scenario,split,min_samples_leaf,max_features,seed
+Decision Tree,10,1,0.8136023482015989,0.5237631873542632,first_semester,training_cv_validation,1,0.5,42
+Random Forest,10,1,0.8906395064049306,0.604762410746679,first_semester,training_cv_validation,1,0.5,42
+Decision Tree,10,2,0.8129490275835409,0.5965443633363151,first_semester,training_cv_validation,1,0.5,42
+Random Forest,10,2,0.8878733084802959,0.6094935793090975,first_semester,training_cv_validation,1,0.5,42
+Decision Tree,10,3,0.7957318606037536,0.5764084927852814,first_semester,training_cv_validation,1,0.5,42
+Random Forest,10,3,0.8873069665082651,0.6430662874890082,first_semester,training_cv_validation,1,0.5,42
+Decision Tree,10,4,0.8095870853482529,0.5172604475475392,first_semester,training_cv_validation,1,0.5,42
+Random Forest,10,4,0.8855565531663475,0.607956489641264,first_semester,training_cv_validation,1,0.5,42
+Decision Tree,10,5,0.8009093220242068,0.576404723863889,first_semester,training_cv_validation,1,0.5,42
+Random Forest,10,5,0.8867952935677561,0.6145235086411557,first_semester,training_cv_validation,1,0.5,42
+Decision Tree,unlimited,1,1.0,0.5595632997787467,first_semester,training_cv_validation,1,0.5,42
+Random Forest,unlimited,1,1.0,0.5966692147133142,first_semester,training_cv_validation,1,0.5,42
+Decision Tree,unlimited,2,1.0,0.5737301268240566,first_semester,training_cv_validation,1,0.5,42
+Random Forest,unlimited,2,1.0,0.6079447542291253,first_semester,training_cv_validation,1,0.5,42
+Decision Tree,unlimited,3,1.0,0.574989109184297,first_semester,training_cv_validation,1,0.5,42
+Random Forest,unlimited,3,1.0,0.6580434896189887,first_semester,training_cv_validation,1,0.5,42
+Decision Tree,unlimited,4,1.0,0.5158989664968185,first_semester,training_cv_validation,1,0.5,42
+Random Forest,unlimited,4,1.0,0.6146471662737325,first_semester,training_cv_validation,1,0.5,42
+Decision Tree,unlimited,5,1.0,0.5351725744992274,first_semester,training_cv_validation,1,0.5,42
+Random Forest,unlimited,5,1.0,0.6236671788585603,first_semester,training_cv_validation,1,0.5,42

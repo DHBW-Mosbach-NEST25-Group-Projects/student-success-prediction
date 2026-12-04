@@ -1,5 +1,8 @@
 # Evaluation protocol and results
 
+Use the [experiment catalog](experiment-catalog.md) to find reusable CSVs,
+figures and code by analytical question.
+
 ## Principal findings
 
 The project asks how much better we can predict a student's recorded outcome
@@ -38,7 +41,12 @@ identify.
   cannot determine why individual students were misclassified.
   [Class and error analysis](#what-changed-for-individual-students)
 
-The sections below give the evaluation protocol and supporting investigations.
+- **Feature reliance and training objective.** The forest relies most on
+  first-semester academic progress when it is available. Balanced class
+  weighting makes Logistic Regression assign Enrolled more often, with much
+  smaller changes in ranking. Balanced Random Forest changes Enrolled recall by at most 1.6 percentage points.
+  [Permutation importance](#random-forest-permutation-importance) ·
+  [Class weighting](#class-weighting)
 
 ## Design
 
@@ -121,7 +129,14 @@ how candidate sampling and depth affect exposure to the new features. With
 compared with 97.3% through the terminal leaves of unlimited trees. Score gaps,
 fold variability and variation across prefixes of this fixed forest summarize
 observed performance or sensitivity. They do not estimate mathematical bias or variance.
-See the [depth and leaf experiment](../notebooks/03_person_b_random_forest.ipynb),
+With the original combination of depth 10, minimum leaf size five and
+square-root candidate sampling, the first-semester tree scores .518 on
+validation and the forest .510. At leaf size one and half the candidate
+features the forest scores .058 and .069 above the matched tree at depth 10
+and unlimited depth, respectively. This comparison varies bootstrap fitting
+and aggregation together.
+See the [flexible comparison](../figures/random_forest/visual_experiments/tree_vs_forest.svg),
+[depth and leaf experiment](../notebooks/03_person_b_random_forest.ipynb),
 [academic paths](../figures/random_forest/visual_experiments/academic_feature_paths.svg)
 and [ensemble stabilization](../figures/random_forest/visual_experiments/ensemble_stabilization.svg).
 
@@ -318,6 +333,111 @@ result establishes that approving an additional unit causes graduation. Large
 one-hot coefficients can represent small categories, so the plots should not be
 used to rank demographic groups or infer sensitive-attribute effects.
 
+## Random Forest permutation importance
+
+Clone the two principal forest pipelines and refit each within the original
+five training-only folds. Shuffle each raw validation column ten times
+and subtract the resulting macro-F1 from its unshuffled value. The same
+seeded row permutations are used for each target within a fold. A grouped
+shuffle moves the selected columns together and preserves associations
+within the group. Summaries average the repetitions within each fold,
+then report the mean and sample SD of the five fold means.
+
+At enrollment, the largest individual mean losses are age (.045), course
+(.035) and gender (.019). After semester one, approved units dominate at
+.202, followed by enrolled units (.026), course (.023) and grade (.019).
+Shuffling all enrollment fields costs .134 at enrollment and .056 after
+semester one. The individual loss for age also falls from .045 to .016
+and for application mode from .012 to .001.
+
+Shuffling all six academic fields costs .262, close to the .257 loss for
+approved units and grade together. The pair exceeds the .220 sum of its
+individual losses. Disrupting either field alone leaves a correlated source
+of academic progress in place. The pattern is consistent with substitution
+and sensitivity to the combinations created by shuffling. It complements
+the Logistic Regression subset result, where the pair recovers about 80%
+of the gain from adding all six fields, and the tree-path result showing
+frequent use of academic splits.
+
+EDA describes **predictive association**. Permutation measures **model
+reliance** for a fitted pipeline, validation data and metric. Subset
+refits measure the **incremental value** of providing inputs to a learning
+algorithm. Path counts show where trees used an input. An intervention
+design would be needed to estimate **causal effects**. Shuffling can
+produce implausible combinations with unshuffled fields, and correlated
+inputs can substitute for each other. Joint losses can differ from the sum
+of individual losses. Differences across scenarios compare separate fitted
+forests. See the [importance figure](../figures/training_experiments/permutation_importance.svg),
+[summary](../results/permutation_importance_summary.csv) and
+[fold and repeat scores](../results/permutation_importance_cv.csv).
+
+## Class weighting
+
+Within each fit fold, `class_weight="balanced"` uses inverse-frequency
+weights, `n_fit / (3 × class_count)`, from that fold's labels. Logistic
+Regression weights each observation's contribution to its loss.
+Random Forest weights observations in split impurity and in leaf class
+proportions. Both use the same features, preprocessing, hyperparameters,
+folds and highest-score decision rule as their unweighted comparisons.
+Fold-level deltas subtract the unweighted score from the balanced score.
+The unweighted enrollment Logistic Regression refit is within .0003 macro-F1
+of the historical CV result.
+
+| Model | Inputs | Enrolled recall | Enrolled precision | Accuracy | Macro-F1 |
+|---|---|---:|---:|---:|---:|
+| Logistic Regression | Enrollment | 15.0% → 45.2% | 41.9% → 30.7% | 59.9% → 54.9% | .492 → .515 |
+| Logistic Regression | First semester | 25.0% → 50.6% | 48.2% → 37.9% | 71.2% → 68.2% | .615 → .635 |
+| Random Forest | Enrollment | 10.6% → 12.1% | 32.3% → 31.1% | 57.6% → 57.2% | .459 → .460 |
+| Random Forest | First semester | 25.0% → 25.5% | 46.7% → 46.5% | 71.8% → 71.8% | .620 → .621 |
+
+Enrolled recall rises in all five folds for weighted Logistic Regression
+while its precision falls in all five. At enrollment the share predicted
+Enrolled grows from 6.4% to 26.5%. There are 192 more correct Enrolled
+predictions across the validation folds, alongside 307 more Graduates and
+213 more Dropouts predicted as Enrolled. After semester one, Enrolled
+predictions rise from 9.3% to 24.0%, with 162 more correct and 358 more
+false Enrolled predictions. Dropout and Graduate F1 fall at both moments,
+while the Enrolled F1 increase raises mean macro-F1 by .023 and .020.
+The Enrolled ROC-AUC falls by about .006 at each moment. The recall gain
+comes chiefly from assigning Enrolled more often.
+
+Random Forest changes little under the multiclass rule. Recall improves in
+three of five folds at each moment, and mean macro-F1 shifts by .0012 and
+.0004. In the first-semester forest, Enrolled ROC-AUC rises from .738 to
+.750 in mean and improves in all five folds. That modest ranking gain comes
+with only three additional correct Enrolled predictions across the five
+validation folds. These outcomes give limited support to class imbalance
+as the principal explanation for low Enrolled recall.
+
+Class weighting changes the fitted scores. The earlier Dropout cutoff
+experiment applies a new decision rule to existing scores. Enrolled
+one-vs-rest ROC-AUC checks how the models rank this class across cutoffs,
+while precision and recall describe the current multiclass decision rule.
+The weighting results are exploratory and concern configurations selected
+using these training folds. See the [trade-off figure](../figures/training_experiments/class_weighting_tradeoffs.svg),
+[paired summary](../results/class_weighting_summary.csv) and
+[fold confusion matrices](../results/class_weighting_confusion_matrices.csv).
+
+## Why extra forest capacity yields limited gains
+
+The depth experiment shows that most of the extra fit beyond depth 10 stays
+in the training folds. Averaging flexible trees improves over a single tree
+and makes predictions less sensitive to which trees vote. By roughly 20 trees,
+additional votes make predictions more stable with little change in mean
+validation macro-F1. Learning curves show limited gains from adding students
+at the largest tested sizes. Changing which information is available produced
+a much larger gain on the holdout.
+
+Both families can exploit the dominant progress signal. The forest's
+permutation results and the Logistic Regression subset results support
+that conclusion through different measurements. The two-feature decision
+regions and overlapping Enrolled profiles are consistent with a strong
+progress signal plus ambiguity among students with similar early records.
+Some finer forest partitions may fit patterns that recur poorly in unseen
+students. The experiments show the gap in generalization and how differently
+the two families respond to weighting. The underlying data-generating
+relationships and the relative ranking of the model families remain uncertain.
+
 ## Presentation and viva preparation
 
 - **Main presentation.** Start with [held-out accuracy](../figures/random_forest/visual_experiments/held_out_accuracy_comparison.svg)
@@ -343,13 +463,22 @@ PYTHONPATH=src python src/majority_class_benchmark.py
 PYTHONPATH=src python src/regenerate_evaluation_reports.py
 PYTHONPATH=src python src/compare_feature_subset.py
 PYTHONPATH=src python src/analyze_logistic_coefficients.py
+python src/compare_feature_reliance_and_weighting.py
 jupytext --to ipynb notebooks/03_person_b_random_forest.py
-jupytext --sync notebooks/04_person_b_visual_experiments.py
+jupytext --sync notebooks/04_person_b_visual_experiments.py notebooks/05_feature_reliance_and_weighting.py
 jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=300 \
-  notebooks/03_person_b_random_forest.ipynb notebooks/04_person_b_visual_experiments.ipynb
+  notebooks/01_person_a_eda.ipynb notebooks/03_person_b_random_forest.ipynb \
+  notebooks/04_person_b_visual_experiments.ipynb notebooks/05_feature_reliance_and_weighting.ipynb
 PYTHONPATH=src python -m pytest -q
 python app/verify_prediction_parity.py
 ```
+
+The new experiments clone the saved principal pipelines for their configuration
+and fit the clones from scratch on training-only folds. The investigation
+notebook reads the committed outputs. Pass `--plot-only` to
+`src/compare_feature_reliance_and_weighting.py` or `src/compare_feature_subset.py`
+to rebuild figures from the corresponding exported summaries. Regenerate the
+experiment CSVs after a change to the underlying data or principal pipelines.
 
 The visual notebook reads the committed OOF scores, holdout predictions,
 selection results and five-fold learning accuracy CSV. It exports figures as

@@ -8,6 +8,8 @@
 
 Each owner commits their own work, documents their contributions in GitHub and the slides, and prepares to explain their implementation and decisions in the individual viva.
 
+Use the [experiment catalog](experiment-catalog.md) to find findings, source data and figures for the presentation, demo and individual viva.
+
 ## Submission checklist
 
 - [x] Problem and data pipeline (15 marks). Research question, data provenance, cleaning, feature engineering, EDA, timing audit and data dictionary are documented.

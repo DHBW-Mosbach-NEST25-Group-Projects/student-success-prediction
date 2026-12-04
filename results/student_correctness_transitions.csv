@@ -1,0 +1,7 @@
+actual,students,gained,lost,stayed_correct,stayed_incorrect,model,split,before_scenario,after_scenario,net
+Dropout,284,88,22,117,57,Logistic Regression,test,enrollment_only,first_semester,66
+Enrolled,159,21,5,11,122,Logistic Regression,test,enrollment_only,first_semester,16
+Graduate,442,59,18,336,29,Logistic Regression,test,enrollment_only,first_semester,41
+Dropout,284,71,30,117,66,Random Forest,test,enrollment_only,first_semester,41
+Enrolled,159,31,9,7,112,Random Forest,test,enrollment_only,first_semester,22
+Graduate,442,80,16,317,29,Random Forest,test,enrollment_only,first_semester,64

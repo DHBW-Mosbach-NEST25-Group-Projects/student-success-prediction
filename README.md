@@ -24,6 +24,8 @@ do not establish a winner. A majority-class (`Graduate`) benchmark reaches 0.499
 accuracy but only 0.222 macro-F1 and no Dropout recall. See the full
 [evaluation protocol and results](docs/evaluation.md).
 
+**Find an experiment, figure or CSV** in the [experiment catalog](docs/experiment-catalog.md).
+
 ## Data
 
 [UCI Predict Students’ Dropout and Academic Success](https://doi.org/10.24432/C5MC89)

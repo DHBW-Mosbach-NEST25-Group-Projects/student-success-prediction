@@ -52,6 +52,7 @@ from student_success.features import get_feature_columns
 from student_success.logistic_regression import build_logistic_regression_pipeline
 from student_success.random_forest import build_pipeline
 from student_success.split import SEED, load_split_indices
+from student_success.visualization import export_figure
 
 results = root / "results"
 figure_dir = root / "figures" / "random_forest" / "visual_experiments"
@@ -61,14 +62,6 @@ plt.rcParams.update({
     "font.size": 12, "axes.spines.top": False, "axes.spines.right": False,
     "svg.fonttype": "none",
 })
-
-
-def export_figure(fig, name):
-    fig.savefig(figure_dir / f"{name}.png", dpi=180, facecolor="white")
-    svg = figure_dir / f"{name}.svg"
-    with plt.rc_context({"svg.hashsalt": name}):
-        fig.savefig(svg, facecolor="white", metadata={"Date": None})
-    svg.write_text("\n".join(line.rstrip() for line in svg.read_text().splitlines()) + "\n")
 
 
 frame = load_dataset()
@@ -142,6 +135,7 @@ axes[0].legend(
              for label, color in colors.items()],
     loc="upper left", framealpha=0.95,
 )
+export_figure(fig, figure_dir, "decision_regions")
 plt.show()
 print(f"Displayed {len(observations)} of {complete_observations} complete validation observations.")
 
@@ -217,6 +211,22 @@ for _ in range(100):
     f1_by_order.append(scores)
     disagreement_by_order.append((codes != full_codes).mean(axis=1))
 
+ensemble_runs = pd.concat([
+    pd.DataFrame(values, columns=sizes).rename_axis("tree_order_index").stack()
+    .rename("score").rename_axis(index=["tree_order_index", "trees_aggregated"])
+    .reset_index().assign(metric=metric)
+    for metric, values in [
+        ("macro_f1", f1_by_order), ("disagreement_with_100_trees", disagreement_by_order),
+    ]
+], ignore_index=True)
+ensemble_runs["tree_order"] = ensemble_runs.pop("tree_order_index") + 1
+ensemble_runs = ensemble_runs.assign(
+    model="Random Forest", scenario="first_semester", split="training_cv_validation",
+    fold=1, seed=SEED, n_estimators=n_trees, min_samples_leaf=leaf_size,
+    max_depth="unlimited", max_features=0.5,
+)
+ensemble_runs.to_csv(results / "ensemble_stabilization.csv", index=False)
+
 fig, axes = plt.subplots(1, 2, figsize=(11, 4), sharex=True, layout="constrained")
 for ax, values, title, color, marks in zip(
     axes, [f1_by_order, disagreement_by_order],
@@ -240,7 +250,7 @@ axes[0].legend(loc="lower right", fontsize=10)
 axes[1].yaxis.set_major_formatter(PercentFormatter(1))
 axes[1].set_ylim(bottom=0)
 fig.suptitle("Macro-F1 levels off while predictions keep stabilizing", fontsize=17)
-export_figure(fig, "ensemble_stabilization")
+export_figure(fig, figure_dir, "ensemble_stabilization")
 plt.show()
 
 checkpoints = [1, 5, 20, 50, 100]
@@ -301,6 +311,7 @@ def first_academic_decisions(classifier, transformed_students, academic_indices)
 
 path_results = {}
 path_summary = []
+path_curves = []
 candidate_counts = {}
 for depth in (5, None):
     for sampling in ("sqrt", 0.5):
@@ -326,12 +337,11 @@ for depth in (5, None):
         np.testing.assert_allclose((first == 1).mean(), root_share)
         path_results[depth, sampling] = (first, max_depth)
         path_summary.append({
-            "Depth limit": depth or "Unlimited",
-            "Candidate features": f"{candidate_counts[sampling]} ({sampling})",
-            "Academic root": root_share,
-            "By decision 5": (first <= 5).mean(),
-            "By terminal leaf": np.isfinite(first).mean(),
-            "Fold macro-F1": f1_score(y_val, fitted.predict(X_val), average="macro"),
+            "max_depth": depth or "unlimited", "max_features": sampling,
+            "candidate_features": candidate_counts[sampling], "student_tree_paths": first.size,
+            "academic_root_share": root_share, "academic_share_by_decision_5": (first <= 5).mean(),
+            "academic_share_by_terminal_leaf": np.isfinite(first).mean(),
+            "macro_f1": f1_score(y_val, fitted.predict(X_val), average="macro"),
         })
 
 fig, axes = plt.subplots(1, 2, figsize=(11, 4.6), sharex=True, sharey=True, layout="constrained")
@@ -348,10 +358,14 @@ for ax, depth in zip(axes, (5, None)):
         ("sqrt", "Square root", "#a63d22", "--"),
         (0.5, "Half", "#007267", "-"),
     ]:
-        first, _ = path_results[depth, sampling]
+        first, max_depth = path_results[depth, sampling]
         cumulative = np.array([(first <= decision).mean() for decision in decisions])
         assert np.all(np.diff(cumulative) >= 0)
         np.testing.assert_allclose(cumulative[-1], np.isfinite(first).mean())
+        path_curves.append(pd.DataFrame({
+            "max_depth": depth or "unlimited", "max_features": sampling,
+            "decision": decisions, "cumulative_path_share": cumulative,
+        }).loc[decisions <= max_depth])
         shown = decisions <= (depth or display_limit)
         ax.step(decisions[shown], cumulative[shown], where="post", color=color, linestyle=style,
                 linewidth=2, label=f"{label} ({candidate_counts[sampling]})")
@@ -377,10 +391,19 @@ axes[1].legend(title="Candidates per split", loc="lower right", fontsize=10)
 fig.suptitle("Deeper trees compensate for limited feature sampling\n"
              "Share of student–tree paths that use at least one first-semester academic feature",
              fontsize=15, linespacing=1.5)
-export_figure(fig, "academic_feature_paths")
+export_figure(fig, figure_dir, "academic_feature_paths")
 plt.show()
 print(f"{len(feature_names)} transformed inputs, including {len(academic_indices)} first-semester variables.")
-display(pd.DataFrame(path_summary).round(3))
+path_context = {
+    "model": "Random Forest", "scenario": "first_semester", "split": "training_cv_validation",
+    "fold": 1, "n_estimators": n_trees, "min_samples_leaf": leaf_size, "seed": SEED,
+}
+path_table = pd.DataFrame(path_summary).assign(**path_context)
+path_table.to_csv(results / "academic_feature_paths_summary.csv", index=False)
+pd.concat(path_curves, ignore_index=True).assign(**path_context).to_csv(
+    results / "academic_feature_paths_curve.csv", index=False,
+)
+display(path_table.drop(columns=list(path_context)).round(3))
 
 # %% [markdown]
 # Each curve uses 70,800 student–tree paths throughout. The figure focuses on
@@ -443,17 +466,29 @@ for name in models:
         saved["macro_f1"],
     )
     transitions_by_class.append(pd.DataFrame({
-        "Students": 1, "Gained": ~before & after, "Lost": before & ~after,
-    }, index=pd.Index(actual.iloc[:, 0], name="Actual")).groupby(level="Actual").sum()
-        .assign(Model=name))
+        "students": 1, "gained": ~before & after, "lost": before & ~after,
+        "stayed_correct": before & after, "stayed_incorrect": ~before & ~after,
+    }, index=pd.Index(actual.iloc[:, 0], name="actual")).groupby(level="actual").sum()
+        .assign(model=name))
 
-class_transitions = pd.concat(transitions_by_class).set_index("Model", append=True)
-display(class_transitions.assign(Net=class_transitions["Gained"] - class_transitions["Lost"])
-        .swaplevel().sort_index())
+class_transitions = pd.concat(transitions_by_class).reset_index().assign(
+    split="test", before_scenario="enrollment_only", after_scenario="first_semester",
+)
+class_transitions["net"] = class_transitions["gained"] - class_transitions["lost"]
+class_transitions.to_csv(results / "student_correctness_transitions.csv", index=False)
+display(class_transitions.set_index(["model", "actual"])[["students", "gained", "lost", "net"]])
 
 paired_correct = pd.DataFrame(first_semester_correct)
-only_correct = paired_correct.loc[paired_correct.sum(axis=1).eq(1)]
-display(only_correct.groupby(y.loc[only_correct.index].rename("Actual")).sum())
+model_agreement = pd.DataFrame({
+    "both_correct": paired_correct.all(axis=1),
+    "logistic_regression_only_correct": paired_correct[models[0]] & ~paired_correct[models[1]],
+    "random_forest_only_correct": paired_correct[models[1]] & ~paired_correct[models[0]],
+    "both_incorrect": ~paired_correct.any(axis=1),
+}).groupby(y.loc[paired_correct.index].rename("actual")).sum()
+model_agreement.assign(scenario="first_semester", split="test").to_csv(
+    results / "first_semester_model_correctness_agreement.csv",
+)
+display(model_agreement)
 
 fig, axes = plt.subplots(1, 2, figsize=(9.4, 4.4), sharey=True, layout="constrained")
 for ax, (name, counts) in zip(axes, transitions.items()):
@@ -472,7 +507,7 @@ for ax, (name, counts) in zip(axes, transitions.items()):
     ax.spines[["left", "bottom"]].set_visible(False)
 axes[0].set_ylabel("Enrollment")
 fig.suptitle(f"How prediction correctness changed for {len(holdout_rows)} held-out students")
-export_figure(fig, "student_correctness_transitions")
+export_figure(fig, figure_dir, "student_correctness_transitions")
 plt.show()
 
 # %% [markdown]
@@ -499,6 +534,24 @@ test_reports = reports.loc[reports["split"].eq("test") & reports["label"].isin(l
 display(test_reports.pivot(index=["model", "scenario"], columns="label",
                            values=["precision", "recall"]).round(3))
 
+fig, axes = plt.subplots(2, 2, figsize=(10, 6), sharex=True, sharey=True, layout="constrained")
+for (name, scenario), ax in zip(product(models, scenarios), axes.flat):
+    scores = test_reports.loc[
+        test_reports["model"].eq(name) & test_reports["scenario"].eq(scenario)
+    ].set_index("label").loc[labels]
+    for metric, offset, color in [("precision", -0.15, "#6a45a0"), ("recall", 0.15, "#007267")]:
+        ax.barh(np.arange(len(labels)) + offset, scores[metric], height=0.27, color=color,
+                label=metric.capitalize())
+    ax.set(title=f"{name} · {scenario_styles[scenario][0]}", xlim=(0, 1),
+           yticks=np.arange(len(labels)), yticklabels=labels, ylim=(2.5, -0.5))
+    ax.xaxis.set_major_formatter(PercentFormatter(1))
+    ax.xaxis.grid(True, color="0.9")
+    ax.set_axisbelow(True)
+fig.legend(*axes[0, 0].get_legend_handles_labels(), loc="outside lower center", ncols=2, frameon=False)
+fig.suptitle("Enrolled has the lowest held-out recall in all four configurations")
+export_figure(fig, figure_dir, "held_out_class_performance")
+plt.show()
+
 # %% [markdown]
 # Compare distributions among actual Enrolled students in the training split
 # by first-semester out-of-fold predicted class. Use the highest saved class
@@ -524,6 +577,7 @@ first_semester = validation.loc[validation["scenario"].eq("first_semester")].joi
 first_semester["predicted"] = first_semester[[f"p_{label}" for label in labels]].idxmax(axis=1).str.removeprefix("p_")
 fig, axes = plt.subplots(2, 2, figsize=(11, 6.7), sharex="col", sharey=True, layout="constrained")
 profiles = []
+profile_curves = []
 for (ax_units, ax_grade), name in zip(axes, models):
     rows = first_semester.loc[first_semester["model"].eq(name)]
     enrolled = rows.loc[rows["actual"].eq("Enrolled")]
@@ -539,11 +593,19 @@ for (ax_units, ax_grade), name in zip(axes, models):
         ax_units.ecdf(students[approved], color=color, linestyle=style, label=group)
         ax_grade.ecdf(with_approvals, color=color, linestyle=style)
         profiles.append({
-            "Model": name, "Group": group, "Students": len(students),
-            "Zero approvals": students[approved].eq(0).sum(),
-            "Approved units (median)": students[approved].median(),
-            "Grade (median with approvals)": with_approvals.median(),
+            "model": name, "group": group, "students": len(students),
+            "zero_approvals": students[approved].eq(0).sum(),
+            "median_approved_units": students[approved].median(),
+            "median_grade_with_approvals": with_approvals.median(),
         })
+        for values in (students[approved], with_approvals):
+            counts = values.value_counts().sort_index()
+            profile_curves.append(pd.DataFrame({
+                "value": counts.index, "count": counts.to_numpy(),
+                "cumulative_share": (counts.cumsum() / len(values)).to_numpy(),
+                "feature": values.name, "subset": "positive_approvals" if values.name == grade else "all",
+                "model": name, "group": group,
+            }))
     ax_units.set_ylabel(f"{name}\nCumulative share")
     ax_units.yaxis.set_major_formatter(PercentFormatter(1))
 axes[0, 0].set_title("Approved first-semester units")
@@ -553,9 +615,15 @@ axes[1, 1].set_xlabel("Grade")
 fig.legend(*axes[0, 0].get_legend_handles_labels(), loc="outside lower center",
            ncols=3, frameon=False, fontsize=10)
 fig.suptitle("First-semester progress overlaps across recorded outcomes · Training OOF")
-export_figure(fig, "enrolled_error_distributions")
+export_figure(fig, figure_dir, "enrolled_error_distributions")
 plt.show()
-display(pd.DataFrame(profiles).set_index(["Model", "Group"]).round(2))
+profile_context = {"scenario": "first_semester", "split": "training_oof"}
+profile_table = pd.DataFrame(profiles).assign(**profile_context)
+profile_table.to_csv(results / "enrolled_error_profiles.csv", index=False)
+pd.concat(profile_curves, ignore_index=True).assign(**profile_context).to_csv(
+    results / "enrolled_error_profile_ecdf.csv", index=False,
+)
+display(profile_table.set_index(["model", "group"]).drop(columns=list(profile_context)).round(2))
 
 # %% [markdown]
 # First-semester Enrolled recall remains below 24% on the holdout. In the
@@ -597,7 +665,7 @@ ax.set(xlabel="Held-out macro-F1", xlim=(0, 0.77), ylim=(1.48, -0.61),
        yticks=positions, yticklabels=models, xticks=np.arange(0, 0.7, 0.1))
 ax.legend(loc="upper left", ncols=2, frameon=False, fontsize=11)
 ax.set_title("Additional information matters more than model choice", fontsize=17, pad=12)
-export_figure(fig, "held_out_model_comparison")
+export_figure(fig, figure_dir, "held_out_model_comparison")
 plt.show()
 
 heldout_accuracy = comparisons.loc[comparisons["split"].eq("test")].pivot(
@@ -619,7 +687,7 @@ ax.set(xlabel="Share of 885 held-out students classified correctly",
 ax.xaxis.set_major_formatter(PercentFormatter(1))
 fig.legend(*ax.get_legend_handles_labels(), loc="outside lower center", ncols=2, frameon=False)
 ax.set_title("First-semester inputs raise accuracy by about 14 percentage points", pad=12)
-export_figure(fig, "held_out_accuracy_comparison")
+export_figure(fig, figure_dir, "held_out_accuracy_comparison")
 plt.show()
 
 complexity = forest_search.loc[
@@ -650,7 +718,7 @@ ax.legend(loc="upper left", frameon=False, fontsize=11)
 fig.suptitle("Unlimited depth fits training perfectly with little validation gain\n"
              "First semester · Minimum leaf size 1 · Half the features per split",
              fontsize=15, linespacing=1.5)
-export_figure(fig, "complexity_and_generalization")
+export_figure(fig, figure_dir, "complexity_and_generalization")
 plt.show()
 
 # %% [markdown]
@@ -743,7 +811,7 @@ axes[1].text(0.5, 0.88, "Both training curves overlap near 100%",
 fig.legend(*axes[0].get_legend_handles_labels(), loc="outside lower center", ncols=2,
            title="Shading shows ±1 validation standard deviation across folds", frameon=False)
 fig.suptitle("Training on 350 students with first-semester inputs beats 2,800 at enrollment")
-export_figure(fig, "learning_curves")
+export_figure(fig, figure_dir, "learning_curves")
 plt.show()
 
 # %% [markdown]
@@ -779,6 +847,7 @@ recall_goal = 0.80
 capacity = len(train_rows) // 4
 operating_points = []
 auc_scores = []
+threshold_curves = []
 fig, (ax_pr, ax_roc) = plt.subplots(1, 2, figsize=(10.5, 5), layout="constrained")
 for name, scenario in product(models, scenarios):
     scores = validation.loc[validation["model"].eq(name) & validation["scenario"].eq(scenario)]
@@ -786,11 +855,24 @@ for name, scenario in product(models, scenarios):
     dropout_score = scores["p_Dropout"]
     positives = int(is_dropout.sum())
     negatives = len(is_dropout) - positives
-    precision, recall, _ = precision_recall_curve(is_dropout, dropout_score)
+    precision, recall, pr_cutoffs = precision_recall_curve(is_dropout, dropout_score)
     fpr, tpr, cutoffs = roc_curve(is_dropout, dropout_score, drop_intermediate=False)
     flagged_counts = np.rint(tpr * positives + fpr * negatives).astype(int)
     auc = roc_auc_score(is_dropout, dropout_score)
-    auc_scores.append({"Model": name, "Inputs": scenario, "ROC-AUC": auc})
+    score_context = {
+        "model": name, "scenario": scenario, "split": "training_oof", "positive_class": "Dropout",
+        "students": len(scores), "actual_positives": positives,
+    }
+    auc_scores.append({**score_context, "roc_auc": auc})
+    threshold_curves.extend([
+        pd.DataFrame({
+            "curve": "precision_recall", "threshold": np.r_[pr_cutoffs, np.nan],
+            "recall": recall, "precision": precision,
+        }).assign(**score_context),
+        pd.DataFrame({
+            "curve": "roc", "threshold": cutoffs, "recall": tpr, "false_positive_rate": fpr,
+        }).assign(**score_context),
+    ])
 
     label, color = scenario_styles[scenario]
     style = "-" if name == "Logistic Regression" else "--"
@@ -830,12 +912,21 @@ fig.legend(handles=[
     Line2D([], [], marker="o", linestyle="", color="0.35", label="At least 80% recall"),
     Line2D([], [], marker="s", linestyle="", color="0.35", label="At most 25% flagged"),
 ], loc="outside lower center", ncols=2, frameon=False)
-export_figure(fig, "dropout_threshold_tradeoffs")
+export_figure(fig, figure_dir, "dropout_threshold_tradeoffs")
 plt.show()
 
 print(f"{positives:,} actual dropouts among {len(train_rows):,} students. Capacity: {capacity} contacts.")
-display(pd.DataFrame(auc_scores).pivot(index="Model", columns="Inputs", values="ROC-AUC").round(3))
+auc_table = pd.DataFrame(auc_scores)
+auc_table.to_csv(results / "dropout_roc_auc.csv", index=False)
+pd.concat(threshold_curves, ignore_index=True).to_csv(results / "dropout_threshold_curves.csv", index=False)
+display(auc_table.pivot(index="model", columns="scenario", values="roc_auc").round(3))
 operating_table = pd.DataFrame(operating_points)
+operating_table.rename(columns={
+    "Inputs": "scenario", "Cutoff": "threshold", "FPR": "false_positive_rate",
+}).rename(columns=str.lower).assign(
+    split="training_oof", positive_class="Dropout", students=len(train_rows),
+    target_recall=recall_goal, maximum_flagged=capacity,
+).to_csv(results / "dropout_operating_points.csv", index=False)
 display(operating_table.set_index(["Model", "Inputs", "Objective"]).round(5))
 
 fig, axes = plt.subplots(1, 2, figsize=(13.2, 4.5), sharex=True, sharey=True, layout="constrained")
@@ -864,7 +955,7 @@ fig.legend(*axes[0].get_legend_handles_labels(), loc="outside lower center", nco
            title=f"Illustrative out-of-fold results for {len(train_rows):,} students. "
                  "Cutoffs were chosen and evaluated on these same scores.",
            frameon=False, fontsize=11)
-export_figure(fig, "dropout_support_scenarios")
+export_figure(fig, figure_dir, "dropout_support_scenarios")
 plt.show()
 
 # %% [markdown]
