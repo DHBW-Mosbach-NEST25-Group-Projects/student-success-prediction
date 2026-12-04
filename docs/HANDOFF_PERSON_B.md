@@ -13,7 +13,7 @@ print(model.predict(frame.loc[[0], metadata['feature_columns']]))
 
 `results/held_out_predictions.csv` uses zero-based original processed CSV row positions and includes all four configurations. `results/random_forest_confusion_matrices.csv`, `results/random_forest_classification_reports.csv` and `results/model_comparison.csv` contain evaluation results. The model was checked against its reloaded serialized version on all held-out rows.
 
-First-semester training CV macro-F1 is 0.620 for the selected forest and 0.615 for the fixed Logistic Regression baseline. The forest was selected using the same CV, so this close difference can be optimistic. The evaluation protocol calls for validation-based demo selection; the brief also specifically requests this Random Forest export. The team should confirm the demo choice without using test scores for selection.
+First-semester training CV macro-F1 is 0.620 for the selected forest and 0.615 for the fixed Logistic Regression baseline. The exploratory balanced Logistic Regression refit scores 0.635, the highest mean among the four weighting configurations. The course rubric calls for model progression and a public demo, while this forest export fulfills the project's handoff. See the [selection discussion](evaluation.md#what-the-weighting-results-mean-for-model-selection) for how to assess an alternative independently.
 
 For Person C, the first-semester held-out predictions show different errors despite
 similar macro-F1. Logistic Regression correctly identifies 205 of 284 Dropout students

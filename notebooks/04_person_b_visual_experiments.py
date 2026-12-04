@@ -31,7 +31,6 @@ import joblib
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from matplotlib.colors import ListedColormap
 from matplotlib.lines import Line2D
 from matplotlib.ticker import PercentFormatter
 from sklearn.base import clone
@@ -122,8 +121,10 @@ fig, axes = plt.subplots(1, 3, figsize=(13.2, 4.6), sharex=True, sharey=True, la
 for ax, (name, pipeline) in zip(axes, region_models.items()):
     pipeline.fit(X_fit[pair], y_fit)
     region = pd.Series(pipeline.predict(grid)).map(label_index).to_numpy().reshape(grade_grid.shape)
-    ax.pcolormesh(grade, units, region, cmap=ListedColormap(list(colors.values())),
-                  vmin=-0.5, vmax=len(labels) - 0.5, alpha=0.20, shading="nearest")
+    # Contour each class mask so interpolation cannot introduce a third class.
+    for label, color in colors.items():
+        ax.contourf(grade, units, region == label_index[label],
+                    levels=[0.5, 1.5], colors=[color], alpha=0.20)
     ax.scatter(observations[pair[0]], observations[pair[1]] + jitter,
                c=y_val.loc[observations.index].map(colors), s=10, alpha=0.55, linewidths=0)
     ax.set(title=name, xlim=(grade[0], grade[-1]), ylim=(units[0], units[-1]))

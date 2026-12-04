@@ -374,11 +374,9 @@ forests. See the [importance figure](../figures/training_experiments/permutation
 ## Class weighting
 
 Within each fit fold, `class_weight="balanced"` uses inverse-frequency
-weights, `n_fit / (3 × class_count)`, from that fold's labels. Logistic
-Regression weights each observation's contribution to its loss.
-Random Forest weights observations in split impurity and in leaf class
-proportions. Both use the same features, preprocessing, hyperparameters,
-folds and highest-score decision rule as their unweighted comparisons.
+weights, `n_fit / (3 × class_count)`, from that fold's labels. Each weighted
+fit retains the features, preprocessing, other hyperparameters, folds and
+highest-score decision rule of its unweighted comparison.
 Fold-level deltas subtract the unweighted score from the balanced score.
 The unweighted enrollment Logistic Regression refit is within .0003 macro-F1
 of the historical CV result.
@@ -401,22 +399,60 @@ while the Enrolled F1 increase raises mean macro-F1 by .023 and .020.
 The Enrolled ROC-AUC falls by about .006 at each moment. The recall gain
 comes chiefly from assigning Enrolled more often.
 
-Random Forest changes little under the multiclass rule. Recall improves in
+Random Forest gains 1.6 and 0.5 percentage points of Enrolled recall at
+enrollment and after semester one, respectively. Recall improves in
 three of five folds at each moment, and mean macro-F1 shifts by .0012 and
-.0004. In the first-semester forest, Enrolled ROC-AUC rises from .738 to
+.0004. In the first-semester forest, Enrolled ROC-AUC rises from .739 to
 .750 in mean and improves in all five folds. That modest ranking gain comes
 with only three additional correct Enrolled predictions across the five
 validation folds. These outcomes give limited support to class imbalance
 as the principal explanation for low Enrolled recall.
 
+Logistic Regression optimizes a global weighted loss, so giving Enrolled
+students more weight can move the fitted class boundaries throughout the
+feature space. Random Forest uses weights in split impurity and in the
+class proportions estimated within leaves. Unrestricted trees can grow
+nearly pure leaves. For a pure leaf with fixed membership, reweighting
+leaves its class proportions unchanged. Weighting can still change the
+splits and therefore leaf membership. The forest's ability to grow pure
+leaves could help explain its smaller response. The experiment did not
+measure leaf purity or changes in splits.
+
 Class weighting changes the fitted scores. The earlier Dropout cutoff
 experiment applies a new decision rule to existing scores. Enrolled
 one-vs-rest ROC-AUC checks how the models rank this class across cutoffs,
 while precision and recall describe the current multiclass decision rule.
-The weighting results are exploratory and concern configurations selected
-using these training folds. See the [trade-off figure](../figures/training_experiments/class_weighting_tradeoffs.svg),
+See the [trade-off figure](../figures/training_experiments/class_weighting_tradeoffs.svg),
 [paired summary](../results/class_weighting_summary.csv) and
 [fold confusion matrices](../results/class_weighting_confusion_matrices.csv).
+
+### What the weighting results mean for model selection
+
+Balanced Logistic Regression has the highest mean first-semester CV macro-F1
+of the four configurations (.635). The forests lead on accuracy (both 71.8%
+when rounded, with the unweighted forest slightly ahead). Macro-F1 remains
+the selection metric. It gives the Enrolled F1 gain enough influence to
+outweigh declines for the other classes. Accuracy counts correct predictions
+per student, so the loss of correct predictions in the larger classes
+dominates. Balanced Logistic Regression is a credible alternative. Its
+practical value depends on how missed cases, extra false positives, and
+errors on Dropout and Graduate affect a specific use case. Its Enrolled
+ranking also declined slightly.
+
+The weighting comparison is exploratory. It is a follow-up at fixed settings,
+reusing the five training folds previously used to tune the forest. Choosing
+a winner on those scores can make its reported performance optimistic. The
+principal configurations stay in place as the basis of the completed holdout
+comparison. The course rubric calls for a baseline, an improved model, a
+comparison with diagnostics, and a public prediction demo. It leaves the
+choice of model architecture and metrics to the project. The first-semester
+Random Forest export is a project deliverable documented in the
+[Person B handoff](HANDOFF_PERSON_B.md).
+
+To select and assess an alternative, use inner folds for all choices and
+outer folds to estimate the full selection procedure, or lock the chosen
+pipeline before testing it on a fresh independent cohort. The principal-model
+holdout results have already been examined and reported.
 
 ## Why extra forest capacity yields limited gains
 
@@ -440,21 +476,28 @@ relationships and the relative ranking of the model families remain uncertain.
 
 ## Presentation and viva preparation
 
-- **Main presentation.** Start with [held-out accuracy](../figures/random_forest/visual_experiments/held_out_accuracy_comparison.svg)
-  to answer the research question. Use the learning curves to show what adding
-  students changed in each model, then the outreach comparison to show how the
-  ranking changes workload and yield. State the Enrolled recall figures
-  alongside overall performance.
-- **Backup slides.** Keep the [macro-F1 comparison](../figures/random_forest/visual_experiments/held_out_model_comparison.svg)
-  and class results for metric and error questions, the PR and ROC curves for
-  cutoff questions, and the [depth comparison](../figures/random_forest/visual_experiments/complexity_and_generalization.svg)
-  for questions about overfitting. Use the Enrolled distributions to show overlap
-  across profiles.
-- **Individual viva.** Be ready to explain the frozen holdout and training-only
-  folds, the leaf-size experiment where the gap and validation score both fell,
-  and the difference between ranking, choosing a cutoff and evaluating an
-  intervention. The feature-subset and ensemble experiments provide examples
-  for questions about feature information and averaging predictions.
+Use the [experiment catalog](experiment-catalog.md) to find the figures and data.
+
+- **Main presentation.** Lead with the held-out timing comparison, the
+  illustrative Dropout outreach workload, and the low Enrolled recall. If
+  there is room for one explanation of the timing result, use the grouped
+  permutation result (.134 to .056 for enrollment inputs). It shows how
+  reliance changes when semester-one information becomes available.
+- **Supporting material.** Keep the learning curves and depth comparison
+  for sample-size and overfitting questions, and the class results and PR/ROC
+  curves for error and cutoff questions. Use the approved-units and grade
+  example to explain why grouped permutation losses can exceed the sum of
+  individual losses. Keep the weighting figure for questions about the
+  different model responses, recall versus ranking, and accuracy versus
+  macro-F1.
+- **Streamlit integration.** Prioritize held-out class metrics and confusion
+  matrices alongside the illustrative Dropout workload scenarios. Grouped
+  importance can provide aggregate context for the two prediction moments.
+- **Individual viva.** Explain how the frozen holdout and training-only folds
+  support different claims, how permutation and subset refits measure
+  different quantities, and how the two algorithms use weights. Use the
+  balanced Logistic Regression result to discuss recall, ranking and how to
+  evaluate a new model choice independently.
 
 ## Reproduction
 

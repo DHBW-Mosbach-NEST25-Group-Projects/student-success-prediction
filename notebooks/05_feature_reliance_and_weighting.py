@@ -82,10 +82,8 @@ display(Image(filename=str(figures / "permutation_importance.png")))
 #
 # Refit each original configuration with the sole change
 # `class_weight="balanced"`. Each classifier works out inverse-frequency
-# weights from that fold's fit labels. Logistic Regression weights
-# each observation's contribution to its loss. Random Forest uses the weights
-# in split impurity and the class proportions at leaves. Both variants keep
-# the highest-score multiclass decision rule. Compare balanced minus
+# weights from that fold's fit labels. Both variants keep the highest-score
+# multiclass decision rule and all other settings. Compare balanced minus
 # unweighted on each validation fold before averaging the differences.
 
 # %%
@@ -108,12 +106,32 @@ display(pairs.loc[:, "balanced_minus_unweighted"].unstack("predicted"))
 # Logistic Regression gains 30.2 and 25.5 percentage points of Enrolled
 # recall on these folds. It predicts Enrolled far more often, at lower
 # precision and overall accuracy. The higher Enrolled F1 still raises
-# macro-F1 despite weaker Dropout and Graduate F1. Enrolled ranking dips
-# slightly. The forest's first-semester Enrolled ROC-AUC rises in all five
-# folds, while the mean recall increase is only 0.5 percentage points.
+# macro-F1 despite weaker Dropout and Graduate F1. Enrolled ROC-AUC drops
+# by about .006 at both moments. The forest gains 1.6 and 0.5 percentage
+# points of recall. Its first-semester Enrolled ROC-AUC rises from .739
+# to .750 and improves in all five folds.
+#
+# Logistic Regression optimizes a global weighted loss, so the weights can
+# move its class boundaries throughout the feature space. Random Forest
+# uses weights in split impurity and leaf class proportions. Deep trees
+# can form nearly pure leaves. For a pure leaf with fixed membership,
+# class proportions stay the same under reweighting, although different
+# weights can change which splits are learned. This could contribute to
+# the forest's smaller response. Leaf purity and split changes were
+# outside the scope of this comparison.
 #
 # Enrolled one-vs-rest ROC-AUC checks ranking over the full range of cutoffs
 # within each fold, while precision and recall describe the current decision
 # rule. The separate Dropout threshold experiment changes the decision rule
 # applied to existing scores. Weighting changes how the scores are learned.
-# These five paired folds describe an exploratory comparison within one dataset.
+#
+# Balanced Logistic Regression has the highest first-semester mean CV
+# macro-F1 (.635). It is a credible alternative under the existing selection
+# metric, which gives each class equal weight. The forests have the highest
+# rounded accuracy (71.8% versus 68.2% for balanced Logistic Regression),
+# which counts correct predictions per student. Practical value depends on
+# the cost of each kind of error, including the additional false Enrolled
+# predictions. This exploratory comparison reuses the forest's tuning folds
+# and retains the principal configurations for their original evaluation.
+# A new choice needs independent evaluation, such as nested CV of the full
+# selection procedure or a fresh cohort held aside until the model is locked.
