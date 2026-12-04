@@ -22,8 +22,8 @@ def main():
     fig, ax = plt.subplots(figsize=(6.3, 3.1), layout="constrained")
     rows = [0, 1]
     for column, label, offset, color in [
-        ("unweighted_mean", "Unweighted", -0.17, "#5e4b85"),
-        ("balanced_mean", "Balanced", 0.17, "#007267"),
+        ("unweighted_mean", "Unweighted", -0.17, "#53636c"),
+        ("balanced_mean", "Balanced", 0.17, "#266b9c"),
     ]:
         positions = [row + offset for row in rows]
         bars = ax.barh(positions, recall[column], height=0.28, color=color, label=label)

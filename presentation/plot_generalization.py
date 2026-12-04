@@ -80,7 +80,7 @@ def plot_learning():
         ax.yaxis.set_major_formatter(PercentFormatter(1))
 
     axes[0].set_ylabel("Mean accuracy across five folds")
-    axes[1].text(0.5, 0.88, "Both training curves overlap at 100%",
+    axes[1].text(0.5, 0.81, "Both training curves overlap at 100%",
                  transform=axes[1].transAxes, ha="center", color="#4d6265", fontsize=10)
     fig.legend(handles=[
         Line2D([], [], color=ENROLLMENT, linewidth=2, label="Enrollment"),
@@ -91,7 +91,7 @@ def plot_learning():
     return fig
 
 
-if __name__ == "__main__":
+def main():
     with plt.rc_context({"font.size": 12, "svg.fonttype": "none", "svg.hashsalt": "generalization-slides"}):
         for plot, filename in [
             (plot_depth, "depth-comparison.svg"),
@@ -100,3 +100,7 @@ if __name__ == "__main__":
             figure = plot()
             figure.savefig(PRESENTATION / "assets" / filename, metadata={"Date": None})
             plt.close(figure)
+
+
+if __name__ == "__main__":
+    main()

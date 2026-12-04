@@ -104,7 +104,7 @@ L 225.054435 13.141518
 L 225.054435 38.955679 
 L 80.100084 38.955679 
 z
-" clip-path="url(#p7892b48eff)" style="fill: #5e4b85"/>
+" clip-path="url(#p7892b48eff)" style="fill: #53636c"/>
    </g>
    <g id="patch_4">
     <path d="M 80.100084 105.33495 
@@ -112,7 +112,7 @@ L 225.054435 105.33495
 L 225.054435 131.149111 
 L 80.100084 131.149111 
 z
-" clip-path="url(#p7892b48eff)" style="fill: #5e4b85"/>
+" clip-path="url(#p7892b48eff)" style="fill: #53636c"/>
    </g>
    <g id="patch_5">
     <path d="M 80.100084 44.487284 
@@ -120,7 +120,7 @@ L 372.743775 44.487284
 L 372.743775 70.301445 
 L 80.100084 70.301445 
 z
-" clip-path="url(#p7892b48eff)" style="fill: #007267"/>
+" clip-path="url(#p7892b48eff)" style="fill: #266b9c"/>
    </g>
    <g id="patch_6">
     <path d="M 80.100084 136.680716 
@@ -128,7 +128,7 @@ L 227.789423 136.680716
 L 227.789423 162.494877 
 L 80.100084 162.494877 
 z
-" clip-path="url(#p7892b48eff)" style="fill: #007267"/>
+" clip-path="url(#p7892b48eff)" style="fill: #266b9c"/>
    </g>
    <g id="text_7">
     <text style="font: 700 14px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="230.054435" y="29.911723" transform="rotate(-0 230.054435 29.911723)">25.0%</text>
@@ -150,7 +150,7 @@ L 134.430938 208.796406
 L 134.430938 199.696406 
 L 108.430938 199.696406 
 z
-" style="fill: #5e4b85"/>
+" style="fill: #53636c"/>
    </g>
    <g id="text_11">
     <text style="font: 13px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="144.830938" y="208.796406" transform="rotate(-0 144.830938 208.796406)">Unweighted</text>
@@ -161,7 +161,7 @@ L 274.666406 208.796406
 L 274.666406 199.696406 
 L 248.666406 199.696406 
 z
-" style="fill: #007267"/>
+" style="fill: #266b9c"/>
    </g>
    <g id="text_12">
     <text style="font: 13px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="285.066406" y="208.796406" transform="rotate(-0 285.066406 208.796406)">Balanced</text>

@@ -13,6 +13,25 @@
 
 #let diagram-arrow(body) = text(fill: rgb("#164c42"), weight: "bold", body)
 
+#let feature-timeline(enrollment, semester) = align(center, block(width: 92%, [
+  #let accent = rgb("#eb811b")
+  #grid(
+    columns: (1fr, 1fr),
+    column-gutter: 1.5em,
+    row-gutter: 0.45em,
+    text(weight: "bold", fill: rgb("#6a45a0"), enrollment.at(0)),
+    text(weight: "bold", fill: rgb("#007267"), semester.at(0)),
+    grid.cell(colspan: 2, grid(
+      columns: (1fr, auto),
+      align: horizon,
+      line(length: 100%, stroke: 1.5pt + accent),
+      text(fill: accent, weight: "bold")[›],
+    )),
+    enrollment.at(1),
+    semester.at(1),
+  )
+]))
+
 #let slide-number(self) = if not self.appendix {
   context utils.slide-counter.display() + " / " + utils.last-slide-number
 }

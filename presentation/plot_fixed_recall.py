@@ -29,8 +29,8 @@ def main():
         fp = (flagged & ~dropout).sum()
 
         for count, left, color, legend in [
-            (tp, 0, "#007267", "Eventual dropouts flagged"),
-            (fp, tp, "#5e4b85", "Other students flagged"),
+            (tp, 0, "#b65055", "Eventual dropouts flagged"),
+            (fp, tp, "#53636c", "Other students flagged"),
         ]:
             ax.barh(row, count, left=left, height=0.58, color=color,
                     label=legend if row == 0 else None)
@@ -43,7 +43,7 @@ def main():
         ax.text(x, -0.57, label, ha="center", va="bottom", fontsize=12, fontweight="bold")
     ax.set(xlim=(0, 2910), ylim=(1.5, -0.91), xticks=[0, 500, 1000, 1500, 2000])
     ax.set_yticks(range(len(scenarios)), [label for _, label in scenarios], fontsize=13)
-    ax.tick_params(axis="x", labelsize=10, length=0)
+    ax.tick_params(axis="x", labelsize=11, length=0)
     ax.tick_params(axis="y", length=0, pad=8)
     ax.xaxis.set_major_formatter(StrMethodFormatter("{x:,.0f}"))
     ax.xaxis.grid(True, color="#e5e5e5")
@@ -53,6 +53,7 @@ def main():
                frameon=False, fontsize=11, title="Students flagged")
     with plt.rc_context({"svg.fonttype": "none", "svg.hashsalt": "fixed-recall-outreach"}):
         fig.savefig(PRESENTATION / "assets/fixed-recall-outreach.svg", metadata={"Date": None})
+    plt.close(fig)
 
 
 if __name__ == "__main__":

@@ -518,7 +518,7 @@ z
     <text style="fill: #007267; font: 700 12px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="445.764125" y="161.361147" transform="rotate(-0 445.764125 161.361147)">68.4%</text>
    </g>
    <g id="text_24">
-    <text style="fill: #4d6265; font: 10px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="593.331036" y="42.647915" transform="rotate(-0 593.331036 42.647915)">Both training curves overlap at 100%</text>
+    <text style="fill: #4d6265; font: 10px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="593.331036" y="55.893038" transform="rotate(-0 593.331036 55.893038)">Both training curves overlap at 100%</text>
    </g>
    <g id="text_25">
     <text style="font: 14.4px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="593.331036" y="13.94199" transform="rotate(-0 593.331036 13.94199)">Random Forest</text>

@@ -5,7 +5,7 @@ The deck uses the defaults from [Touying Metropolis](https://touying-typ.github.
 - `main.typ` sets the deck metadata and includes the slide content.
 - `content/content.typ` contains the slides in order. Add a slide with a new `== Slide title` heading followed by its content.
 - `layouts/metropolis.typ` imports the pinned Touying package and applies the theme.
-- `assets/` holds presentation-specific graphics. The deck also reads EDA and model figures directly from `figures/`.
+- `assets/` holds the generated slide charts. The deck also reads the shared held-out accuracy chart directly from `figures/`.
 
 From inside `presentation/`, run:
 
@@ -78,17 +78,35 @@ Run `streamlit run app/streamlit_app.py` from the repository root for a local
 backup. If switching to the backup would take too long, give the two verified
 outputs from the speaker notes and move to the conclusion.
 
-## Figure reproduction and viva
+## Regenerate slide graphics
 
-From the repository root, use the project Python environment to regenerate
-the presentation versions of the depth and learning curves, the class-weighting
-recall chart and the fixed-recall outreach bars from the exported results.
+From the repository root, use the existing `.venv` with the dependencies in
+`requirements.txt` installed.
 
 ```sh
-python presentation/plot_generalization.py
-python presentation/plot_class_weighting.py
-python presentation/plot_fixed_recall.py
+.venv/bin/python -m presentation.regenerate_assets
 ```
+
+The command writes six SVGs directly to `presentation/assets/` using the
+checked-in data, frozen split and result exports. It runs without a display and
+requires no notebooks, model fits or downloads. Rebuild the PDFs with the Typst
+commands above. Make DejaVu Sans available to Typst for the SVG chart labels.
+
+| Slides | Graphic | Source and generation |
+| ---: | --- | --- |
+| 4 | `approved-units.svg` | Matplotlib box plot from `data/processed/student_success.csv` and the frozen split. As in the EDA notebook, the boxes span the first through third quartiles, whiskers reach the outermost observations within 1.5 IQR, and outlier markers are omitted. |
+| 8 | `depth-comparison.svg` | Matplotlib from `results/random_forest_search_first_semester.csv`. |
+| 10 | `learning-curves.svg` | Matplotlib from five-fold averages computed from `results/learning_curve_accuracy.csv`. |
+| 11 | `forest-confusion.svg` | Matplotlib vector cells from `results/random_forest_confusion_matrices.csv`. Percentages and color intensity are normalized within each actual outcome. |
+| 12 | `class-weighting-recall.svg` | Matplotlib from `results/class_weighting_summary.csv`. |
+| 14 | `fixed-recall-outreach.svg` | Matplotlib from saved forest scores in `results/validation_oof_probabilities.csv`. |
+| 9 | Shared `held_out_accuracy_comparison.svg` | Matplotlib export from [the visual experiments notebook](../notebooks/04_person_b_visual_experiments.ipynb), using `results/model_comparison.csv`. The deck uses the checked-in notebook figure. |
+| 2, 3, 5–7, 13, 15 | Timeline, bars, workflows and tables | Native Typst in `content/content.typ` and `layouts/metropolis.typ`. Numerical summaries draw on the training outcome distribution, feature-subset results, frozen split and class-weighting results. |
+
+The deck's external graphics are vector SVGs. Typst renders its native diagrams
+and tables as vectors in the PDF.
+
+## Viva
 
 Use the [experiment catalog](../docs/experiment-catalog.md) to trace figures
 and claims to their CSVs and methods.

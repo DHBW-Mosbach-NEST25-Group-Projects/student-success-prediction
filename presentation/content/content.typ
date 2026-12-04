@@ -1,4 +1,4 @@
-#import "../layouts/metropolis.typ": diagram-arrow, diagram-step, speaker-note, title-slide
+#import "../layouts/metropolis.typ": diagram-arrow, diagram-step, feature-timeline, speaker-note, title-slide
 
 #let demo-url = "https://student-success-prediction-pf9xviki5gtemagbvcwbapp.streamlit.app/"
 #let repo-url = "https://github.com/DHBW-Mosbach-NEST25-Group-Projects/student-success-prediction"
@@ -22,7 +22,10 @@
 
 == Predict at enrollment or after the first semester?
 
-#align(center, image("../assets/feature-timing.svg", width: 95%, alt: "18 inputs at enrollment, including program, admission grade and age. By the end of the first semester, there are 24 inputs, adding grades and five other measures of academic progress."))
+#feature-timeline(
+  ([At enrollment], [18 inputs, including program, age and admission grade]),
+  ([After the first semester], [24 inputs, adding grades, units passed and other semester results]),
+)
 #align(center)[How much more accurately can we predict if we wait?]
 
 #speaker-note[
@@ -71,11 +74,9 @@
 == How much do passed units tell us?
 
 #grid(columns: (1.45fr, 1fr), gutter: 1em, align: horizon,
-  block(clip: true, inset: (top: -1em),
-    image("../assets/approved-units.png", width: 100%, alt: "Training box plots for passed units. Medians are 2 for Dropout, 5 for Enrolled, and 6 for Graduate. The boxes for Enrolled and Graduate overlap."),
-  ),
+  image("../assets/approved-units.svg", width: 100%, alt: "Training box plots for first-semester units passed. Medians are 2 for Dropout, 5 for Enrolled, and 6 for Graduate. The boxes for Enrolled and Graduate overlap."),
   [
-    *Median semester-one units passed*
+    *Median units passed*
 
     #grid(columns: (auto, auto), column-gutter: 10pt, row-gutter: 5pt,
       [Dropout], [2],
