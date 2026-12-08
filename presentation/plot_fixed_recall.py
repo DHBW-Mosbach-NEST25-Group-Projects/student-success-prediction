@@ -8,17 +8,14 @@ import pandas as pd
 from matplotlib.ticker import StrMethodFormatter
 from sklearn.metrics import roc_curve
 
-if __package__:
-    from .plot_style import PLOT_STYLE, save_slide_svg
-else:
-    from plot_style import PLOT_STYLE, save_slide_svg
+from .plot_style import PLOT_STYLE, save_slide_svg
 
 PRESENTATION = Path(__file__).resolve().parent
 RECALL_TARGET = 0.80
 
 
 @plt.rc_context(PLOT_STYLE)
-def main():
+def write_assets(assets):
     scores = pd.read_csv(PRESENTATION.parent / "results/validation_oof_probabilities.csv")
     forest = scores.loc[scores["model"].eq("Random Forest")]
 
@@ -58,9 +55,5 @@ def main():
     ax.spines[:].set_visible(False)
     fig.legend(*ax.get_legend_handles_labels(), loc="outside lower center", ncols=2,
                frameon=False, fontsize=15)
-    save_slide_svg(fig, PRESENTATION / "assets/fixed-recall-outreach.svg")
+    save_slide_svg(fig, assets / "fixed-recall-outreach.svg")
     plt.close(fig)
-
-
-if __name__ == "__main__":
-    main()

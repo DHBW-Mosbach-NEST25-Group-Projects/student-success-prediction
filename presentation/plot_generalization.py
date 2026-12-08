@@ -7,10 +7,7 @@ import pandas as pd
 from matplotlib.lines import Line2D
 from matplotlib.ticker import PercentFormatter
 
-if __package__:
-    from .plot_style import ENROLLMENT, FIRST_SEMESTER, PLOT_STYLE, save_slide_svg
-else:
-    from plot_style import ENROLLMENT, FIRST_SEMESTER, PLOT_STYLE, save_slide_svg
+from .plot_style import ENROLLMENT, FIRST_SEMESTER, PLOT_STYLE, save_slide_svg
 
 PRESENTATION = Path(__file__).resolve().parent
 RESULTS = PRESENTATION.parent / "results"
@@ -97,16 +94,12 @@ def plot_learning():
     return fig
 
 
-def main():
+def write_assets(assets):
     with plt.rc_context({**PLOT_STYLE, "font.size": 12}):
         for plot, filename in [
             (plot_depth, "depth-comparison.svg"),
             (plot_learning, "learning-curves.svg"),
         ]:
             figure = plot()
-            save_slide_svg(figure, PRESENTATION / "assets" / filename)
+            save_slide_svg(figure, assets / filename)
             plt.close(figure)
-
-
-if __name__ == "__main__":
-    main()

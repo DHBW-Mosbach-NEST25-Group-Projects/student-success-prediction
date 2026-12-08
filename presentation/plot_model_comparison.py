@@ -6,16 +6,13 @@ import matplotlib.pyplot as plt
 import pandas as pd
 from matplotlib.ticker import PercentFormatter
 
-if __package__:
-    from .plot_style import ENROLLMENT, FIRST_SEMESTER, PLOT_STYLE, save_slide_svg
-else:
-    from plot_style import ENROLLMENT, FIRST_SEMESTER, PLOT_STYLE, save_slide_svg
+from .plot_style import ENROLLMENT, FIRST_SEMESTER, PLOT_STYLE, save_slide_svg
 
 PRESENTATION = Path(__file__).resolve().parent
 
 
 @plt.rc_context({**PLOT_STYLE, "font.size": 16})
-def main():
+def write_assets(assets):
     results = pd.read_csv(PRESENTATION.parent / "results/model_comparison.csv")
     models = ["Logistic Regression", "Random Forest"]
     scores = results.loc[results["split"].eq("test")].pivot(
@@ -48,9 +45,5 @@ def main():
     ax.xaxis.grid(True, color="#e2e8e7")
     ax.spines[:].set_visible(False)
     fig.legend(loc="outside lower center", ncols=2, frameon=False)
-    save_slide_svg(fig, PRESENTATION / "assets/held-out-accuracy.svg")
+    save_slide_svg(fig, assets / "held-out-accuracy.svg")
     plt.close(fig)
-
-
-if __name__ == "__main__":
-    main()

@@ -1,7 +1,9 @@
 # Evaluation protocol and results
 
 Use the [experiment catalog](experiment-catalog.md) to find reusable CSVs,
-figures and code by analytical question.
+figures and code by analytical question. See the
+[presentation guide](../presentation/README.md#figure-sources) for the slide
+graphics and their inputs.
 
 ## Principal findings
 
@@ -473,32 +475,6 @@ Some finer forest partitions may fit patterns that recur poorly in unseen
 students. The experiments show the gap in generalization and how differently
 the two families respond to weighting. The underlying data-generating
 relationships and the relative ranking of the model families remain uncertain.
-
-## Presentation and viva preparation
-
-Use the [experiment catalog](experiment-catalog.md) to find the figures and data.
-
-- **Main presentation.** Establish the recorded outcomes, then compare what
-  can be predicted at enrollment and with first-semester results. Explain how
-  the forest combines trees before showing depth, held-out results and
-  learning curves. The held-out confusion matrix motivates the exploratory
-  weighting experiment for Enrolled. The fixed-recall Dropout comparison
-  illustrates a separate use of fitted scores. The live demo ends with an
-  example of how semester information changes one student's prediction.
-  [Slide order and rehearsal timings](../presentation/README.md#rehearsal)
-- **Supporting material.** Review individual feature subsets, decision regions,
-  ensemble stabilization, the full depth grid, learning-curve fold variability
-  and grouped permutation importance for follow-up questions. Full weighting
-  results, leaf-purity hypotheses, PR and ROC curves, the fixed-capacity
-  scenario and paired errors are also available. [Presentation guide](../presentation/README.md#figure-reproduction-and-viva)
-- **Streamlit integration.** Prioritize held-out class metrics and confusion
-  matrices alongside the illustrative Dropout workload scenarios. Grouped
-  importance can provide aggregate context for the two prediction moments.
-- **Individual viva.** Explain how the frozen holdout and training-only folds
-  support different claims, how permutation and subset refits measure
-  different quantities, and how the two algorithms use weights. Use the
-  balanced Logistic Regression result to discuss recall, ranking and how to
-  evaluate a new model choice independently.
 
 ## Reproduction
 

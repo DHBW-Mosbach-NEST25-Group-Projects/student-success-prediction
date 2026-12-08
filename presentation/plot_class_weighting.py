@@ -6,17 +6,14 @@ import matplotlib.pyplot as plt
 import pandas as pd
 from matplotlib.ticker import PercentFormatter
 
-if __package__:
-    from .plot_style import PLOT_STYLE, save_slide_svg
-else:
-    from plot_style import PLOT_STYLE, save_slide_svg
+from .plot_style import PLOT_STYLE, save_slide_svg
 
 PRESENTATION = Path(__file__).resolve().parent
 MODELS = ["Logistic Regression", "Random Forest"]
 
 
 @plt.rc_context(PLOT_STYLE)
-def main():
+def write_assets(assets):
     summary = pd.read_csv(PRESENTATION.parent / "results/class_weighting_summary.csv")
     recall = summary.loc[
         summary["scenario"].eq("first_semester")
@@ -43,9 +40,5 @@ def main():
     ax.set_axisbelow(True)
     ax.spines[:].set_visible(False)
     fig.legend(loc="outside lower center", ncols=2, frameon=False, fontsize=13)
-    save_slide_svg(fig, PRESENTATION / "assets/class-weighting-recall.svg")
+    save_slide_svg(fig, assets / "class-weighting-recall.svg")
     plt.close(fig)
-
-
-if __name__ == "__main__":
-    main()
