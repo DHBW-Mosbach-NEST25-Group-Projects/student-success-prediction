@@ -30,6 +30,54 @@ typst compile --root .. --input notes=true main.typ student-success-notes.pdf
 
 The notes PDF contains one page per slide in deck order. The regular slide PDF keeps notes off the slides.
 
+## Person B candidate deck
+
+`candidates.typ` compiles the alternative deck. Its slide content and brief
+speaker notes are in `content/candidates.typ`, with candidate IDs shown beside
+the figure captions. The original deck still builds from `main.typ`.
+
+Run from the repository root:
+
+```sh
+.venv/bin/python -m presentation.plot_candidates
+typst compile --root . presentation/candidates.typ presentation/student-success-candidates.pdf
+typst compile --root . --input notes=true presentation/candidates.typ presentation/student-success-candidate-notes.pdf
+```
+
+The generator rebuilds `assets/candidates/` from the saved results and frozen
+training data. A1 and B1 reuse the existing presentation graphics. B4 restyles
+the saved decision-region SVG from notebook 04. E1 and E3 use the frozen
+training rows. E2 uses the saved out-of-fold probabilities for both models.
+No model fits are needed to rebuild the candidate slides.
+
+## Integrated draft
+
+`integration.typ` builds the 14-slide draft. Slides 6–13 are Person B's
+analytical section and have provisional speaker notes. The closing slide is
+the placeholder for Person C's demonstration. Run from the repository root.
+
+```sh
+.venv/bin/python -m presentation.plot_integration
+typst compile --root . presentation/integration.typ presentation/student-success-integration-slides.pdf
+typst compile --root . --input notes=true --pages 6-13 presentation/integration.typ presentation/student-success-integration-notes.pdf
+```
+
+The generator reuses the candidate plotting code to add held-out macro-F1
+from [the model comparison](../results/model_comparison.csv) to the forest
+matrices and subgroup counts from the frozen training set to the age chart.
+[The weighting summary](../results/class_weighting_summary.csv) supplies the
+recall and precision comparison. The other charts reuse the original or
+candidate SVGs.
+
+The candidate age chart uses 20 or younger versus 21 or older. Age 20 is
+the verified median enrollment age among the 3,539 frozen training rows.
+Keeping students aged 20 in the younger group gives 2,061 younger and
+1,478 older students overall. The semester progress rows exclude students
+with zero registered units (110 younger and 38 older). The candidate code
+fixes the boundary at 20, and the repository records no original selection
+rationale beyond the implementation. The integrated slide retains the
+boundary as a descriptive median split.
+
 ## Rehearsal
 
 | Speaker | Slides | Time | Spoken words | Question |
