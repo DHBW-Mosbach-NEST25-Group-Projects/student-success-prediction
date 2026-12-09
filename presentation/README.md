@@ -11,7 +11,7 @@
 
 Edit the slides and speaker notes in [content/content.typ](content/content.typ).
 Person B's `#timed-slide` blocks use start and stop times in seconds from the
-beginning of that section for both the slide footers and the notes.
+beginning of that section. The timing appears only in the speaker notes.
 [main.typ](main.typ) loads the content and [layouts/metropolis.typ](layouts/metropolis.typ)
 defines the shared layout. The `plot_*.py` modules generate the SVGs in `assets/`.
 

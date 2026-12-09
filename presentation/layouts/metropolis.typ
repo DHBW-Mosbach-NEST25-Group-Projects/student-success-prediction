@@ -1,4 +1,4 @@
-#import "@preview/touying:0.8.0": themes, config-common, config-info, config-store, speaker-note, touying-set-config, utils
+#import "@preview/touying:0.8.0": themes, config-common, config-info, speaker-note, utils
 #import themes.metropolis: metropolis-theme, notes, title-slide as metropolis-title-slide
 
 #let title-slide = metropolis-title-slide.with(config: config-common(freeze-slide-counter: false))
@@ -45,13 +45,12 @@
   let start-time = timestamp(start)
   let stop-time = timestamp(stop)
   let duration = str(stop - start) + "s"
-  let footer = text(size: 11pt, fill: rgb("#4d6265"))[Start #start-time · Stop #stop-time · Duration #duration]
-  touying-set-config(config-store(footer: footer), body + speaker-note[
+  body + speaker-note[
     #set smartquote(enabled: false)
     *#start-time–#stop-time · #duration*
 
     #note
-  ])
+  ]
 }
 
 #let deck(title: [], subtitle: [], institution: [], body) = {
