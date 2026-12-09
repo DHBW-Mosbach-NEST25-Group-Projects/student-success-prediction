@@ -15,12 +15,12 @@ defines the shared layout. The `plot_*.py` modules generate the SVGs in `assets/
 
 ## Regenerate and compile
 
-Run from the repository root with the project environment active.
+Run from presentation:
 
 ```sh
-python -m presentation.regenerate_assets
-typst compile --root . presentation/main.typ presentation/student-success-slides.pdf
-typst compile --root . --input notes=true --pages 6-13 --no-pdf-tags presentation/main.typ presentation/student-success-notes.pdf
+PYTHONPATH=.. ../.venv/bin/python -m presentation.regenerate_assets
+typst compile main.typ student-success-slides.pdf
+typst compile --input notes=true --pages 6-13 --no-pdf-tags main.typ student-success-notes.pdf
 ```
 
 The generator rebuilds all nine SVGs from the committed data and results.
