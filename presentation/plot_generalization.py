@@ -1,4 +1,4 @@
-"""Render simplified slide figures from the existing depth and learning CSVs."""
+"""Render the learning curves for the presentation from saved fold scores."""
 
 from pathlib import Path
 
@@ -17,35 +17,6 @@ def tidy_axes(ax):
     ax.spines[["top", "right"]].set_visible(False)
     ax.grid(axis="y", color="#e2e8e7")
     ax.set_axisbelow(True)
-
-
-def plot_depth():
-    search = pd.read_csv(RESULTS / "random_forest_search_first_semester.csv")
-    scores = search.loc[
-        search["param_classifier__max_features"].eq("0.5")
-        & search["param_classifier__min_samples_leaf"].eq(1)
-    ].set_index("param_classifier__max_depth")
-    scores = scores.loc[[5, 10, float("nan")]].reset_index(drop=True)
-
-    fig, ax = plt.subplots(figsize=(8.4, 3.65), layout="constrained")
-    tidy_axes(ax)
-    for column, label, style, marker, offset in [
-        ("mean_train_score", "Training", "--", "o", 9),
-        ("mean_test_score", "Validation", "-", "s", -15),
-    ]:
-        ax.plot(scores.index, scores[column], style, marker=marker,
-                color=FIRST_SEMESTER, linewidth=2, label=label)
-        for depth, score in scores[column].items():
-            ax.annotate(f"{score:.3f}", (depth, score), xytext=(0, offset),
-                        textcoords="offset points", ha="center", color=FIRST_SEMESTER)
-    gain = scores.loc[2, "mean_test_score"] - scores.loc[1, "mean_test_score"]
-    ax.annotate(f"+{gain:.3f} validation", (1.5, 0.62), xytext=(0, 10),
-                textcoords="offset points", ha="center", weight="bold", color=FIRST_SEMESTER)
-    ax.set(xlabel="Maximum tree depth", ylabel="Mean macro-F1", xlim=(-0.13, 2.13),
-           ylim=(0.51, 1.075), xticks=[0, 1, 2], xticklabels=["5", "10", "Unlimited"],
-           yticks=[0.6, 0.7, 0.8, 0.9, 1.0])
-    ax.legend(loc="upper left", frameon=False, ncols=2)
-    return fig
 
 
 @plt.rc_context({"font.size": 15})
@@ -95,11 +66,7 @@ def plot_learning():
 
 
 def write_assets(assets):
-    with plt.rc_context({**PLOT_STYLE, "font.size": 12}):
-        for plot, filename in [
-            (plot_depth, "depth-comparison.svg"),
-            (plot_learning, "learning-curves.svg"),
-        ]:
-            figure = plot()
-            save_slide_svg(figure, assets / filename)
-            plt.close(figure)
+    with plt.rc_context(PLOT_STYLE):
+        figure = plot_learning()
+        save_slide_svg(figure, assets / "learning-curves.svg")
+        plt.close(figure)

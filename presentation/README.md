@@ -9,7 +9,9 @@
 
 ## Source files
 
-Edit the slides and `#speaker-note[...]` blocks in [content/content.typ](content/content.typ).
+Edit the slides and speaker notes in [content/content.typ](content/content.typ).
+Person B's `#timed-slide` blocks use start and stop times in seconds from the
+beginning of that section for both the slide footers and the notes.
 [main.typ](main.typ) loads the content and [layouts/metropolis.typ](layouts/metropolis.typ)
 defines the shared layout. The `plot_*.py` modules generate the SVGs in `assets/`.
 
@@ -20,12 +22,14 @@ Run from presentation:
 ```sh
 PYTHONPATH=.. ../.venv/bin/python -m presentation.regenerate_assets
 typst compile main.typ student-success-slides.pdf
-typst compile --input notes=true --pages 6-13 --no-pdf-tags main.typ student-success-notes.pdf
+typst compile --input notes=true --pages 6-10 --no-pdf-tags main.typ student-success-notes.pdf
 ```
 
-The generator rebuilds all nine SVGs from the committed data and results.
-The [slides PDF](student-success-slides.pdf) contains all 14 slides. The
-[notes PDF](student-success-notes.pdf) contains Person B's notes for slides 6–13.
+The generator rebuilds all six SVGs from the committed data and results.
+The [slides PDF](student-success-slides.pdf) contains 11 slides, including
+Person C's conclusion and demo placeholder. The 12-slide limit leaves room
+for one more slide. The [notes PDF](student-success-notes.pdf) contains
+Person B's notes for slides 6–10, timed to 3:40.
 
 ## Figure sources
 
@@ -33,9 +37,7 @@ The [slides PDF](student-success-slides.pdf) contains all 14 slides. The
 | --- | --- |
 | `approved-units.svg`, `outcomes-by-progress.svg`, `dropout-by-age-and-progress.svg` | [Processed dataset](../data/processed/student_success.csv) and [frozen split](../data/processed/split_indices.npz). Only training students are used. |
 | `held-out-accuracy.svg`, `forest-confusion-comparison.svg` | Held-out rows in the [model comparison](../results/model_comparison.csv) and [Random Forest confusion counts](../results/random_forest_confusion_matrices.csv). Matrix percentages are calculated within each actual outcome. |
-| `depth-comparison.svg`, `learning-curves.svg` | [First-semester forest search](../results/random_forest_search_first_semester.csv) and [learning-curve fold scores](../results/learning_curve_accuracy.csv). |
-| `class-weighting-recall.svg` | [Class-weighting validation summary](../results/class_weighting_summary.csv). |
-| `fixed-recall-outreach.svg` | [Out-of-fold Dropout probabilities](../results/validation_oof_probabilities.csv). Each forest's cutoff is chosen and evaluated on the same pooled predictions at a target of at least 80% recall. |
+| `learning-curves.svg` | [Learning-curve fold scores](../results/learning_curve_accuracy.csv). |
 
 The age chart uses a descriptive split at 20, the median enrollment age among
 the 3,539 frozen training students. The younger group includes students aged 20.

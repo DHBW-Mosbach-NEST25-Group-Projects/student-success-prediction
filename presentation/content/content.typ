@@ -1,4 +1,4 @@
-#import "../layouts/metropolis.typ": diagram-arrow, diagram-step, feature-timeline, speaker-note, title-slide
+#import "../layouts/metropolis.typ": diagram-arrow, diagram-step, feature-timeline, timed-slide, title-slide
 
 #let demo-url = "https://student-success-prediction-pf9xviki5gtemagbvcwbapp.streamlit.app/"
 #let repo-url = "https://github.com/DHBW-Mosbach-NEST25-Group-Projects/student-success-prediction"
@@ -91,114 +91,91 @@
 
 == Semester results matter more than model choice
 
+#timed-slide(0, 45)[
 #align(center, image("../assets/held-out-accuracy.svg", width: 100%, alt: "Held-out accuracy rises from 57.5% to 71.4% for Logistic Regression and from 56.0% to 70.4% for Random Forest."))
 #align(center)[#text(size: 0.85em)[
   *Macro-F1* · Enrollment → First semester \
   Logistic Regression *0.455 → 0.604* · Random Forest *0.447 → 0.602* \
   Chart shows accuracy · Same 885 held-out students in all four comparisons
 ]]
+][
+  We compared Logistic Regression with a more flexible Random Forest, using the same training and test students for both prediction moments.
 
-#speaker-note[
-  The feature-subset comparison used cross-validation. Here, we score the two unweighted models on the same students held back from training, once with enrollment inputs and once with first-semester inputs. Both models gain much more from the added information than we gain by switching model families at either point. Macro-F1 tells a similar story when all three outcomes count equally.
+  We tuned the forest using five-fold cross-validation before evaluating the models on the held-out students.
 
-  The forest's depth comparison shows what extra flexibility changed during validation.
-]
+  Interestingly, switching model families barely changes performance. Adding first-semester information, however, improves accuracy by about fourteen percentage points. Macro-F1 shows a similar improvement.
 
-== Beyond depth 10, validation barely improves
-
-#align(center, image("../assets/depth-comparison.svg", width: 88%, alt: "At maximum depth 5, 10 and unlimited, mean training macro-F1 is 0.617, 0.888 and 1.000, while mean validation macro-F1 is 0.572, 0.616 and 0.620. From depth 10 to unlimited, validation gains only 0.004."))
-#align(center)[#text(size: 0.84em)[
-  First-semester Random Forest · Five-fold cross-validation · Other settings fixed
-]]
-
-#speaker-note[
-  Follow the lines from depth 10 to unlimited depth. The forest fits the students in its training folds almost perfectly, while the improvement on the validation folds is small. Unlimited depth had the highest mean validation macro-F1 in the search. The gap shows why we use validation performance to choose settings.
-
-  The learning curves show how the training and validation scores respond when we change the number of training students.
+  So what actually limits our predictive performance?
 ]
 
 == Better information can matter more than more training data
 
+#timed-slide(45, 90)[
 #align(center, image("../assets/learning-curves.svg", width: 100%, alt: "Mean training and validation accuracy at five sample sizes for Logistic Regression and Random Forest. The highlighted first-semester validation points at 350 training students exceed the highlighted enrollment points at 2,800 in both panels. The training–validation gap narrows for Logistic Regression but stays large for Random Forest."))
 #align(center)[#text(size: 0.85em)[
   Five-fold CV · First semester at *350 students* beats enrollment at *2,800*.
 ]]
+][
+  We investigated whether training on more students could compensate for the missing information.
 
-#speaker-note[
-  Compare the ringed dots. With fixed settings, both models scored higher on validation using first-semester data from 350 training students per fold than using enrollment data from 2,800. As the training sample grows, Logistic Regression's training and validation scores move closer. The forest still shows a wide gap.
+  Look at the highlighted points. With first-semester information, just 350 training students were enough to outperform models trained on 2,800 students using enrollment information alone.
 
-  Those curves average accuracy across outcomes. Back on the held-out split, the confusion matrices show which students the forest recognizes.
+  The Random Forest also achieves almost perfect training accuracy, but its validation accuracy remains considerably lower.
+
+  Together, these results suggest that missing information is a more important limitation here than model capacity or training dataset size.
 ]
 
 == The forest improves on all three outcomes
 
+#timed-slide(90, 135)[
 #align(center, image("../assets/forest-confusion-comparison.svg", width: 100%, alt: "Random Forest confusion matrices. Held-out macro-F1 is 0.447 at enrollment and 0.602 after the first semester. Recall rises from 52% to 66% for Dropout, from 10% to 24% for Enrolled, and from 75% to 90% for Graduate."))
 #align(center)[#text(size: 0.84em)[
   Random Forest · 885 held-out students · Percent within each actual outcome \
   *Enrolled remains the hardest to identify.*
 ]]
+][
+  However, these overall metrics hide considerable differences between the three outcomes.
 
-#speaker-note[
-  Each row starts with the student's recorded outcome. The outlined diagonal shows the share correctly identified within that group. All three diagonal values improve with semester results. Even then, the forest identifies only about one in four Enrolled students and most often mistakes them for Graduates.
+  The diagonal of each matrix shows the proportion of each outcome correctly identified.
 
-  We can see why early progress offers limited separation for Enrolled students by looking directly at the outcomes in the training data.
+  All three improve with first-semester information. We can now identify around ninety percent of graduates, but only around a quarter of students who remain enrolled.
+
+  Why is continued enrollment so difficult to predict? Let's look directly at the data.
 ]
 
 == Early progress separates Dropout and Graduate most clearly
 
+#timed-slide(135, 175)[
 #align(center, image("../assets/outcomes-by-progress.svg", width: 100%, alt: "Training outcome shares by fraction of registered units passed. Dropout dominates among students passing none or less than half. Graduation dominates among those passing all. All three outcomes are common among students passing at least half but fewer than all."))
 #align(center)[#text(size: 0.84em)[
   First-semester units passed as a share of units registered · 3,539 training students \
   *Enrolled students appear across the range of early progress.*
 ]]
+][
+  Among students who passed no units, ninety-one percent dropped out. Among those who passed everything, eighty percent graduated.
 
-#speaker-note[
-  These bars describe the recorded outcomes in the training set. Dropout dominates at low pass shares and Graduate dominates among students who pass everything. Enrolled students appear across the range, and most fall in the group that passed at least half but fewer than all. That group includes substantial numbers of all three outcomes, so a similar level of progress can precede different outcomes.
+  Students who remain enrolled, however, appear across the entire range of academic performance. There is no group here in which continued enrollment is the most common outcome.
 
-  The next chart looks at how the observed dropout rates by enrollment age vary across these progress groups.
+  This overlap helps us understand why even our more complex model struggles to distinguish them.
 ]
 
 == The dropout gap by age shrinks when students pass all units
 
+#timed-slide(175, 220)[
 #align(center, image("../assets/dropout-by-age-and-progress.svg", width: 100%, alt: "Dropout rates for ages 20 and under versus 21 and above are 21% versus 47% overall, 85% versus 94% for students who passed none, 24% versus 49% for those who passed some, and 8% versus 11% for those who passed all. Each row gives the younger and older sample sizes."))
 #align(center)[#text(size: 0.84em)[
   3,539 training students · Counts younger / older · Progress groups require registration
 ]]
+][
+  First-semester results also change how we interpret information that was already available at enrollment.
 
-#speaker-note[
-  The age groups use the candidate's boundary at 20, which is the median enrollment age in the frozen training set. Across all training students, the older group dropped out more often. The gap varies with observed progress. It remains large for students who passed some units, while dropout was uncommon in both age groups among those who passed everything.
+  For example, older students have a considerably higher dropout rate overall.
 
-  These are descriptive comparisons within one dataset. The groups can differ in other ways, so read the rates as associations. Given the overlap we've seen, the next slide asks how much changing the model's training objective shifts who it identifies.
-]
+  But among students who passed all their units, dropout is uncommon in both age groups.
 
-== Class weighting lifts Enrolled recall mainly in Logistic Regression
+  This is an observed association, not a causal conclusion. It illustrates how additional information can put existing student characteristics into perspective.
 
-#align(center)[*Enrolled recall*]
-#align(center, image("../assets/class-weighting-recall.svg", width: 68%, alt: "With balanced training, mean Enrolled recall rises from 25.0% to 50.6% for Logistic Regression and from 25.0% to 25.5% for Random Forest."))
-#align(center)[#text(size: 0.88em)[
-  *Logistic Regression trade-off* · Enrolled precision falls from 48.2% to 37.9%.
-]]
-#align(center)[#text(size: 0.84em)[First-semester inputs · Exploratory five-fold cross-validation]]
-
-#speaker-note[
-  Balanced weights give examples from smaller classes more influence during training. Logistic Regression finds many more of the students recorded as Enrolled, while the forest's recall barely moves. Logistic Regression also labels more students from other groups as Enrolled. As a result, a smaller share of its Enrolled predictions are correct.
-
-  This comparison uses validation folds. The earlier held-out results use unweighted models. We can also change who gets flagged by adjusting the threshold on an existing model's score.
-]
-
-== About 60% fewer false positives at similar Dropout recall
-
-#align(center)[#text(size: 0.88em)[Random Forest · Illustrative 80% Dropout recall target]]
-#align(center, image("../assets/fixed-recall-outreach.svg", width: 99%, alt: "Enrollment: 914 eventual dropouts and 1,248 other students flagged, 42.3% precision and 80.4% recall. First semester: 913 eventual dropouts and 501 other students flagged, 64.6% precision and 80.3% recall."))
-#align(center)[#text(size: 0.9em)[
-  Exploratory pooled CV · 3,539 training students \
-  Thresholds chosen and evaluated on the same predictions
-]]
-
-#speaker-note[
-  Suppose an adviser wanted a list that captures about four out of five eventual dropouts. We use each forest's Dropout score and choose a cutoff to reach that recall. Both lists capture nearly the same number of eventual dropouts. The semester model includes far fewer other students, making the list shorter at similar recall.
-
-  We chose and evaluated both cutoffs on the same pooled cross-validation predictions, so this illustrates the trade-off within those predictions. The Streamlit demonstration can bring the comparison down to one student's model scores at the two prediction times.
+  We've seen how much prediction quality improves and where its limitations remain. Mohamed will now demonstrate how we can interact with these models.
 ]
 
 == Conclusion and live demonstration

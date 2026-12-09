@@ -18,5 +18,5 @@ Use the [experiment catalog](experiment-catalog.md) to find findings, source dat
 - [x] Live deployment (15 marks). Public link opens in a signed-out session and returns predictions.
 - [x] Ownership and viva (15 marks). Contributors and responsibilities are documented in GitHub and the slides. Individual rehearsal remains required.
 - [x] GitHub contains clean code, the preprocessed dataset, a structured README and reproducible commands.
-- [x] The [compiled deck](../presentation/student-success-slides.pdf) less than 15 slides.
+- [x] Slide Deck Limit: Max 15 slides (excluding Title & Thank You slides).
 
