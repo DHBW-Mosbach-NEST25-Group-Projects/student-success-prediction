@@ -178,6 +178,46 @@
   We've seen how much prediction quality improves and where its limitations remain. Mohamed will now demonstrate how we can interact with these models.
 ]
 
+== How we Connected the Models
+
+#grid(
+  columns: (1fr, 1fr),
+  gutter: 1.4em,
+  diagram-step(inset: (x: 10pt, y: 17pt))[
+    #text(size: 0.85em)[*One Streamlit app for both models*] \
+    Logistic Regression \
+    Random Forest
+  ],
+  diagram-step(inset: (x: 10pt, y: 17pt))[
+    #text(size: 0.85em)[*Two input setups*] \
+    Enrollment only (18 features) \
+    First semester (24 features)
+  ],
+)
+
+*Prediction and verification*
+
+#set list(spacing: 8pt)
+- Load model + metadata from artifacts
+- Match input order and data types before prediction
+- Run `predict` and `predict_proba`
+- Checked results with parity script and tests
+
+== Technology Used
+
+#grid(
+  columns: (1fr, 1fr, 1fr),
+  column-gutter: 1.4em,
+  row-gutter: 10pt,
+  [*Web app*], [*Models*], [*Data and checks*],
+  [Streamlit for the web app UI],
+  [scikit-learn for model pipelines],
+  [pandas + numpy for data handling],
+  [Altair for charts],
+  [joblib to load saved models],
+  [pytest + Streamlit testing for checks],
+)
+
 == Conclusion and live demonstration
 
 #set list(spacing: 8pt)
